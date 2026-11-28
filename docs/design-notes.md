@@ -70,7 +70,8 @@ grilling into an elicitation record (see Skills). Greenfield has no separate int
 
 **Output:** each part with its allocated requirements, the input to its next level.
 
-**The level rule** (agreed 2026-10-17; the usual SE spine, not a new rule). A choice is
+**The level rule** (agreed 2026-10-17; the usual SE spine, not a new rule; reworded
+for parts 2026-11-28, see Parts, splitting and the level of detail below). A choice is
 made, a function defined and a requirement tested at the lowest level that holds
 everything it touches. A choice that affects more than one part, or a requirement of
 this level, is made here; one that affects a single part waits for that part's level.
@@ -93,7 +94,8 @@ Starting set of triggers (agreed 2026-10-16; revised with use, like everything h
 | 3 Synthesis | Trade-study alternatives that cannot be ranked without measuring | Evidence in the decision |
 | 4 Design evaluation | A scenario that cannot be walked through the parts on paper | Pass or fail of the walk-through |
 
-**Decomposition and stopping (draft, agreed in principle):**
+**Decomposition and stopping (draft, agreed in principle; superseded 2026-11-28 by
+Parts, splitting and the level of detail below):**
 - Decompose a part when it has more than one reason to change, when its requirements
   need parts with different technologies or dependency rules, or to isolate a
   high-severity risk.
@@ -102,6 +104,60 @@ Starting set of triggers (agreed 2026-10-16; revised with use, like everything h
   component tests alone; when splitting adds no new interface. (Hardware practice: one
   function, one physical component, bought or made as one. Software: a module built as
   one unit, or a third-party dependency bought as one.)
+
+## Parts, splitting and the level of detail (agreed 2026-11-28, #78)
+
+Why: in the #66 run (`experiments/2026-11-28-manual-run`) a logbook reached 36 functions
+and 204 requirements before any split; half were accounts, sync and privacy, and they
+fixed the design. Software practice alternates requirements and architecture one part
+at a time and keeps the upper part's requirements high level
+(`research/2026-11-28-levels-software.md`).
+
+- **There are only parts.** The engine runs per part. "Level" means only where a part
+  sits in the tree; nothing depends on it. The level rule reads: a choice is made, a
+  function defined and a requirement tested at the lowest part that holds everything
+  it touches.
+- **Functional analysis gathers what is known about the part** from every source it
+  has: what the parent's synthesis gave it, the rest of the model, research, and
+  grilling where only the builder knows. Grilling runs at any part that needs it. The
+  top part has no parent, so the builder is its only source.
+- **A part's functions are all its functions.** Each gets its functional requirements
+  and its risk at every part. What differs between parts is the detail a requirement
+  goes to, not whether a function has one.
+- **The detail is set by where it is proved** (Verification). A requirement is written
+  at a part to the detail that a proof and a case at that part verify, and no further;
+  what only a child's proof and case can verify is written in the child. The
+  questions the builder is asked follow the same line. The skills name no depth scale.
+- **The split comes before the requirements.** Before a part is split, everything is
+  verifiable at it (an account-recovery procedure can be observed from outside the
+  product), so the criterion needs the children. Order per part: functional analysis;
+  the split (whether the part splits or stops, and into which children); requirements;
+  synthesis (decisions, units as in P12, interfaces, allocation, flowdown); design
+  evaluation; cases. Supersedes the order in which a part wrote its requirements before
+  any of synthesis. The split and the rest of synthesis are two engine steps; their
+  definitions and scope are open (#78).
+- **Split or stop is a decision.** It is recorded when the decision schema exists (#46),
+  not before. Going back can reverse it.
+- **Split criteria.** Split when a part has more than one reason to change (Parnas: hide
+  a decision likely to change) or more than one model and vocabulary (Evans: bounded
+  context). Different technologies or dependency rules come in as requirements.
+  Risk reaches the split only as requirements from STPA and STRIDE (Risk in the engine),
+  not as a criterion of its own. Team boundaries (Conway) add no cut for one builder.
+- **Stop rule.** Stop when no choice remains that touches more than one piece, and the
+  part can be built or bought as one thing. Ours: no source gives a stop rule
+  (INFERRED); the rerun tests it, including that the recursion ends. The skills teach
+  splitting and stopping by examples more than by the rule.
+- **A child's functions are its own,** with `parent: FUN`; synthesis records which parent
+  functions it contributes to (`contributes_to`). Unchanged; restated because a split
+  does not hand a child a subset of its parent's functions.
+- **Depth comes from the stop rule and the increment.** Only parts in the increment run
+  the engine; a part outside it has a purpose and an interface. The first increment is
+  an end-to-end slice through the parts it needs (walking skeleton, use-case slice), as
+  in Increments.
+- **v0.1.0 recurses from the start.** One split runs the same steps as the next, so a
+  one-split limit saves no skill text. Supersedes "the product is the leaf" (Versions as
+  a ladder). Flowdown (#57) and a thin increment step (#30) join v0.1.0; parts that stop
+  are built, so the build skills are exercised.
 
 ## Verification (draft)
 
@@ -155,8 +211,9 @@ found wrong at build would mean redoing every step above it.
 
 - **Each version is scoped to one reference product,** taken from needs to verified,
   running code. A version builds only what its product needs from each step.
-- **v0.1.0 is a thin pass.** Its product has one part (the product is the leaf), so
-  synthesis does not decompose, and each step carries only its core techniques. What the
+- **v0.1.0 is a thin pass.** ~~Its product has one part (the product is the leaf), so
+  synthesis does not decompose, and~~ (superseded 2026-11-28, #78: v0.1.0 recurses; see
+  Parts, splitting and the level of detail) each step carries only its core techniques. What the
   product meets that the thin skills cannot handle is logged as a gap, and gaps feed the
   next version's scope.
 - **Small products, rich in the method.** Tests cost less the smaller the product, so a
@@ -778,7 +835,8 @@ requirements answering hazards, `writing-proofs`, `grilling` (a value only the b
 knows), the `researcher` agent (a value already established elsewhere), the `spiker`
 agent (a measurable TBD). The closing review also looks for conflicts visible from
 the requirements alone. No bound on the number of requirements: scope is bounded by the
-increment. End condition: every function has at least one requirement `of: FUN`; every
+increment (and, since 2026-11-28, by where a requirement is proved: see Parts,
+splitting and the level of detail). End condition: every function has at least one requirement `of: FUN`; every
 hazard answered, accepted or open with an issue; every requirement has a reason and a
 proof with a criterion; every TBD has an issue; validator clean; closing review clean.
 
