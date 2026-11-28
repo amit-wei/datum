@@ -134,8 +134,30 @@ at a time and keeps the upper part's requirements high level
   the split (whether the part splits or stops, and into which children); requirements;
   synthesis (decisions, units as in P12, interfaces, allocation, flowdown); design
   evaluation; cases. Supersedes the order in which a part wrote its requirements before
-  any of synthesis. The split and the rest of synthesis are two engine steps; their
-  definitions and scope are open (#78).
+  any of synthesis. The split and the rest of synthesis are two engine steps:
+  - **Splitting** (step 2). Goal: whether the part splits or stops, and if it splits,
+    its children, each with a purpose and the part's functions it contributes to.
+    Allocation (`contributes_to`) moves here from synthesis: requirements cannot tell
+    what only a child can verify without knowing which child does what. Inputs: the
+    part's functions with their inputs and outputs, its hazards, the elicited
+    constraints, what the parent gave it. Outputs: entries in `parts.yaml` (purpose,
+    `contributes_to`), and the decision once #46 exists; no units, interfaces,
+    requirements or stack choices. It asks the `researcher` agent whether a known
+    solution could do a whole part or function (a proven shape, a style, something to
+    buy); that is evidence for stopping, while choosing between the options stays in
+    synthesis. End: on a split, every function has a contributing child and each child
+    is justified by a split criterion; on a stop, the stop rule holds; closing review
+    clean; the builder agrees the children's purposes. Named "splitting" because
+    "decomposition" already names functions with `parent: FUN`.
+  - **Synthesis** (step 4). Goal: the design choices that meet the part's
+    requirements, given its children. Outputs as in The level engine, less the
+    allocation of functions: decisions with trade studies, units (P12), interfaces with
+    items, requirements flowed down into each child (#57), derived requirements, the
+    deployment view, the architectural risk pass. In a part that stopped: its own
+    decisions (stack, libraries, storage) and its unit, only the interfaces it was
+    given, nothing flowed down. A choice that changes the children goes back to
+    splitting.
+  - Requirements become step 3, design evaluation step 5, cases step 6.
 - **Split or stop is a decision.** It is recorded when the decision schema exists (#46),
   not before. Going back can reverse it.
 - **Split criteria.** Split when a part has more than one reason to change (Parnas: hide
