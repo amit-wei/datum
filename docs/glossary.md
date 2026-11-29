@@ -8,7 +8,13 @@ synonyms; a reviewer flags any other. Add a term when it first appears in a skil
 | builder | The person who builds the product with datum and decides what is theirs to decide |
 | part | A node of the product's tree. Every part runs the same engine steps |
 | top part, product | The root part, `.datum/model/product/` |
-| leaf part | A part that meets the stopping rule: built or bought as one thing |
+| leaf part | A part that meets the stop rule: built or bought as one thing |
+| splitting | Engine step 2: deciding whether a part splits into children or stops. Not "decomposition", which names functions with `parent: FUN` |
+| child | A part directly below another in the tree, listed in its parent's `parts.yaml` |
+| contributes to | A child's link to the parent functions it helps do (`contributes_to`). The child writes its own functions; datum does not allocate a parent's functions to children |
+| candidate cut | A possible child, borrowed from known solutions or proposed, before it is tested |
+| split criterion | A test a candidate cut passes to become a child: it hides a decision likely to change, or holds its own model and vocabulary |
+| stop rule | A part stops when no candidate cut passes a split criterion and it can be built or bought as one thing |
 | unit | Something that runs separately (a process, a service); it hosts one or more parts |
 | model | Everything under `.datum/model/`: the artifacts of every part |
 | artifact | One file of the model, named by its ID |
