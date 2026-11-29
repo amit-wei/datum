@@ -22,9 +22,9 @@ ID = r"[A-Z]{3}-[0-9A-HJKMNP-TV-Z]{4}"
 LINK = re.compile(rf"^({ID})(?:#([1-9][0-9]*))?$")
 BY_PREFIX = {
     "FUN": "function", "SCN": "scenario", "ELI": "elicitation", "LOS": "loss", "HAZ": "hazard",
-    "REQ": "requirement", "PRF": "proof",
+    "REQ": "requirement", "PRF": "proof", "ADR": "decision",
 }
-UNCHECKED = {"SPK", "RES"}  # no schema yet: their step brings one
+UNCHECKED = {"SPK", "RES"}  # no schema yet: their step brings one; their IDs still resolve
 
 
 class Loader(yaml.SafeLoader):
@@ -73,6 +73,11 @@ def part_of(f):
     return f.parent.parent
 
 
+def home(f):
+    """The part an artifact belongs to; a part entry belongs to the part whose parts.yaml holds it."""
+    return f.parent if f.name in ("parts.yaml", "steps.yaml") else part_of(f)
+
+
 def main():
     repo = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
     model = repo / ROOT
@@ -80,7 +85,7 @@ def main():
         print(f"no model: {model} does not exist")
         return 1
     validators = load_schemas()
-    errs, warns, arts = [], [], {}
+    errs, warns, arts, steps = [], [], {}, []
 
     def rel(f):
         return f.relative_to(repo).as_posix()
@@ -101,22 +106,35 @@ def main():
         if f.name == "steps.yaml":
             kind = "steps"
         elif f.name == "parts.yaml":
-            continue  # synthesis brings its schema
+            kind = "parts"
         else:
             prefix = f.stem[:3]
-            if prefix in UNCHECKED:
-                continue
-            kind = BY_PREFIX.get(prefix)
+            kind = "unchecked" if prefix in UNCHECKED else BY_PREFIX.get(prefix)
             if kind is None:
                 warns.append(f"{rel(f)}: no schema for this file yet, not checked")
                 continue
-        for e in validators[kind].iter_errors(d):
+        for e in validators[kind].iter_errors(d) if kind in validators else []:
             where = "/".join(str(p) for p in e.absolute_path)
             msg = e.message
             if e.validator == "anyOf" and not where and kind == "requirement":
                 msg = "no reason to exist: needs of, answers or source"
             errs.append(f"{rel(f)}: {where + ': ' if where else ''}{msg}")
-        if kind == "steps" or not isinstance(d, dict):
+        if not isinstance(d, dict):
+            continue
+        if kind == "steps":
+            steps.append((d, f))
+            continue
+        if kind == "parts":  # each entry is an artifact with its own ID
+            entries = [x for x in d.get("parts") or [] if isinstance(x, dict)]
+            folders = [x.get("folder") for x in entries]
+            for x in {x for x in folders if folders.count(x) > 1}:
+                errs.append(f"{rel(f)}: folder {x} named twice")
+            for x in entries:
+                if isinstance(x.get("id"), str):
+                    if x["id"] in arts:
+                        errs.append(f"{rel(f)}: id {x['id']} also used by {rel(arts[x['id']][1])}")
+                    else:
+                        arts[x["id"]] = (x, f)
             continue
         if d.get("id") != f.stem:
             errs.append(f"{rel(f)}: file name is not the id ({d.get('id')})")
@@ -189,6 +207,38 @@ def main():
                 warns.append(f"{rel(f)}: pattern none: check whether an EARS pattern fits")
         elif i.startswith("PRF"):
             same_part(f, d.get("covers"), "requirement")
+        elif i.startswith("PRT"):
+            for x in d.get("contributes_to") or []:
+                if x in arts and home(arts[x][1]) != home(f):
+                    errs.append(f"{rel(f)}: {i}: {x} is not a function of this part")
+        elif i.startswith("ADR"):
+            # Drivers, parts, evidence and the superseded decision all belong to this part.
+            for x in links({k: d.get(k) for k in ("drivers", "parts", "evidence", "supersedes")}):
+                t = LINK.match(x).group(1)
+                if t in arts and home(arts[t][1]) != home(f):
+                    errs.append(f"{rel(f)}: {x} is not in this part")
+
+    # Decisions: one new entry replaces one old one.
+    replaced = {}
+    for i, (d, f) in sorted(arts.items()):
+        if i.startswith("ADR") and isinstance(d.get("supersedes"), str):
+            s = d["supersedes"]
+            if s in replaced:
+                errs.append(f"{rel(f)}: {s} is already superseded by {replaced[s]}")
+            replaced[s] = i
+    # A proposal replaces nothing until the builder agrees it.
+    in_force = {s: i for s, i in replaced.items() if arts[i][0].get("status") == "agreed"}
+    # A closed splitting step names the part's current decision to split or stop.
+    for d, f in steps:
+        s = (d.get("splitting") or {}).get("decision") if isinstance(d.get("splitting"), dict) else None
+        if not isinstance(s, str):
+            continue
+        if s not in arts:
+            errs.append(f"{rel(f)}: splitting: {s} does not exist")
+        elif home(arts[s][1]) != home(f):
+            errs.append(f"{rel(f)}: splitting: {s} is not a decision of this part")
+        elif s in in_force:
+            errs.append(f"{rel(f)}: splitting: {s} is superseded by {in_force[s]}; name the current decision")
 
     print(f"ERRORS {len(errs)}")
     for e in errs:

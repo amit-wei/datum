@@ -3,6 +3,13 @@ type: object
 additionalProperties: false
 properties:
   functional-analysis: {$ref: "#/$defs/closed"}
+  splitting:
+    type: object
+    additionalProperties: false
+    required: [closed_at, decision]
+    properties:
+      closed_at: {$ref: "_common.yaml#/$defs/commit"}
+      decision: {$ref: "_common.yaml#/$defs/ADR"}       # the part's current decision to split or stop
   requirements: {$ref: "#/$defs/closed"}
   synthesis: {$ref: "#/$defs/closed"}
   design-evaluation: {$ref: "#/$defs/closed"}

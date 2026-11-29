@@ -1,0 +1,39 @@
+title: decision
+type: object
+additionalProperties: false
+required: [id, status, decision, reason, alternatives, drivers]
+properties:
+  id: {$ref: "_common.yaml#/$defs/ADR"}
+  status: {enum: [proposed, agreed]}                 # superseded is computed from supersedes
+  decision: {$ref: "_common.yaml#/$defs/text"}       # the choice made, in one or two sentences
+  reason: {$ref: "_common.yaml#/$defs/text"}         # why this choice over the alternatives; never restates links
+  alternatives:                                      # the trade study: each option not chosen
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [option, why_not]
+      properties:
+        option: {$ref: "_common.yaml#/$defs/text"}
+        why_not: {$ref: "_common.yaml#/$defs/text"}
+  drivers:                                           # what of this part the choice serves; revisited when they change
+    type: array
+    minItems: 1
+    items:
+      anyOf:
+        - {$ref: "_common.yaml#/$defs/FUN"}          # splitting: the functions the cut acts on
+        - {$ref: "_common.yaml#/$defs/REQ"}          # synthesis: the requirements it meets
+        - {$ref: "_common.yaml#/$defs/ELI_entry"}    # a constraint elicited before requirements exist
+  parts:                                             # the children of this part it adds, changes or retires
+    type: array
+    minItems: 1
+    items: {$ref: "_common.yaml#/$defs/PRT"}
+  evidence:                                          # analysis outputs behind it: research, spikes
+    type: array
+    minItems: 1
+    items:
+      anyOf:
+        - {$ref: "_common.yaml#/$defs/RES"}
+        - {$ref: "_common.yaml#/$defs/SPK"}
+  supersedes: {$ref: "_common.yaml#/$defs/ADR"}      # the decision of this part it replaces; going back is one new entry

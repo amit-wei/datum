@@ -9,6 +9,10 @@ $defs:
   HAZ: {type: string, pattern: "^HAZ-[0-9A-HJKMNP-TV-Z]{4}$"}
   REQ: {type: string, pattern: "^REQ-[0-9A-HJKMNP-TV-Z]{4}$"}
   PRF: {type: string, pattern: "^PRF-[0-9A-HJKMNP-TV-Z]{4}$"}
+  ADR: {type: string, pattern: "^ADR-[0-9A-HJKMNP-TV-Z]{4}$"}
+  RES: {type: string, pattern: "^RES-[0-9A-HJKMNP-TV-Z]{4}$"}
+  SPK: {type: string, pattern: "^SPK-[0-9A-HJKMNP-TV-Z]{4}$"}
+  PRT: {type: string, pattern: "^PRT-[0-9A-HJKMNP-TV-Z]{4}$"}
   SCN_step: {type: string, pattern: "^SCN-[0-9A-HJKMNP-TV-Z]{4}#[1-9][0-9]*$"}
   ELI_entry: {type: string, pattern: "^ELI-[0-9A-HJKMNP-TV-Z]{4}#[1-9][0-9]*$"}
   n: {type: integer, minimum: 1}
