@@ -1,0 +1,14 @@
+id: FUN-XTGX
+status: agreed
+name: Keep the chore list
+definition: |
+  Lets the person who runs the rota add, change and remove chores, each with how often
+  it must be done each week.
+inputs:
+  - name: chore added, changed or removed
+    holds: the chore's name and how many times a week it is done
+    from: person who runs the rota
+outputs:
+  - name: chores
+    holds: every chore and how often it is done
+    to: [FUN-7QPX]

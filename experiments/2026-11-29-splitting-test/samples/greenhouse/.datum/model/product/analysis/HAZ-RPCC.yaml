@@ -1,0 +1,8 @@
+id: HAZ-RPCC
+status: draft
+statement: The part is unable to tell the grower that it cannot act as intended.
+losses:
+- LOS-5D43
+arises_from:
+- FUN-B59M
+- FUN-F1TK

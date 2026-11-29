@@ -1,0 +1,30 @@
+id: FUN-MCY3
+status: draft
+name: Send an appointment reminder
+definition: Texts a patient before their appointment with the time and place, and texts again when it
+  is moved or cancelled.
+serves:
+- SCN-4CQ7#3
+inputs:
+- name: time of day
+  from: clock
+- name: patient record
+  holds: details and insurance
+  from: FUN-42SH
+- name: corrected patient record
+  from: FUN-3ZNZ
+- name: booked appointment
+  from: FUN-7KK1
+- name: moved appointment
+  from: FUN-XF2P
+- name: cancelled appointment
+  from: FUN-AJJB
+- name: reminder preference
+  from: FUN-E7Z0
+outputs:
+- name: reminder text
+  to:
+  - patient
+- name: reminder sent
+  to:
+  - FUN-ZP3P

@@ -1,0 +1,29 @@
+id: FUN-549N
+status: draft
+name: Cancel an order
+definition: Lets a customer cancel an order that is not yet ready, and frees its delivery slot.
+serves:
+- SCN-B4GG#2
+- SCN-VFVN#2
+inputs:
+- name: cancellation request
+  holds: which order
+  from: customer
+- name: confirmed order
+  from: FUN-JHPR
+- name: order marked ready
+  from: FUN-Q5GE
+outputs:
+- name: cancellation refused
+  holds: the reason, when the order is already ready
+  to:
+  - customer
+- name: cancelled order
+  holds: what was paid
+  to:
+  - FUN-PEWC
+  - FUN-WQZF
+  - FUN-B74H
+- name: slot freed
+  to:
+  - FUN-NK0B

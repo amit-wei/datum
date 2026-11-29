@@ -1,0 +1,58 @@
+id: ELI-SQZB
+date: "2026-11-29"
+entries:
+- n: 1
+  question: What is this for?
+  answer: Weekend contests. I log contacts quickly, get the score as I go, and send in the log afterwards.
+    Paper and a spreadsheet are too slow and I make mistakes.
+  need: true
+- n: 2
+  question: Who uses it, in what situation?
+  answer: Me, alone at my station, under time pressure. I type fast and need to keep my eyes on the radio.
+  need: true
+- n: 3
+  question: What must it connect to?
+  answer: My radio, over a serial connection. I want the frequency and mode to come in with each contact,
+    and I want to set the frequency from the logger.
+  constraint: true
+- n: 4
+  question: Where does it run?
+  answer: A laptop at the station, often with no internet in the field. It must work offline.
+  constraint: true
+- n: 5
+  question: What is the worst thing it could do?
+  answer: Lose contacts during a contest, or let me submit a log the organisers reject because of a format
+    error.
+  loss: true
+- n: 6
+  question: How does scoring work?
+  answer: 'Each contest has its own rules: what is exchanged, points per contact, multipliers. I want
+    it to apply those rules and show the score as I go.'
+  need: true
+- n: 7
+  question: How important is warning about duplicates?
+  answer: Very. A dupe is wasted time and can cost points. Warn me the moment I type the call sign, but
+    let me log it anyway if I want to.
+  need: true
+- n: 8
+  question: What do you do with the log at the end?
+  answer: Export it in the file format the contest asks for and email it to the organisers myself.
+  need: true
+- n: 9
+  question: What if the radio does not answer?
+  answer: Tell me, and let me carry on logging by typing the frequency by hand.
+  need: true
+- n: 10
+  question: Is there a rule it has to follow?
+  answer: Contest rules, which are set by the organisers. The call sign and my details must be right in
+    the export.
+  constraint: true
+- n: 11
+  question: Who sets it up and keeps it going?
+  answer: Me. I update it when I need to.
+  constraint: true
+- n: 12
+  question: Do the contests stay the same?
+  answer: 'Contest rules change each year, usually a little: new multipliers, different bands, a different
+    file format. I will need to change them without much effort. I also try new contests now and then.'
+  need: true

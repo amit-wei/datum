@@ -1,0 +1,18 @@
+id: SCN-AV1N
+status: draft
+name: Chase a late payment
+kind: main
+trigger: An invoice is past its due date.
+steps:
+- n: 1
+  by: product
+  what: Lists the overdue invoices.
+- n: 2
+  by: user
+  what: Chooses which to remind.
+- n: 3
+  by: product
+  what: Sends the reminders.
+outcome: Late payers have been reminded with the freelancer's agreement.
+needs:
+- ELI-7VR3#6

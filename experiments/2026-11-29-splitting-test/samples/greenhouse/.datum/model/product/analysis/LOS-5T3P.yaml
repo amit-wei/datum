@@ -1,0 +1,7 @@
+id: LOS-5T3P
+status: draft
+statement: The beds are flooded.
+to:
+- builder
+from:
+- ELI-TAJR#5

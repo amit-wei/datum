@@ -1,0 +1,23 @@
+id: FUN-2FXH
+status: draft
+name: Warn of a staffing shortfall
+definition: Compares a request, together with the leave already approved, against the minimum staffing
+  and warns the lead when too few people would be present on some day.
+serves:
+- SCN-S09D#3
+- SCN-AF41#3
+inputs:
+- name: leave request
+  holds: the days and the person
+  from: FUN-BAAN
+- name: minimum staffing rule
+  from: FUN-2H67
+- name: team members
+  from: FUN-JXE7
+- name: approved leave
+  from: FUN-5VTE
+outputs:
+- name: staffing warning
+  holds: the days that would be short, and by how many
+  to:
+  - FUN-1PTP

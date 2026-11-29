@@ -1,0 +1,18 @@
+id: SCN-HTBZ
+status: draft
+name: Check on the greenhouse
+kind: main
+trigger: The grower wants to know how the greenhouse is.
+steps:
+- n: 1
+  by: product
+  what: Shows the current conditions and state of vents and pumps.
+- n: 2
+  by: user
+  what: Chooses a period to look back at.
+- n: 3
+  by: product
+  what: Shows the history.
+outcome: The grower knows how things are and have been.
+needs:
+- ELI-TAJR#7

@@ -1,0 +1,25 @@
+id: FUN-WP98
+status: draft
+name: Identify the caller
+definition: Asks the caller who they are and matches them to a patient record, or says no match was found.
+serves:
+- SCN-XVFK#3
+- SCN-E5B3#1
+- SCN-4NWX#1
+inputs:
+- name: caller's identity details
+  holds: name and date of birth as spoken
+  from: caller
+- name: patient record
+  holds: details and insurance
+  from: FUN-42SH
+- name: corrected patient record
+  from: FUN-3ZNZ
+- name: call opened
+  from: FUN-KD8M
+outputs:
+- name: identified patient
+  to:
+  - FUN-0WMH
+  - FUN-XGTJ
+  - FUN-YFF3

@@ -1,0 +1,37 @@
+id: SCN-GJ80
+status: draft
+name: Order for pickup
+kind: main
+trigger: A customer wants bread or cakes to collect.
+steps:
+- n: 1
+  by: product
+  what: Shows the products on offer today.
+- n: 2
+  by: user
+  what: Chooses products and amounts.
+- n: 3
+  by: product
+  what: Totals the basket.
+- n: 4
+  by: user
+  what: Says pickup and the day.
+- n: 5
+  by: product
+  what: Takes the receiving choice.
+- n: 6
+  by: user
+  what: Pays.
+- n: 7
+  by: product
+  what: Takes the payment.
+- n: 8
+  by: product
+  what: Confirms the order.
+- n: 9
+  by: product
+  what: Shows the customer the state of the order.
+outcome: The order is paid and the bakery has it.
+needs:
+- ELI-ABJA#1
+- ELI-ABJA#4

@@ -1,0 +1,9 @@
+id: HAZ-C9HK
+status: draft
+statement: The part holds an invoice that differs from the one sent.
+losses:
+- LOS-2T2X
+arises_from:
+- FUN-E4YR
+- FUN-ZS3A
+- FUN-P9GT

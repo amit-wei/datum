@@ -1,0 +1,18 @@
+id: FUN-MDCY
+status: draft
+name: Show the team calendar
+definition: Shows, day by day, who is away and who is present, to everyone on the team.
+serves:
+- SCN-S09D#9
+- SCN-W60R#2
+- SCN-4ST9#4
+inputs:
+- name: team members
+  from: FUN-JXE7
+- name: approved leave
+  from: FUN-5VTE
+outputs:
+- name: team calendar
+  to:
+  - team member
+  - lead

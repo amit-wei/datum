@@ -1,0 +1,13 @@
+id: FUN-V6B2
+status: agreed
+name: Send each person their chores
+definition: |
+  Every Monday morning, sends each person in the household a message listing the chores
+  they have this week.
+inputs:
+  - name: week's rota
+    from: FUN-7QPX
+outputs:
+  - name: chore message
+    holds: the person's chores for the week
+    to: [each person's phone]

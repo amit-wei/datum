@@ -1,0 +1,18 @@
+id: FUN-B74H
+status: draft
+name: Show a customer their order's state
+definition: Shows a customer whether their order is confirmed, ready or cancelled.
+serves:
+- SCN-GJ80#9
+- SCN-B4GG#4
+inputs:
+- name: confirmed order
+  from: FUN-JHPR
+- name: order marked ready
+  from: FUN-Q5GE
+- name: cancelled order
+  from: FUN-549N
+outputs:
+- name: order state
+  to:
+  - customer

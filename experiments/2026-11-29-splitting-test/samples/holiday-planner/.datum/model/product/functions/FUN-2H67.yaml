@@ -1,0 +1,15 @@
+id: FUN-2H67
+status: draft
+name: Set the minimum staffing
+definition: Lets a lead say how many people must be present on each working day, for the whole team or
+  for a role.
+serves:
+- SCN-1Q2S#4
+inputs:
+- name: minimum staffing rule
+  holds: the number of people needed present, and for whom it holds
+  from: lead
+outputs:
+- name: minimum staffing rule
+  to:
+  - FUN-2FXH

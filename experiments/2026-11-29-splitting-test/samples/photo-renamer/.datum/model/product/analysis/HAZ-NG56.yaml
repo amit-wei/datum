@@ -1,0 +1,8 @@
+id: HAZ-NG56
+status: draft
+statement: The part gives two photos the same new name.
+losses:
+- LOS-Q681
+arises_from:
+- FUN-N5BZ
+- FUN-E32S

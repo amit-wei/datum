@@ -1,0 +1,30 @@
+id: ELI-SG0A
+date: "2026-11-29"
+entries:
+  - n: 1
+    question: What problem does this solve for you?
+    answer: "Four of us share a flat and we argue about whose turn it is to do the bins, the bathroom and the hoovering. I want something that just tells everyone."
+    need: true
+  - n: 2
+    question: How should the chores be shared out?
+    answer: "By turns. Nobody gets the same chore two weeks running, and everyone does about the same amount."
+    need: true
+  - n: 3
+    question: How does everyone find out their chores?
+    answer: "Every Monday morning each of us gets a text with our chores. It has to be a text for now, because one flatmate has no smartphone. When she moves out next year we will probably switch to our group chat app instead, and we have not picked which one."
+    need: true
+    constraint: true
+  - n: 4
+    question: Where does it run?
+    answer: "On the old laptop that stays on in the hall. Nobody else has to install anything."
+    constraint: true
+  - n: 5
+    question: Who uses it, and does anything about the people matter?
+    answer: "I run it. The others only get the texts and tell it when they have done a chore. Nothing special about any of us."
+    constraint: true
+  - n: 6
+    question: Is there a standard or law it has to follow?
+    answer: "Not that I know of. It's our own flat."
+  - n: 7
+    question: Does anything matter about installing it or looking after it?
+    answer: "No. I set it up myself and look after it."

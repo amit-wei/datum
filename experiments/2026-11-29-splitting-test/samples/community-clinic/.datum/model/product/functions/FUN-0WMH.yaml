@@ -1,0 +1,31 @@
+id: FUN-0WMH
+status: draft
+name: Take an appointment request from a caller
+definition: Asks the caller what they want done to an appointment and which time suits, offers free times,
+  and passes on the request.
+serves:
+- SCN-XVFK#4
+- SCN-E5B3#2
+inputs:
+- name: caller's choice
+  holds: a time or appointment chosen
+  from: caller
+- name: free times
+  from: FUN-N4JA
+- name: caller wants an appointment
+  from: FUN-KD8M
+- name: identified patient
+  from: FUN-WP98
+outputs:
+- name: times offered
+  to:
+  - caller
+- name: booking request
+  to:
+  - FUN-7KK1
+- name: move request
+  to:
+  - FUN-XF2P
+- name: cancel request
+  to:
+  - FUN-AJJB

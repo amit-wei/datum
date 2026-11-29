@@ -1,0 +1,12 @@
+id: HAZ-HWZS
+status: draft
+statement: The part changes an appointment for someone other than the patient who asked.
+losses:
+- LOS-324W
+arises_from:
+- FUN-WP98
+- FUN-0WMH
+- FUN-7KK1
+- FUN-XF2P
+- FUN-AJJB
+- FUN-ZP3P

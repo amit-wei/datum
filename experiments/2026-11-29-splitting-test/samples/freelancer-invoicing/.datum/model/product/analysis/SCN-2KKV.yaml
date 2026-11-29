@@ -1,0 +1,18 @@
+id: SCN-2KKV
+status: draft
+name: Record work to bill
+kind: main
+trigger: The freelancer has worked for a client.
+steps:
+- n: 1
+  by: user
+  what: Enters the time worked or an item.
+- n: 2
+  by: product
+  what: Records the time.
+- n: 3
+  by: product
+  what: Records the item.
+outcome: The work is waiting to be billed.
+needs:
+- ELI-7VR3#4

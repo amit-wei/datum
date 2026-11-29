@@ -1,0 +1,37 @@
+id: SCN-S09D
+status: draft
+name: Ask for leave and get an answer
+kind: main
+trigger: A team member wants time off.
+steps:
+- n: 1
+  by: user
+  what: Asks for leave for some days.
+- n: 2
+  by: product
+  what: Takes the request.
+- n: 3
+  by: product
+  what: Checks the days against the minimum staffing and warns the lead if the team would be short.
+- n: 4
+  by: user
+  what: The lead reads the request and any warning.
+- n: 5
+  by: product
+  what: Takes the lead's decision.
+- n: 6
+  by: product
+  what: Keeps the leave if it was approved.
+- n: 7
+  by: product
+  what: Tells the team member the decision.
+- n: 8
+  by: product
+  what: Shows the team member the state of their requests.
+- n: 9
+  by: product
+  what: Shows the leave on the team calendar.
+outcome: The team member knows the answer and the calendar is up to date.
+needs:
+- ELI-PEFY#1
+- ELI-PEFY#2

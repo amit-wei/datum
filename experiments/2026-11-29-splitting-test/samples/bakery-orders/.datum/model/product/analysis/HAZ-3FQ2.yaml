@@ -1,0 +1,8 @@
+id: HAZ-3FQ2
+status: draft
+statement: The part holds customers' names, addresses and phone numbers.
+losses:
+- LOS-2EX5
+arises_from:
+- FUN-NR3Q
+- FUN-PEWC

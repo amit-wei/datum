@@ -1,0 +1,15 @@
+id: FUN-2KF1
+status: draft
+name: Define a contest's submission format
+definition: Lets the operator describe the file the contest organisers want, its header and how each contact
+  is written.
+serves:
+- SCN-FJCX#4
+inputs:
+- name: submission format
+  holds: header lines and the layout of each contact
+  from: operator
+outputs:
+- name: submission format
+  to:
+  - FUN-8VQA

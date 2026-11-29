@@ -1,0 +1,16 @@
+id: FUN-JXE7
+status: draft
+name: Maintain the team's members
+definition: Lets a lead add a person to the team or take one off, with their role, so planning counts
+  the right people.
+serves:
+- SCN-1Q2S#2
+inputs:
+- name: change to the team
+  holds: who joins or leaves, and the role
+  from: lead
+outputs:
+- name: team members
+  to:
+  - FUN-2FXH
+  - FUN-MDCY

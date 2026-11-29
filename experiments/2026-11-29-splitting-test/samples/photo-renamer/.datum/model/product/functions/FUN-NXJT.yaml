@@ -1,0 +1,15 @@
+id: FUN-NXJT
+status: draft
+name: Choose the photos to rename
+definition: Takes the folder or the files the user points at and lists the photos found there, for the
+  later functions to work on.
+serves:
+- SCN-M8RB#2
+inputs:
+- name: folder or files
+  holds: the place the user points at
+  from: user
+outputs:
+- name: photos chosen
+  to:
+  - FUN-2YM6

@@ -1,0 +1,15 @@
+id: FUN-N6AM
+status: draft
+name: Keep the household list
+definition: |
+  Lets the person who runs the rota add and remove the people who share the chores and
+  change where messages reach them, so the rota is made for whoever lives in the flat now
+  and each of them can be reached.
+inputs:
+  - name: person joining, leaving or changing contact details
+    holds: a name, whether they join, leave or change, and where messages reach them
+    from: person who runs the rota
+outputs:
+  - name: household
+    holds: the people who share the chores, and where messages reach each of them
+    to: [FUN-7QPX, FUN-C5AE, FUN-V6B2]

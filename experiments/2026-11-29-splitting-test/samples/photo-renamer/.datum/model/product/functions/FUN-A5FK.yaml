@@ -1,0 +1,15 @@
+id: FUN-A5FK
+status: draft
+name: Report the photos left out
+definition: Tells the user which photos were skipped because they carry no date, so the user can deal
+  with them.
+serves:
+- SCN-6BMS#3
+inputs:
+- name: photos without a date
+  from: FUN-2YM6
+outputs:
+- name: skipped photos
+  holds: the photos without a date
+  to:
+  - user

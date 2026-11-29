@@ -1,0 +1,7 @@
+id: LOS-2T2X
+status: draft
+statement: An invoice that was sent is altered.
+to:
+- user
+from:
+- ELI-7VR3#7

@@ -1,0 +1,24 @@
+id: FUN-NR3Q
+status: draft
+name: Choose pickup or delivery
+definition: Lets the customer say whether they will collect the order or have it delivered, and give the
+  day, and for a delivery the address.
+serves:
+- SCN-GJ80#5
+- SCN-CK0Y#2
+inputs:
+- name: receiving choice
+  holds: pickup or delivery, the day, and the address for a delivery
+  from: customer
+- name: basket
+  holds: products, amounts and total
+  from: FUN-2XJK
+outputs:
+- name: order for delivery
+  holds: the address and the day
+  to:
+  - FUN-TXKZ
+- name: order for pickup
+  holds: products, total and the day
+  to:
+  - FUN-0K98

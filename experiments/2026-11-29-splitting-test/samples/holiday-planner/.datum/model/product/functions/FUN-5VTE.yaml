@@ -1,0 +1,18 @@
+id: FUN-5VTE
+status: draft
+name: Keep the approved leave
+definition: Keeps each approved leave, and removes it when it is withdrawn, so that everyone sees the
+  same plan.
+serves:
+- SCN-S09D#6
+- SCN-4ST9#3
+inputs:
+- name: decision
+  from: FUN-1PTP
+- name: withdrawal
+  from: FUN-D3SA
+outputs:
+- name: approved leave
+  to:
+  - FUN-2FXH
+  - FUN-MDCY

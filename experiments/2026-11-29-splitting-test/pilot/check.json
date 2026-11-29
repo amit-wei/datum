@@ -1,0 +1,52 @@
+{
+  "samples": [
+    {
+      "sample": "pilot-chore-rota",
+      "runs": 1,
+      "outcomes": [
+        "split"
+      ],
+      "same_outcome": true,
+      "pair_agreement_mean": null,
+      "pair_agreement_min": null,
+      "identical_pairs": "0/0",
+      "validator_clean": "1/1"
+    }
+  ],
+  "runs": [
+    {
+      "run": "pilot-chore-rota-r1-4f5439",
+      "sample": "pilot-chore-rota",
+      "status": "stopped by hand: went on to reopen functional analysis",
+      "replies": 2,
+      "cost_usd": 2.257,
+      "outcome": "split",
+      "children": 2,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [
+        "FUN-7QPX",
+        "FUN-C5AE",
+        "FUN-N6AM",
+        "FUN-V6B2"
+      ],
+      "groups": [
+        [
+          "FUN-7QPX",
+          "FUN-XTGX"
+        ],
+        [
+          "FUN-C5AE",
+          "FUN-N6AM"
+        ],
+        [
+          "FUN-V6B2"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    }
+  ]
+}

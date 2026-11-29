@@ -1,0 +1,15 @@
+id: SCN-08AC
+status: draft
+name: Correct a note
+kind: variation
+trigger: A clinician finds an error in a note.
+steps:
+- n: 1
+  by: user
+  what: Writes the correction.
+- n: 2
+  by: product
+  what: Adds the amendment and keeps the original.
+outcome: The note shows the correction and the original.
+needs:
+- ELI-10G8#7

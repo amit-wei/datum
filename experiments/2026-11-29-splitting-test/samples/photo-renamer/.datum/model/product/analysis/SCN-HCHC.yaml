@@ -1,0 +1,21 @@
+id: SCN-HCHC
+status: draft
+name: Look at the planned names without changing anything
+kind: variation
+trigger: The user wants to see the result before committing.
+steps:
+- n: 1
+  by: user
+  what: Runs the tool on a folder and picks a pattern.
+- n: 2
+  by: product
+  what: Shows the planned renames.
+- n: 3
+  by: user
+  what: Decides not to go ahead.
+- n: 4
+  by: product
+  what: Leaves every photo with its old name.
+outcome: Nothing was changed and the user has seen what would happen.
+needs:
+- ELI-YA8X#6

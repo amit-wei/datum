@@ -1,0 +1,18 @@
+id: FUN-2YM6
+status: draft
+name: Read the date a photo was taken
+definition: Finds the date and time each chosen photo was taken, from the photo itself, and separates
+  the photos that have none.
+serves:
+- SCN-M8RB#3
+- SCN-6BMS#2
+inputs:
+- name: photos chosen
+  from: FUN-NXJT
+outputs:
+- name: photos with their dates
+  to:
+  - FUN-N5BZ
+- name: photos without a date
+  to:
+  - FUN-A5FK

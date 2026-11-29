@@ -1,0 +1,14 @@
+id: FUN-X02B
+status: draft
+name: Set the watering schedules
+definition: Lets the grower say at which times of day, and on which days, each pump runs and for how long.
+serves:
+- SCN-ANN8#4
+inputs:
+- name: schedule
+  holds: the pump, the times and the days
+  from: grower
+outputs:
+- name: schedules
+  to:
+  - FUN-0T69

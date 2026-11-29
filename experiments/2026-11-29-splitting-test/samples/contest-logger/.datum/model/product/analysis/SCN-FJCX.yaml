@@ -1,0 +1,23 @@
+id: SCN-FJCX
+status: draft
+name: Prepare the contest's rules and format
+kind: variation
+trigger: A contest is new or its rules have changed since last year.
+steps:
+- n: 1
+  by: user
+  what: Describes the exchange, points and multipliers.
+- n: 2
+  by: product
+  what: Takes the contest rules.
+- n: 3
+  by: user
+  what: Describes the file the organisers want.
+- n: 4
+  by: product
+  what: Takes the submission format.
+outcome: The logger scores and exports by the contest's current rules.
+needs:
+- ELI-SQZB#6
+- ELI-SQZB#8
+- ELI-SQZB#12

@@ -1,0 +1,15 @@
+id: SCN-K01W
+status: draft
+name: Year end
+kind: main
+trigger: The year ends.
+steps:
+- n: 1
+  by: user
+  what: Asks for the summary of a year.
+- n: 2
+  by: product
+  what: Gives the billed, paid and tax by client and country.
+outcome: The freelancer has what the accountant needs.
+needs:
+- ELI-7VR3#8

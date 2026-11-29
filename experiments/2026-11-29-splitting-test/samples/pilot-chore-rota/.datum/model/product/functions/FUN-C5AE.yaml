@@ -1,0 +1,16 @@
+id: FUN-C5AE
+status: agreed
+name: Mark a chore done
+definition: |
+  Lets a person mark one of this week's chores as done, so next week's rota knows who
+  did what.
+inputs:
+  - name: week's rota
+    from: FUN-7QPX
+  - name: chore done
+    holds: which chore, and who did it
+    from: person in the household
+outputs:
+  - name: chores done last week
+    holds: each chore done and who did it
+    to: [FUN-7QPX]

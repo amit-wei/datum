@@ -1,0 +1,52 @@
+id: ELI-PEFY
+date: '2026-11-29'
+entries:
+- n: 1
+  question: What is the problem you want solved?
+  answer: Our team of about twenty keeps clashing on holidays. Requests come by email, the calendar is
+    a spreadsheet nobody updates, and a few times we had nobody covering support.
+  need: true
+- n: 2
+  question: Who uses it and what do they do?
+  answer: Team members ask for leave. The team lead approves or declines. Everyone looks at who is away.
+  need: true
+- n: 3
+  question: Where does it have to run?
+  answer: In the browser. People use their work laptops, sometimes a phone.
+  constraint: true
+- n: 4
+  question: Where can the data live?
+  answer: On our own company server. The leave data must not go to an outside service.
+  constraint: true
+- n: 5
+  question: What is the worst thing it could do?
+  answer: Approve leave that leaves the team short without the lead noticing. Or lose an approved leave
+    so someone books travel and then it is gone.
+  loss: true
+- n: 6
+  question: Should the staffing rule stop a request or only warn?
+  answer: Only warn. The lead decides; sometimes we accept being short for a few days.
+  need: true
+- n: 7
+  question: Is the minimum the same for the whole team?
+  answer: One number for the whole team to start. Leads may want it per role.
+  need: true
+- n: 8
+  question: Does it need to follow a law or policy?
+  answer: Staff leave records are personal data, so only the team and the lead should see them. No other
+    rule that I know of.
+  constraint: true
+  loss: true
+- n: 9
+  question: Who sets it up and keeps it going?
+  answer: Our IT person will install it on the server and look after it. I will add and remove people.
+  constraint: true
+- n: 10
+  question: Will the way you do leave stay the same?
+  answer: We may change our leave policy next year, for example carry-over of unused days. I do not know
+    how yet.
+  need: true
+- n: 11
+  question: Do people need to see their remaining days?
+  answer: Not now. HR keeps the allowance.
+  need: true

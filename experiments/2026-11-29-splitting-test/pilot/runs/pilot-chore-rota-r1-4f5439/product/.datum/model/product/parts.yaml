@@ -1,0 +1,18 @@
+parts:
+  - id: PRT-70YW
+    status: draft
+    folder: rota
+    purpose: >-
+      Knows who lives in the flat, what the chores are, whose turn each one is and what has been
+      done. Holds the model of turns: a "turn", whose go it is at a chore, is worked out from the household, how often each chore is due, last week's rota and the record of chores done,
+      and means nothing to the carrying of messages.
+    contributes_to: [FUN-N6AM, FUN-XTGX, FUN-7QPX, FUN-C5AE]
+  - id: PRT-JWBR
+    status: draft
+    folder: messaging
+    purpose: >-
+      Carries messages between the product and each person: their chores out on Monday morning,
+      and their done reports back. Hides the decision of which message channel is used, and so
+      how a person is addressed and recognised on it: text now, probably a group chat app, not
+      yet picked, next year (ELI-SG0A#3).
+    contributes_to: [FUN-N6AM, FUN-C5AE, FUN-V6B2]

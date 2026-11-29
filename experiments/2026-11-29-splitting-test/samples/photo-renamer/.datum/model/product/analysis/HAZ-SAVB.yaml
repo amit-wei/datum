@@ -1,0 +1,8 @@
+id: HAZ-SAVB
+status: draft
+statement: The part gives a photo a date that it does not carry.
+losses:
+- LOS-XFRZ
+arises_from:
+- FUN-2YM6
+- FUN-N5BZ

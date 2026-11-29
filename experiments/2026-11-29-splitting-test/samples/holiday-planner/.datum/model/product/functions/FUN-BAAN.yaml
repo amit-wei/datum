@@ -1,0 +1,19 @@
+id: FUN-BAAN
+status: draft
+name: Request leave
+definition: Lets a team member ask for time off for a stretch of days, with a reason if they wish, so
+  that the lead can decide.
+serves:
+- SCN-S09D#2
+- SCN-AF41#2
+inputs:
+- name: leave wanted
+  holds: the first and last day, the kind of leave and an optional note
+  from: team member
+outputs:
+- name: leave request
+  holds: the days and the person
+  to:
+  - FUN-2FXH
+  - FUN-1PTP
+  - FUN-FGWF

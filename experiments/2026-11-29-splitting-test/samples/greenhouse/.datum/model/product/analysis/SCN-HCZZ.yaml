@@ -1,0 +1,25 @@
+id: SCN-HCZZ
+status: draft
+name: The greenhouse looks after itself
+kind: main
+trigger: The greenhouse conditions move away from what the grower wants.
+steps:
+- n: 1
+  by: product
+  what: Takes the temperature, humidity and soil moisture.
+- n: 2
+  by: product
+  what: Compares the readings with the grower's rules.
+- n: 3
+  by: product
+  what: Opens or closes the vents.
+- n: 4
+  by: product
+  what: Runs the pumps.
+- n: 5
+  by: product
+  what: Keeps the readings and actions.
+outcome: Conditions return to what the rules ask for.
+needs:
+- ELI-TAJR#1
+- ELI-TAJR#3

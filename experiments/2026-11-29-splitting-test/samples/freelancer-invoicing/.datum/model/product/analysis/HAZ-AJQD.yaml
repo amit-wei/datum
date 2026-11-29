@@ -1,0 +1,9 @@
+id: HAZ-AJQD
+status: draft
+statement: The part issues an invoice with tax that does not match the client's country.
+losses:
+- LOS-CMDX
+arises_from:
+- FUN-2HJS
+- FUN-E4YR
+- FUN-5C3B

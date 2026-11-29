@@ -1,0 +1,7 @@
+id: LOS-JSZR
+status: draft
+statement: People outside the team see staff leave records.
+to:
+- user
+from:
+- ELI-PEFY#8

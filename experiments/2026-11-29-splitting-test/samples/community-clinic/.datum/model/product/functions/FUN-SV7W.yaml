@@ -1,0 +1,14 @@
+id: FUN-SV7W
+status: draft
+name: Set the clinic's opening hours
+definition: Lets the clinic manager say when the clinic is open, including holidays and closures.
+serves:
+- SCN-78V8#4
+inputs:
+- name: opening hours
+  holds: the weekly hours and exceptions
+  from: clinic manager
+outputs:
+- name: opening hours
+  to:
+  - FUN-MQME

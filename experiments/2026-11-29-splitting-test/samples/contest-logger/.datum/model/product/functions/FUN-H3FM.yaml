@@ -1,0 +1,18 @@
+id: FUN-H3FM
+status: draft
+name: Define a contest's rules
+definition: 'Lets the operator describe a contest: its exchange, which contacts count, how many points
+  each is worth and what counts as a multiplier.'
+serves:
+- SCN-FJCX#2
+inputs:
+- name: contest rules
+  holds: exchange, points, multipliers and valid bands and modes
+  from: operator
+outputs:
+- name: contest rules
+  to:
+  - FUN-EBYV
+  - FUN-K1WW
+  - FUN-V9GC
+  - FUN-ZZ5Q

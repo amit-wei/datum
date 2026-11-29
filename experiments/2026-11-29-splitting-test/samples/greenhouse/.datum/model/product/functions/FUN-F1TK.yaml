@@ -1,0 +1,18 @@
+id: FUN-F1TK
+status: draft
+name: Send an alert about a silent sensor
+definition: Sends a message to the grower's phone when a sensor has given no reading for a time.
+serves:
+- SCN-CYZS#2
+inputs:
+- name: sensor fault
+  from: FUN-3K2D
+- name: sensor fault
+  from: FUN-A2FC
+- name: sensor fault
+  from: FUN-05B8
+outputs:
+- name: sensor alert
+  holds: which sensor has gone silent
+  to:
+  - grower's phone

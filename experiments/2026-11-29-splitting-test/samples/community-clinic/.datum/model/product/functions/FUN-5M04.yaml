@@ -1,0 +1,19 @@
+id: FUN-5M04
+status: draft
+name: Show the claims needing attention
+definition: Shows the front desk the claims that are not yet sent, were rejected or have had no answer
+  for long.
+serves:
+- SCN-6DWF#6
+- SCN-T1TF#2
+inputs:
+- name: claim
+  from: FUN-GH35
+- name: submitted claim
+  from: FUN-E3GM
+- name: claim outcome
+  from: FUN-C58C
+outputs:
+- name: claims needing attention
+  to:
+  - front desk

@@ -1,0 +1,19 @@
+id: FUN-N5BZ
+status: draft
+name: Work out the new name of each photo
+definition: Gives each dated photo a new name from its date and the pattern, and makes sure no two photos
+  get the same name.
+serves:
+- SCN-M8RB#6
+- SCN-6BMS#4
+- SCN-CVAZ#1
+inputs:
+- name: photos with their dates
+  from: FUN-2YM6
+- name: naming pattern
+  from: FUN-J40C
+outputs:
+- name: planned renames
+  to:
+  - FUN-DXMY
+  - FUN-E32S

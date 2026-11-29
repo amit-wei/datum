@@ -1,0 +1,20 @@
+id: FUN-E3GM
+status: draft
+name: Submit a claim to the insurer
+definition: Sends a prepared claim to the patient's insurer once the front desk says to.
+serves:
+- SCN-6DWF#3
+inputs:
+- name: go-ahead to submit
+  holds: which claims
+  from: front desk
+- name: claim
+  from: FUN-GH35
+outputs:
+- name: claim submission
+  to:
+  - insurer
+- name: submitted claim
+  to:
+  - FUN-5M04
+  - FUN-C58C

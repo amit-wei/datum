@@ -1,0 +1,21 @@
+id: SCN-8GJ8
+status: draft
+name: The bakery handles the day's orders
+kind: main
+trigger: The bakery starts its day.
+steps:
+- n: 1
+  by: product
+  what: Shows the day's orders.
+- n: 2
+  by: user
+  what: Bakes and packs an order, then marks it ready.
+- n: 3
+  by: product
+  what: Takes the ready mark.
+- n: 4
+  by: product
+  what: Tells the customer it is ready.
+outcome: Each customer knows when their order is ready.
+needs:
+- ELI-ABJA#6

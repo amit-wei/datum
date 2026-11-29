@@ -1,0 +1,8 @@
+id: HAZ-8BA4
+status: draft
+statement: The part renames photos the user has not seen the planned names of.
+losses:
+- LOS-Q681
+arises_from:
+- FUN-DXMY
+- FUN-E32S

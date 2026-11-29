@@ -1,0 +1,21 @@
+id: FUN-XGTJ
+status: draft
+name: Hand a call over to staff
+definition: Passes a call to a member of staff, with what the caller wanted and who they are, when the
+  caller asks or the call cannot be dealt with.
+serves:
+- SCN-XSE8#2
+- SCN-4NWX#2
+inputs:
+- name: caller wants staff
+  from: FUN-KD8M
+- name: identified patient
+  from: FUN-WP98
+outputs:
+- name: handed-over call
+  holds: the caller, who they are and what they wanted
+  to:
+  - front desk
+- name: handover
+  to:
+  - FUN-YFF3

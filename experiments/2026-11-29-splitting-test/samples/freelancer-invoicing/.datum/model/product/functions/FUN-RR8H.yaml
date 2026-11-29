@@ -1,0 +1,23 @@
+id: FUN-RR8H
+status: draft
+name: Show the invoices and their state
+definition: Shows the freelancer every invoice with its client, amount and whether it is draft, sent,
+  paid or overdue.
+serves:
+- SCN-NWGF#4
+- SCN-J3BD#3
+inputs:
+- name: invoice
+  from: FUN-E4YR
+- name: invoice sent
+  from: FUN-P9GT
+- name: payment
+  from: FUN-EYA6
+- name: credit note
+  from: FUN-ZS3A
+- name: overdue invoices
+  from: FUN-1J1Y
+outputs:
+- name: invoice list
+  to:
+  - freelancer

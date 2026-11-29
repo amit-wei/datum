@@ -1,0 +1,21 @@
+id: SCN-4ST9
+status: draft
+name: Give up leave already approved
+kind: variation
+trigger: A team member no longer wants leave that was approved.
+steps:
+- n: 1
+  by: user
+  what: Withdraws the leave.
+- n: 2
+  by: product
+  what: Takes the withdrawal.
+- n: 3
+  by: product
+  what: Removes the approved leave.
+- n: 4
+  by: product
+  what: Shows the calendar without it.
+outcome: The calendar no longer shows the person away.
+needs:
+- ELI-PEFY#5

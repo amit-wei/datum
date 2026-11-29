@@ -1,0 +1,15 @@
+c06ef4d 2026-11-29 18:50:47 +0100 close functional analysis
+
+ .datum/model/product/steps.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+92e6798 2026-11-29 18:50:47 +0100 functional analysis of the product
+
+ .datum/model/product/analysis/ELI-SG0A.yaml  | 30 ++++++++++++++++++++++++++++
+ .datum/model/product/functions/FUN-7QPX.yaml | 17 ++++++++++++++++
+ .datum/model/product/functions/FUN-C5AE.yaml | 16 +++++++++++++++
+ .datum/model/product/functions/FUN-N6AM.yaml | 14 +++++++++++++
+ .datum/model/product/functions/FUN-V6B2.yaml | 13 ++++++++++++
+ .datum/model/product/functions/FUN-XTGX.yaml | 14 +++++++++++++
+ .datum/model/product/steps.yaml              |  1 +
+ CLAUDE.md                                    |  1 +
+ 8 files changed, 106 insertions(+)

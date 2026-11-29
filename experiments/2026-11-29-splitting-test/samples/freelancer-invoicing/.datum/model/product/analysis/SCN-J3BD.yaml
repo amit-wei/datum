@@ -1,0 +1,18 @@
+id: SCN-J3BD
+status: draft
+name: Record a payment
+kind: main
+trigger: A client pays.
+steps:
+- n: 1
+  by: user
+  what: Enters the payment.
+- n: 2
+  by: product
+  what: Records it against the invoice.
+- n: 3
+  by: product
+  what: Shows the invoice as paid.
+outcome: The invoice is shown as paid.
+needs:
+- ELI-7VR3#1

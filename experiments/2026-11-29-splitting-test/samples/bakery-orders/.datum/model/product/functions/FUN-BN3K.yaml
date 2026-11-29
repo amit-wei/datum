@@ -1,0 +1,13 @@
+id: FUN-BN3K
+status: draft
+name: Browse the catalogue
+definition: Shows a customer the products on offer today, with prices and descriptions.
+serves:
+- SCN-GJ80#1
+inputs:
+- name: catalogue
+  from: FUN-QXVN
+outputs:
+- name: catalogue view
+  to:
+  - customer

@@ -1,0 +1,7 @@
+id: LOS-T9QA
+status: draft
+statement: An invoice goes unpaid and unchased without the freelancer knowing.
+to:
+- user
+from:
+- ELI-7VR3#5

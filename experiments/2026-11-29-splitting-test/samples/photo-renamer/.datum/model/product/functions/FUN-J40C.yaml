@@ -1,0 +1,15 @@
+id: FUN-J40C
+status: draft
+name: Choose the naming pattern
+definition: Lets the user say how the new names are built from the date, such as year-month-day, and keeps
+  that choice for the run.
+serves:
+- SCN-M8RB#5
+inputs:
+- name: naming pattern
+  holds: the parts of the date and any fixed text the user wants in the name
+  from: user
+outputs:
+- name: naming pattern
+  to:
+  - FUN-N5BZ

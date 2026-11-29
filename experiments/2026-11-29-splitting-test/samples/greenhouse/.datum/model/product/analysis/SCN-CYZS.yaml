@@ -1,0 +1,15 @@
+id: SCN-CYZS
+status: draft
+name: A sensor goes quiet
+kind: failure
+trigger: A sensor stops giving readings.
+steps:
+- n: 1
+  by: product
+  what: Notices the missing reading.
+- n: 2
+  by: product
+  what: Sends a message to the grower's phone.
+outcome: The grower knows the sensor has failed.
+needs:
+- ELI-TAJR#6

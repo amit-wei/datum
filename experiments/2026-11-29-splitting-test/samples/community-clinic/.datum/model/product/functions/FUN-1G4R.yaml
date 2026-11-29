@@ -1,0 +1,17 @@
+id: FUN-1G4R
+status: draft
+name: Show who has opened a patient's record
+definition: Shows the clinic manager who looked at a patient's record and when.
+serves:
+- SCN-78V8#5
+inputs:
+- name: patient to check
+  from: clinic manager
+- name: record opened
+  from: FUN-WYM3
+- name: record opened
+  from: FUN-ADZQ
+outputs:
+- name: access history
+  to:
+  - clinic manager

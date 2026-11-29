@@ -1,0 +1,7 @@
+id: LOS-2PMG
+status: draft
+statement: An approved leave is lost.
+to:
+- user
+from:
+- ELI-PEFY#5

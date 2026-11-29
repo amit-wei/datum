@@ -1,0 +1,57 @@
+id: ELI-ABJA
+date: '2026-11-29'
+entries:
+- n: 1
+  question: What do you want online ordering to do for the bakery?
+  answer: Let customers order bread and cakes ahead and pay, so I stop taking orders by phone and writing
+    them on paper.
+  need: true
+- n: 2
+  question: Who uses it?
+  answer: Customers, mostly on their phones, many of them older regulars. And two of us in the bakery
+    who bake and pack.
+  need: true
+- n: 3
+  question: Pickup, delivery or both?
+  answer: Both. Pickup in the shop, and we deliver in the town with our own van on set days and times.
+  need: true
+- n: 4
+  question: How does a customer pay?
+  answer: Online when they order, by card. No paying at the door.
+  constraint: true
+- n: 5
+  question: What is the worst thing that could go wrong?
+  answer: A customer pays and the order never reaches us. Or we take more deliveries for a slot than the
+    van can do.
+  loss: true
+- n: 6
+  question: What do you see each morning?
+  answer: A list of the day's orders, what to bake, who is collecting and who is getting a delivery. I
+    tick them off as they are ready.
+  need: true
+- n: 7
+  question: Can an order be cancelled?
+  answer: Until we have marked it ready. The customer gets their money back.
+  need: true
+- n: 8
+  question: What if a product is sold out?
+  answer: I want to mark it as gone for the day, so nobody orders it.
+  need: true
+- n: 9
+  question: Are there allergy or labelling rules?
+  answer: Yes, products must show their allergens. I will write them in the descriptions.
+  constraint: true
+- n: 10
+  question: Whose data is it and what happens to it?
+  answer: Customer names, addresses and phone numbers. I do not want to give them to anyone else.
+  constraint: true
+  loss: true
+- n: 11
+  question: How do you get it going and who looks after it?
+  answer: I am not technical. I need to change products and slots myself, without calling anyone.
+  constraint: true
+- n: 12
+  question: Will the shop stay the same?
+  answer: We may switch to a different payment provider, our bank is raising its fees. And we might start
+    selling coffee and drinks next year.
+  need: true

@@ -1,0 +1,24 @@
+id: SCN-NWGF
+status: draft
+name: Invoice a client
+kind: main
+trigger: The freelancer is ready to bill a client.
+steps:
+- n: 1
+  by: user
+  what: Asks for an invoice for the client.
+- n: 2
+  by: product
+  what: Creates the invoice with the country's tax and a number.
+- n: 3
+  by: product
+  what: Sends it to the client.
+- n: 4
+  by: product
+  what: Lists it as sent.
+outcome: The client has an invoice with the correct tax.
+needs:
+- ELI-7VR3#1
+- ELI-7VR3#3
+- ELI-7VR3#5
+- ELI-7VR3#10

@@ -1,0 +1,38 @@
+id: SCN-M8RB
+status: draft
+name: Rename a folder of photos by date
+kind: main
+trigger: The user wants a folder of photos named by the date they were taken.
+steps:
+- n: 1
+  by: user
+  what: Points the tool at a folder of photos.
+- n: 2
+  by: product
+  what: Lists the photos it finds there.
+- n: 3
+  by: product
+  what: Reads the date each photo was taken.
+- n: 4
+  by: user
+  what: Picks the naming pattern.
+- n: 5
+  by: product
+  what: Takes the pattern for this run.
+- n: 6
+  by: product
+  what: Works out the new name of each dated photo.
+- n: 7
+  by: product
+  what: Shows the planned renames.
+- n: 8
+  by: user
+  what: Checks the list and tells the tool to go ahead.
+- n: 9
+  by: product
+  what: Renames the photos and reports what was done.
+outcome: The photos carry their dates in their names, and the user knows what changed.
+needs:
+- ELI-YA8X#1
+- ELI-YA8X#3
+- ELI-YA8X#6

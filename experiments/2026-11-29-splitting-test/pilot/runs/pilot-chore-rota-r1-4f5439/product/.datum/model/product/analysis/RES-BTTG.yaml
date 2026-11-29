@@ -1,0 +1,116 @@
+id: RES-BTTG
+date: "2026-11-29"
+question: |
+  How do known products that do FUN-N6AM, FUN-XTGX, FUN-7QPX, FUN-C5AE and FUN-V6B2 divide them
+  into logical parts, and is any function, or the whole product, usually bought or reused as one thing?
+  Narrowed to: what a few chore-rota tools and notification libraries state about their own parts,
+  and whether any tool seen meets the flat's constraints (SMS now, a chat app later, old laptop,
+  others install nothing, texts and done reports only). A small survey, not a complete one.
+method_note: |
+  No raw page was read. curl to raw.githubusercontent.com, api.github.com and
+  www.enterpriseintegrationpatterns.com was refused ("user denied"); this left raw READMEs,
+  file trees, source code and the pattern page unread. All pages below were read through
+  WebFetch or WebSearch, which return a model's rendering, so no finding is labelled VERIFIED
+  and the quotes are as that tool returned them. Check them against the page before relying
+  on exact wording.
+findings:
+  - n: 1
+    claim: A hobby SMS/chat chore bot (chore-dungeon) keeps its message channel as a swappable part with console, Signal and Twilio versions.
+    label: VERIFIED-secondary
+    source: {title: "chore-dungeon README", ref: "https://github.com/loloHey123/chore-dungeon"}
+    where: Project map (server/messaging/)
+    read: summary only (WebFetch)
+    quote: "swappable channel: console | signal | twilio"
+  - n: 2
+    claim: The same project lists a rotation engine, scheduling, message wording and messaging channels as separate items within one server, beside the database schema, API and web front end. It also has gamification, which this product does not ask for.
+    label: VERIFIED-secondary
+    source: {title: "chore-dungeon README", ref: "https://github.com/loloHey123/chore-dungeon"}
+    where: Project map
+    read: summary only (WebFetch); the list is the tool's paraphrase
+    quote: "Express API + static site + Twilio webhook + boot"
+  - n: 3
+    claim: chore-dungeon rotates weekly, posts the final rota Monday 8am, and takes a DONE reply or a web checkbox. By its README, SMS goes through Twilio, the backend runs on the owner's own computer (Node 22.5+), the site is on GitHub Pages and a Cloudflare Tunnel joins them.
+    label: VERIFIED-secondary
+    source: {title: "chore-dungeon README", ref: "https://github.com/loloHey123/chore-dungeon"}
+    where: schedule, features and hosting sections
+    read: summary only (WebFetch)
+    quote: "MONDAY 8am → Bot posts the FINAL rotation, redistributed around anyone away."
+  - n: 4
+    claim: chorotate (roommate chore calendar with optional SMS reminders) describes itself as one application with one database; its diagram shows a web app, scheduling services, a scheduled worker, a reminder outbox and an outside SMS provider. It is designed to deploy to Cloudflare.
+    label: VERIFIED-secondary
+    source: {title: "chorotate README", ref: "https://github.com/shanebishop1/chorotate"}
+    where: architecture section and diagram
+    read: summary only (WebFetch)
+    quote: "ChoRotate runs as one application with a single database."
+  - n: 5
+    claim: Donetick, a ready-made self-hostable chore manager, offers round-robin, random and least-done-first assignment, and moves to the next person when a chore is completed, not by calendar week.
+    label: VERIFIED-secondary
+    source: {title: "Donetick home page", ref: "https://donetick.com/"}
+    where: assignment strategies and FAQ
+    read: summary only (WebFetch)
+    quote: "Choose a rotation and Donetick assigns the next person when a chore is completed."
+  - n: 6
+    claim: Donetick balances turns rather than effort.
+    label: VERIFIED-secondary
+    source: {title: "Donetick home page", ref: "https://donetick.com/"}
+    where: FAQ
+    read: summary only (WebFetch)
+    quote: "It balances turns, not effort: a 40-minute bathroom clean and a 2-minute bin run still count as one turn each."
+  - n: 7
+    claim: Donetick names push, Telegram, Discord and Pushover for reminders (no SMS seen), and each household member needs an account. It has outgoing webhooks, including for task reminders and completions, so an SMS bridge might be built on them (that last step is not shown by any source).
+    label: VERIFIED-secondary
+    source: {title: "Donetick home page and webhooks doc", ref: "https://donetick.com/ ; https://docs.donetick.com/advance-settings/webhooks/"}
+    where: notifications, FAQ, webhook events
+    read: summary only (WebFetch)
+    quote: "create an account or sign in, request to join, and you approve them"
+  - n: 8
+    claim: Apprise is a reusable library or tool for sending notifications to many services through one URL format. Its README lists Twilio and other SMS services, some with a self-hosted gateway address (e.g. SMSEagle, SMPP), and Signal, WhatsApp, Telegram and Discord. The sources seen show sending only; receiving replies was not shown.
+    label: VERIFIED-secondary
+    source: {title: "Apprise site and README", ref: "https://appriseit.com/ ; https://github.com/caronc/apprise ; https://appriseit.com/services/twilio/"}
+    where: introduction, service tables, Twilio page
+    read: summary only (WebFetch)
+    quote: "lets you send notifications to most popular services using one consistent URL format"
+  - n: 9
+    claim: Twilio delivers an incoming SMS by making an HTTP request to a URL configured for the number. So with Twilio, text replies need an address Twilio can reach (the reachability is inferred; the page summary did not state it).
+    label: VERIFIED-secondary
+    source: {title: "Twilio messaging webhooks", ref: "https://www.twilio.com/docs/messaging/guides/webhook-request"}
+    where: webhook request description
+    read: summary only (WebFetch)
+    quote: "Twilio makes HTTP requests to your application in the `application/x-www-form-urlencoded` format."
+  - n: 10
+    claim: The Enterprise Integration Patterns catalogue names a Channel Adapter, a separate piece that connects an application to a messaging system. It is written for enterprise messaging, so applying it to an SMS or chat sender is an analogy.
+    label: VERIFIED-secondary
+    source: {title: "Channel Adapter, Enterprise Integration Patterns", ref: "https://www.enterpriseintegrationpatterns.com/patterns/messaging/ChannelAdapter.html"}
+    where: pattern page, as returned by search
+    read: search summary only; no quote copied from the page (curl refused, not fetched)
+    quote: null
+  - n: 11
+    claim: In the tools seen, sending is the function usually taken from outside (an SMS provider in findings 3 and 4; a general notification library exists, finding 8). The household list, chore list, rota and done marking come bundled inside one chore application; no separate reusable part for any one of them was seen. This rests on a few tools and does not show what is usual across the market.
+    label: INFERRED
+    source: {title: "Findings 1-8", ref: "this record"}
+    where: findings 1-8
+    read: reasoning
+    quote: null
+  - n: 12
+    claim: No tool seen was shown to meet every constraint and function as it stands. Donetick has no SMS seen, needs member accounts and rotates on completion. chorotate targets Cloudflare, not the laptop, and its README as rendered does not cover marking done. chore-dungeon is closest (weekly turns, Monday post, SMS, DONE reply, own computer) but needs Twilio and a tunnel, and the pages seen do not show the no-same-chore-two-weeks rule for every case, equal shares, times per week, or a licence; its README speaks of a web site and a bot that others may be expected to use.
+    label: INFERRED
+    source: {title: "Findings 3-7", ref: "this record"}
+    where: findings 3-7
+    read: reasoning
+    quote: null
+not_verified:
+  - No source code was read, and no tool was installed or run; maintenance, maturity and licences were not checked (a search summary gave AGPL-3.0 for Donetick, from a third-party listing).
+  - Grocy was not assessed. Its home page, as rendered, mentions chore tracking and an API but gave no detail on assignment or messages.
+  - Commercial apps (Flatastic, HoneyDo, Housemate) and SMS reminder services (YouGot) were seen only in search summaries or a vendor blog. The YouGot article described no way to mark chores done. Search summaries are not evidence that these apps lack SMS.
+  - SMS cost, availability by country, sender-number rules, and sending through a phone or modem attached to the laptop.
+  - Whether chore-dungeon's Signal or Twilio channel meets this flat's needs, and whether any undecided future chat app has a usable bot or send interface.
+  - docs.donetick.com front page gave no content; the appriseit.com services list did not render.
+conclusion: |
+  On a thin sample read only through summaries: chore tools keep the household list, chores,
+  rotation and completion together in one application. The clearest seam is message delivery:
+  chore-dungeon makes the channel swappable, SMS is bought from a provider, and Apprise is a
+  reusable sender for many SMS and chat services (sending only, as seen). Receiving "done"
+  replies is a separate matter from sending. No tool seen was shown to meet all constraints;
+  chore-dungeon is closest and Donetick is a ready-made product with gaps (no SMS seen, member
+  accounts, rotation on completion). Reusing or adapting a whole tool, reusing only a sender,
+  and whether the model splits at all are left to the builder.

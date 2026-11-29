@@ -1,0 +1,9 @@
+id: HAZ-TKFA
+status: draft
+statement: The part holds the only copy of the contacts logged.
+losses:
+- LOS-J5XM
+arises_from:
+- FUN-K1WW
+- FUN-1APT
+- FUN-EBYV

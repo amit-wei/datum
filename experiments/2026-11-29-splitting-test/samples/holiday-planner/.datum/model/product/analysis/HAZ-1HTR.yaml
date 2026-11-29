@@ -1,0 +1,10 @@
+id: HAZ-1HTR
+status: draft
+statement: The part approves leave without showing the lead that the team would be short.
+losses:
+- LOS-XFR8
+arises_from:
+- FUN-2FXH
+- FUN-1PTP
+- FUN-2H67
+- FUN-JXE7

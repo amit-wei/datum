@@ -1,0 +1,24 @@
+id: FUN-E32S
+status: draft
+name: Rename the photos
+definition: Gives each photo its new name once the user has said to go ahead, and tells the user what
+  was done.
+serves:
+- SCN-M8RB#9
+- SCN-HCHC#4
+- SCN-CVAZ#4
+inputs:
+- name: go-ahead
+  holds: the user's choice to do the renames for real
+  from: user
+- name: planned renames
+  from: FUN-N5BZ
+outputs:
+- name: renamed photos
+  holds: the photo files with their new names
+  to:
+  - user
+- name: rename report
+  holds: each photo renamed, or not renamed with the reason
+  to:
+  - user

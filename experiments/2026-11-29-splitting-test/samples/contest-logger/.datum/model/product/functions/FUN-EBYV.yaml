@@ -1,0 +1,20 @@
+id: FUN-EBYV
+status: draft
+name: Start a log for a contest
+definition: Opens a new log for a chosen contest with the station details, ready for contacts.
+serves:
+- SCN-CAFX#4
+inputs:
+- name: contest chosen
+  from: operator
+- name: station details
+  from: FUN-CP3A
+- name: contest rules
+  from: FUN-H3FM
+outputs:
+- name: open log
+  to:
+  - FUN-K1WW
+- name: contest in use
+  to:
+  - FUN-8VQA

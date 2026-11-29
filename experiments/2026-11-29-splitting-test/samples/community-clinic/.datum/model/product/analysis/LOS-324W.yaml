@@ -1,0 +1,7 @@
+id: LOS-324W
+status: draft
+statement: A patient is booked, moved or cancelled wrongly.
+to:
+- user
+from:
+- ELI-10G8#4

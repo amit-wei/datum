@@ -1,0 +1,14 @@
+id: FUN-N6AM
+status: agreed
+name: Keep the household list
+definition: |
+  Lets the person who runs the rota add and remove the people who share the chores, so
+  the rota is made for whoever lives in the flat now.
+inputs:
+  - name: person joining or leaving
+    holds: a name, and whether they join or leave
+    from: person who runs the rota
+outputs:
+  - name: household
+    holds: the people who share the chores
+    to: [FUN-7QPX]

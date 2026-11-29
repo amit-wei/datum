@@ -1,0 +1,16 @@
+id: FUN-DXMY
+status: draft
+name: Show the planned renames
+definition: Lists each photo with the name it would get, so the user can check before anything changes;
+  this is the dry run.
+serves:
+- SCN-M8RB#7
+- SCN-HCHC#2
+- SCN-CVAZ#2
+inputs:
+- name: planned renames
+  from: FUN-N5BZ
+outputs:
+- name: planned renames list
+  to:
+  - user

@@ -1,0 +1,17 @@
+id: FUN-7QPX
+status: agreed
+name: Make the week's rota
+definition: |
+  Each week, shares the chores out among the household by turns, so that nobody gets
+  the same chore two weeks running and everyone gets a fair share.
+inputs:
+  - name: household
+    from: FUN-N6AM
+  - name: chores
+    from: FUN-XTGX
+  - name: chores done last week
+    from: FUN-C5AE
+outputs:
+  - name: week's rota
+    holds: for each person, the chores they do this week
+    to: [FUN-V6B2, FUN-C5AE]

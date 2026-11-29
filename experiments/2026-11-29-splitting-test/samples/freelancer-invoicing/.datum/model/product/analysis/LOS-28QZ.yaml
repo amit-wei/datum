@@ -1,0 +1,7 @@
+id: LOS-28QZ
+status: draft
+statement: A reminder goes to a client without the freelancer agreeing to it.
+to:
+- user
+from:
+- ELI-7VR3#6

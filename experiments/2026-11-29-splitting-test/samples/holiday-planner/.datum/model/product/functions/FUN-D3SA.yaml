@@ -1,0 +1,14 @@
+id: FUN-D3SA
+status: draft
+name: Withdraw leave
+definition: Lets a team member withdraw a request or an approved leave they no longer want.
+serves:
+- SCN-4ST9#2
+inputs:
+- name: withdrawal
+  holds: which request or leave
+  from: team member
+outputs:
+- name: withdrawal
+  to:
+  - FUN-5VTE

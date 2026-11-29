@@ -1,0 +1,16 @@
+id: FUN-T4EN
+status: draft
+name: Send a payment reminder
+definition: Sends a client a reminder for an overdue invoice once the freelancer has agreed to it.
+serves:
+- SCN-AV1N#3
+inputs:
+- name: go-ahead for the reminder
+  holds: which overdue invoices
+  from: freelancer
+- name: overdue invoices
+  from: FUN-1J1Y
+outputs:
+- name: payment reminder
+  to:
+  - client

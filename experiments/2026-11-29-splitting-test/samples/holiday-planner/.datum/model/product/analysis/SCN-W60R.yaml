@@ -1,0 +1,15 @@
+id: SCN-W60R
+status: draft
+name: See who is away
+kind: main
+trigger: Someone on the team wants to know who is away on a day.
+steps:
+- n: 1
+  by: user
+  what: Opens the team calendar.
+- n: 2
+  by: product
+  what: Shows who is away and who is present each day.
+outcome: The person knows who is away.
+needs:
+- ELI-PEFY#1

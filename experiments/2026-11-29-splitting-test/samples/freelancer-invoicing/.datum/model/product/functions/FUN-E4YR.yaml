@@ -1,0 +1,31 @@
+id: FUN-E4YR
+status: draft
+name: Create an invoice
+definition: Gathers a client's recorded time and items not yet billed, adds the tax the client's country
+  requires, and gives the invoice a number and a due date.
+serves:
+- SCN-NWGF#2
+- SCN-YWE8#3
+inputs:
+- name: invoice request
+  holds: the client and the period or items to bill
+  from: freelancer
+- name: client
+  from: FUN-5C3B
+- name: hourly rate
+  from: FUN-RVW9
+- name: recorded time
+  from: FUN-K9NP
+- name: recorded item
+  from: FUN-VGKE
+- name: tax rules
+  from: FUN-2HJS
+outputs:
+- name: invoice
+  to:
+  - FUN-P9GT
+  - FUN-EYA6
+  - FUN-ZS3A
+  - FUN-1J1Y
+  - FUN-RR8H
+  - FUN-DQRF

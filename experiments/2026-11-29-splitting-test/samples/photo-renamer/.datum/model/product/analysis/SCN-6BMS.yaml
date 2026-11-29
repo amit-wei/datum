@@ -1,0 +1,24 @@
+id: SCN-6BMS
+status: draft
+name: Some photos have no date
+kind: failure
+trigger: A folder holds photos with no date, for example after editing.
+steps:
+- n: 1
+  by: user
+  what: Points the tool at the folder.
+- n: 2
+  by: product
+  what: Reads the dates and sets aside the photos without one.
+- n: 3
+  by: product
+  what: Tells the user which photos were left out.
+- n: 4
+  by: product
+  what: Gives no photo a made-up date.
+- n: 5
+  by: user
+  what: Deals with the undated photos by hand.
+outcome: Dated photos are renamed, undated ones are untouched and listed.
+needs:
+- ELI-YA8X#4

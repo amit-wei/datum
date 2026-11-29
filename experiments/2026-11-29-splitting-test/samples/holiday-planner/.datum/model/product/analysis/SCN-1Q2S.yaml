@@ -1,0 +1,22 @@
+id: SCN-1Q2S
+status: draft
+name: The lead sets up the team and the minimum
+kind: variation
+trigger: A lead starts using the planner or the team changes.
+steps:
+- n: 1
+  by: user
+  what: Adds or removes a person, with their role.
+- n: 2
+  by: product
+  what: Takes the change to the team.
+- n: 3
+  by: user
+  what: States how many people must be present.
+- n: 4
+  by: product
+  what: Takes the minimum staffing rule.
+outcome: Planning counts the right people against the right minimum.
+needs:
+- ELI-PEFY#7
+- ELI-PEFY#9

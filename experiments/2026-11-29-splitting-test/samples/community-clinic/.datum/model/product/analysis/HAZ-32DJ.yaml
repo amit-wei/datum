@@ -1,0 +1,9 @@
+id: HAZ-32DJ
+status: draft
+statement: The part holds the only copy of patient records and notes.
+losses:
+- LOS-WSY5
+arises_from:
+- FUN-42SH
+- FUN-Y9QC
+- FUN-1AFX

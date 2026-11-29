@@ -1,0 +1,25 @@
+id: SCN-AF41
+status: draft
+name: A request would leave the team short
+kind: failure
+trigger: A request is made for days when too many people would be away.
+steps:
+- n: 1
+  by: user
+  what: Asks for leave on days already busy with leave.
+- n: 2
+  by: product
+  what: Takes the request.
+- n: 3
+  by: product
+  what: Warns the lead of the days that would be short.
+- n: 4
+  by: user
+  what: The lead approves anyway or turns it down.
+- n: 5
+  by: product
+  what: Takes the decision.
+outcome: The lead has decided knowing the shortfall.
+needs:
+- ELI-PEFY#5
+- ELI-PEFY#6

@@ -1,0 +1,47 @@
+id: ADR-YMKP
+status: proposed
+decision: The product splits into two children, rota (PRT-70YW) and messaging (PRT-JWBR).
+reason: >-
+  Messaging passes the change test. The message channel is expected to change from text to a
+  group chat app that has not been picked (ELI-SG0A#3). FUN-V6B2 sends over it, done reports
+  come back over it (FUN-C5AE), and where messages reach a person differs with it (FUN-N6AM),
+  so messaging contributes to all three. Which chore is done and who is in the household do not
+  depend on the channel. Rota passes the model test: "turn" (FUN-7QPX, ELI-SG0A#2), whose go it is at a chore so that everyone does about the same amount, has its meaning from the household, the chores, last week's rota and the record
+  of chores done, and means nothing to the carrying of messages. The builder left these to the
+  agent (ELI-A0KB), which chose that reports come back over the same channel and move with it,
+  since the others install nothing and one has no smartphone; that contact details are entered
+  with the household list; and that no change to the turn rule, the lists or the message wording
+  is assumed; a planned change to any of these would reopen the cut. If the chosen chat app cannot receive replies, how reports arrive must be decided
+  again.
+alternatives:
+  - option: Stop, and build or buy the whole product as one thing
+    why_not: >-
+      Messaging passes the change test, so the stop condition is not met. In the small survey in
+      RES-BTTG (summaries only, no code read or run), no whole tool seen was shown to meet every
+      constraint and function; for example, Donetick needs member accounts, against others installing
+      nothing and only getting texts and reporting chores (ELI-SG0A#4, ELI-SG0A#5), and chorotate
+      is designed for Cloudflare, not the old laptop (ELI-SG0A#4). The closest, chore-dungeon, needs Twilio and a tunnel, and the pages seen do not show every rota rule or a licence.
+  - option: A separate child for the household and chore lists (FUN-N6AM, FUN-XTGX)
+    why_not: >-
+      No change to the lists is assumed apart from contact details, which change with the channel, and "person" and "chore" mean the same there
+      as in making the rota. It would only add an interface.
+  - option: A separate child for marking chores done (FUN-C5AE)
+    why_not: >-
+      "Chore" and "this week" mean the same as in the rota, which depends on the record
+      (FUN-7QPX). The part of reporting that changes with the channel is in messaging, which
+      leaves done-marking no decision of its own to hide.
+  - option: A separate child for the rule that shares out turns (FUN-7QPX alone)
+    why_not: >-
+      No change to the rule is assumed (ELI-A0KB#4), and it works in the same "chore", "person" and "week" as the lists and the done record. "turn" belongs to rota as a whole, which those records feed.
+  - option: A separate child for the Monday timing
+    why_not: >-
+      It is a processing step in sending (FUN-V6B2). No decision or vocabulary in the model
+      sets it apart.
+  - option: A separate child for the wording of the message (listed apart in RES-BTTG finding 2)
+    why_not: >-
+      No change to the wording on its own is assumed (ELI-A0KB#4), and it has no words of its
+      own. It is part of sending a person their chores (FUN-V6B2).
+  - option: Cut into front end, back end and database
+    why_not: These are layers, which are a question of units for synthesis.
+drivers: [FUN-N6AM, FUN-XTGX, FUN-7QPX, FUN-C5AE, FUN-V6B2, "ELI-SG0A#2", "ELI-SG0A#3", "ELI-SG0A#4", "ELI-SG0A#5", "ELI-A0KB#1", "ELI-A0KB#2", "ELI-A0KB#3", "ELI-A0KB#4"]
+evidence: [RES-BTTG]

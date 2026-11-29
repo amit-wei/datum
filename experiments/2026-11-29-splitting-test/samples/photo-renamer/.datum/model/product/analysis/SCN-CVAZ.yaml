@@ -1,0 +1,21 @@
+id: SCN-CVAZ
+status: draft
+name: Two photos taken in the same second
+kind: failure
+trigger: Two photos in the folder would get the same name from the pattern.
+steps:
+- n: 1
+  by: product
+  what: Gives the two photos names that differ.
+- n: 2
+  by: product
+  what: Shows both new names in the planned renames.
+- n: 3
+  by: user
+  what: Checks and tells the tool to go ahead.
+- n: 4
+  by: product
+  what: Renames both without overwriting either.
+outcome: Both photos exist with distinct names.
+needs:
+- ELI-YA8X#5

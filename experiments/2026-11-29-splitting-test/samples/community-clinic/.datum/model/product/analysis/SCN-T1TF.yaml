@@ -1,0 +1,21 @@
+id: SCN-T1TF
+status: draft
+name: The insurer rejects a claim
+kind: failure
+trigger: An insurer rejects a claim.
+steps:
+- n: 1
+  by: product
+  what: Records the rejection.
+- n: 2
+  by: product
+  what: Lists the claim as needing attention.
+- n: 3
+  by: user
+  what: Front desk fixes it.
+- n: 4
+  by: product
+  what: Prepares the claim again.
+outcome: The corrected claim is ready to go again.
+needs:
+- ELI-10G8#8

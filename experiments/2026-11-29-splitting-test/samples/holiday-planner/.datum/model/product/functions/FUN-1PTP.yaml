@@ -1,0 +1,23 @@
+id: FUN-1PTP
+status: draft
+name: Decide a leave request
+definition: Lets the lead approve or turn down a request, after seeing any staffing warning, with a reason
+  if turned down.
+serves:
+- SCN-S09D#5
+- SCN-AF41#5
+inputs:
+- name: decision
+  holds: approve or turn down, with a reason
+  from: lead
+- name: leave request
+  from: FUN-BAAN
+- name: staffing warning
+  holds: the days that would be short, and by how many
+  from: FUN-2FXH
+outputs:
+- name: decision
+  to:
+  - FUN-5VTE
+  - FUN-2K7R
+  - FUN-FGWF

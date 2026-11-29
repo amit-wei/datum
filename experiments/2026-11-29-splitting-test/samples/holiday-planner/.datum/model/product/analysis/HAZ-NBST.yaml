@@ -1,0 +1,9 @@
+id: HAZ-NBST
+status: draft
+statement: The part does not hold a leave that was approved.
+losses:
+- LOS-2PMG
+arises_from:
+- FUN-5VTE
+- FUN-1PTP
+- FUN-D3SA

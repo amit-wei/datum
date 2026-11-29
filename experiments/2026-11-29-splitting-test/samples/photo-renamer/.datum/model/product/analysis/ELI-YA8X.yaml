@@ -1,0 +1,47 @@
+id: ELI-YA8X
+date: '2026-11-29'
+entries:
+- n: 1
+  question: What do you want this tool to do, in one or two sentences?
+  answer: Rename my photos so the file name is the date they were taken, because the camera names are
+    useless. I choose how the name looks.
+  need: true
+- n: 2
+  question: 'Where do you run it, and how: which computer, with what around it?'
+  answer: My own laptop, from the command line. I point it at a folder of photos. No network needed.
+  constraint: true
+- n: 3
+  question: What kinds of photos?
+  answer: JPEGs from my phone and my camera for now. Sometimes the date is missing, usually after I have
+    edited a photo in some program.
+  need: true
+- n: 4
+  question: What happens to a photo that has no date?
+  answer: Skip it and tell me which ones. Do not guess a date from the file's modified time.
+  need: true
+  loss: true
+- n: 5
+  question: What is the worst thing it could do?
+  answer: Overwrite or lose a photo. Two photos taken in the same second must never end up with the same
+    name. I would rather it refused.
+  loss: true
+- n: 6
+  question: Do you need to see what it will do before it does it?
+  answer: Yes, a dry run that lists old name and new name. Then I run it for real.
+  need: true
+- n: 7
+  question: Who else uses it?
+  answer: Just me. Maybe a friend later but I would explain it to them.
+  need: true
+- n: 8
+  question: Is there a rule or law it has to follow?
+  answer: No. They are my own holiday photos.
+  constraint: true
+- n: 9
+  question: How do you get it and keep it working?
+  answer: I copy it to my laptop. I will fix it myself when something breaks. No updates needed.
+  constraint: true
+- n: 10
+  question: You said JPEGs only. Does that stay that way?
+  answer: For now yes. I might want it to do videos as well at some point, but I have not decided.
+  need: true

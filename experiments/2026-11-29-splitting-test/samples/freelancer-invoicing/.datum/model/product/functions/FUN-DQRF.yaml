@@ -1,0 +1,23 @@
+id: FUN-DQRF
+status: draft
+name: Produce the yearly summary
+definition: Gives the freelancer, for a chosen year, what was billed and paid and the tax charged, by
+  client and by country.
+serves:
+- SCN-K01W#2
+inputs:
+- name: year
+  holds: the year to summarise
+  from: freelancer
+- name: client
+  from: FUN-5C3B
+- name: invoice
+  from: FUN-E4YR
+- name: payment
+  from: FUN-EYA6
+- name: credit note
+  from: FUN-ZS3A
+outputs:
+- name: yearly summary
+  to:
+  - freelancer

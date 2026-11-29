@@ -1,0 +1,13 @@
+id: FUN-2K7R
+status: draft
+name: Tell a team member the decision
+definition: Tells the team member whether their request was approved or turned down, and why.
+serves:
+- SCN-S09D#7
+inputs:
+- name: decision
+  from: FUN-1PTP
+outputs:
+- name: decision notice
+  to:
+  - team member

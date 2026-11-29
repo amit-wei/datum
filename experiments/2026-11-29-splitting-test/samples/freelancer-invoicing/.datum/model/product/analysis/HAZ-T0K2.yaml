@@ -1,0 +1,8 @@
+id: HAZ-T0K2
+status: draft
+statement: The part sends a reminder the freelancer has not agreed to.
+losses:
+- LOS-28QZ
+arises_from:
+- FUN-T4EN
+- FUN-1J1Y

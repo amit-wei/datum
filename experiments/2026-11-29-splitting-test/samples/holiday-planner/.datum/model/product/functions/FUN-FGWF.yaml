@@ -1,0 +1,15 @@
+id: FUN-FGWF
+status: draft
+name: Show a team member their requests
+definition: Shows a team member each of their requests and whether it is waiting, approved or turned down.
+serves:
+- SCN-S09D#8
+inputs:
+- name: leave request
+  from: FUN-BAAN
+- name: decision
+  from: FUN-1PTP
+outputs:
+- name: my requests and their state
+  to:
+  - team member
