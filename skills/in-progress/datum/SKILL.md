@@ -43,7 +43,9 @@ description: Use when starting, resuming or steering work on a product built wit
 - An ID is a type prefix and 4 Crockford base32 characters (`REQ-7K3Q`). Links name IDs,
   never paths.
 - `.datum/model/<part>/steps.yaml` records the engine steps the builder has closed, e.g.
-  `functional-analysis: {closed_at: "<commit>"}`.
+  `functional-analysis: {closed_at: "<commit>"}`; splitting is recorded as
+  `splitting: {closed_at: "<commit>", decision: ADR-…}`.
+- A part's children are listed in its `parts.yaml`, one entry each with a `PRT-` ID.
 - States a person decides: `draft`, `agreed`, `retired`. Everything else is computed.
 - An increment's scope (function IDs, and deferrals with their reasons) is in the
   description of its GitHub milestone. Open questions and work are GitHub issues; they
@@ -86,20 +88,21 @@ description: Use when starting, resuming or steering work on a product built wit
 | # | Step | Runs | Produces | Reviewer |
 |---|---|---|---|---|
 | 1 | `functional-analysis` | every part | functions, scenarios, losses and hazards | `review-functional-analysis` |
-| 2 | `requirements` | every part | requirements and their proofs | `review-requirements` |
-| 3 | `synthesis` | every part | parts, interfaces, decisions, budgets flowed down, derived requirements | `review-synthesis` |
-| 4 | `design-evaluation` | every part | computed checks, scenario walk-throughs | `review-design-evaluation` |
-| 5 | `cases` | every part | executable cases for the part's proofs | `review-cases` |
+| 2 | `splitting` | every part | the part's children in `parts.yaml`, and the decision to split or stop | `review-splitting` |
+| 3 | `requirements` | every part | requirements and their proofs | `review-requirements` |
+| 4 | `synthesis` | every part | decisions with trade studies, units, interfaces, requirements flowed down into each child, derived requirements, the deployment view | `review-synthesis` |
+| 5 | `design-evaluation` | every part | computed checks, scenario walk-throughs | `review-design-evaluation` |
+| 6 | `cases` | every part | executable cases for the part's proofs | `review-cases` |
 | – | `increment` | once per increment, after the product's cases close | the scope: functions plus deferrals | – |
-| – | `build` | each leaf part in scope, once its level reaches the stopping rule | code that passes the locked cases | `review-build` |
+| – | `build` | each leaf part in scope, once it meets the stop rule | code that passes the locked cases | `review-build` |
 | – | `verify` | once per increment | evidence at one commit; the release | – |
 
-Order: every part runs the same five steps. The product runs them first, then
-`increment` sets the scope, and each part in scope runs them down to the stopping rule.
-A leaf part is built as soon as its own level reaches the stopping rule. `verify` runs
+Order: every part runs the same six steps. The product runs them first, then
+`increment` sets the scope, and each part in scope runs them until a part meets the
+stop rule. A part that stops is a leaf and is built as soon as it stops. `verify` runs
 when every in-scope part is built.
 
-Each step loads its own techniques; a technique's conditions may depend on the level
-(scenarios are forced at product level). Steps 1–5 and `build` end in a review loop with
+Each step loads its own techniques; a technique's conditions may depend on the part
+(scenarios are forced for the product). Steps 1–6 and `build` end in a review loop with
 their reviewer agent; `increment` and `verify` close on computed checks.
 The builder closes every step; you never write `steps.yaml` without their word.
