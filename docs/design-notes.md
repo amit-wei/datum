@@ -139,8 +139,10 @@ at a time and keeps the upper part's requirements high level
     its children, each with a purpose and the part's functions it contributes to.
     Allocation (`contributes_to`) moves here from synthesis: requirements cannot tell
     what only a child can verify without knowing which child does what. Inputs: the
-    part's functions with their inputs and outputs, its hazards, the elicited
-    constraints, what the parent gave it. Outputs: entries in `parts.yaml` (purpose,
+    part's functions with their inputs and outputs, ~~its hazards,~~ the elicited
+    constraints, what the parent gave it. (Hazards removed 2026-11-28: a part's hazards
+    are answered by its requirements, which flow down; each child's functional analysis
+    adds the hazards it introduces. The split has no use for them.) Outputs: entries in `parts.yaml` (purpose,
     `contributes_to`), and the decision once #46 exists; no units, interfaces,
     requirements or stack choices. It asks the `researcher` agent whether a known
     solution could do a whole part or function (a proven shape, a style, something to
@@ -169,6 +171,20 @@ at a time and keeps the upper part's requirements high level
   part can be built or bought as one thing. Ours: no source gives a stop rule
   (INFERRED); the rerun tests it, including that the recursion ends. The skills teach
   splitting and stopping by examples more than by the rule.
+- **No proven or novel kind of child** (agreed 2026-11-28). Splitting does not label a
+  child as a known solution or a new one; every child runs the engine the same way and
+  the stop rule is the only test. Why: a label is a judgement that would differ between
+  runs. Known shapes still emerge: the researcher check brings them in as evidence at
+  the parent's split, and a child that is a known solution meets the stop rule at its
+  own split. A store, a server or a UI layer is a unit (P12), not a part.
+- **Recording the split** (agreed 2026-11-28). One decision per part on whether it
+  splits or stops; it does not list the cut. `parts.yaml` is the only source of which
+  children exist (a part split if it has children not retired), and each child's
+  `purpose` says why it is its own part. The part's `steps.yaml` points to that
+  decision. A later change to the cut (a merge, a new child, a retired child) is its own
+  decision that links only to the parts it touches, and supersedes the split-or-stop
+  decision only when that itself changes. Why: superseding one decision for a merge
+  would make every child stale. Parts have IDs, like every artifact links can name.
 - **A child's functions are its own,** with `parent: FUN`; synthesis records which parent
   functions it contributes to (`contributes_to`). Unchanged; restated because a split
   does not hand a child a subset of its parent's functions.
@@ -503,10 +519,13 @@ A type is in v0 only if an engine step makes it and a step or check uses it (P9)
 | function | 1 Functional analysis | requirements (`of`), child functions, parts (`contributes_to`) |
 | requirement | 2 Requirements | proofs, child requirements, the next level |
 | proof | 2 Requirements (the verifiability gate) | cases, verdicts |
-| part | 3 Synthesis | the next level (each part runs the engine in turn) |
+| part (`PRT-`) | ~~3 Synthesis~~ 2 Splitting (2026-11-28, #78) | the next level (each part runs the engine in turn) |
 | interface | 3 Synthesis | proofs at its level |
 | unit | 3 Synthesis (deployment view, P12) | the rule that an extra unit cites a decision |
-| decision (`ADR-`) | 3 Synthesis (trade study), and any recorded choice | derived requirements, units, impact analysis |
+| decision (`ADR-`) | 2 Splitting (split or stop, changes to the cut), synthesis (trade study), and any recorded choice | `steps.yaml` (splitting), derived requirements, units, impact analysis |
+
+Step numbers in this table predate splitting (2026-11-28, #78): requirements is now
+step 3 and synthesis step 4.
 | risk | the two risk passes | the requirements that answer it |
 | external | product-level functional analysis (the context: the user, the host, outside services) | interfaces (`between`); generated views such as a README or an installer |
 
@@ -559,7 +578,8 @@ command), never stored.
   that part's functional analysis, one level down, each with `parent: FUN` (functional
   decomposition). A function may store `serves:`, the scenarios it serves (a gate
   requires it at product level).
-- **Allocation is a design choice of synthesis** (revised 2026-10-17). The part entry
+- **Allocation is a design choice of ~~synthesis~~ splitting** (revised 2026-10-17;
+  moved to splitting 2026-11-28, #78, so read "splitting" for "synthesis" below). The part entry
   stores `contributes_to: [FUN]`, the functions of this level it contributes to. Several
   parts may contribute to one function; the children's functions split the work below.
   Recorded at synthesis so that design evaluation can check that every function has at
@@ -579,8 +599,15 @@ command), never stored.
   2026-11-14, #60). Cases name the proofs they carry out, one or several; a proof does
   not list cases.
 - **Decisions** store `supersedes: ADR` (the old one's state is computed) and
-  `drivers: [REQ]`, the requirements it serves, for impact analysis. Revising a decision
-  is one new entry (L5).
+  ~~`drivers: [REQ]`, the requirements it serves~~ `drivers:` (required, at least one:
+  functions, requirements or `ELI-…#n` entries, since splitting decides before the
+  part's requirements exist; revised 2026-11-28, #46), for impact analysis. Revising a
+  decision is one new entry (L5). A decision that changes parts stores `parts: [PRT]`.
+  Drivers and parts point opposite ways: a decision is revisited when its drivers
+  change, and its parts are revisited when it changes. All of a decision's links stay
+  in its own part. A `proposed` decision supersedes nothing until it is agreed.
+- **Steps link to the split decision** (2026-11-28, #46): `steps.yaml` stores
+  `splitting: {closed_at, decision: ADR}`, which must name the part's current decision.
 - **Interfaces** store `between:` their two ends (part or external) and live in the folder
   of the part whose synthesis defined them. A refining interface stores `parent: IFC`.
   A requirement's `of:` may name a function or an interface. A unified interface style
@@ -628,7 +655,13 @@ them.
   *Why this part holds it* goes once in the part's `purpose`.
 - **Part folders** are slugs, and the part names its folder in a `folder:` field.
 - **Interfaces** list the `items` that flow, each with its sender.
-- **Decisions** hold the trade study as `options`; `accepts:` requires `consequence:`;
+- **Part entries** (2026-11-28, #46) hold `id`, `status`, `folder`, `purpose` (the
+  decision the part hides or the model it holds) and `contributes_to`; the earlier
+  `name` is dropped, as `folder` is the name. Schema: `schemas/parts.yaml`.
+- **Decisions** hold ~~the trade study as `options`~~ `decision` (the choice, stated
+  once), `reason`, and the trade study as `alternatives: [{option, why_not}]` (revised
+  2026-11-28, #46; schema `schemas/decision.yaml`); `accepts:` requires `consequence:`
+  (not in the schema until a step accepts a hazard);
   `evidence:` cites analysis outputs.
 
 ## Validator and gates (agreed 2026-10-16)
@@ -659,6 +692,8 @@ them.
 - The file name is the ID. An ID never changes and is never reused. A move is `git mv`.
 - Links name IDs only, never paths. Analysis outputs get IDs the same way (`ELI-`,
   `SCN-`, `SPK-`, `RES-`).
+- Parts use the prefix `PRT-` (agreed 2026-11-28, #46): everything a link can name has
+  an ID, and a folder name changes on a rename.
 - Decisions use the prefix `ADR-` (agreed 2026-10-19, #20), the name developers know,
   for every recorded choice, not only synthesis ones; their folder stays `decisions/`.
 - Only decisions are superseded. Other artifacts are edited in place (git is their
