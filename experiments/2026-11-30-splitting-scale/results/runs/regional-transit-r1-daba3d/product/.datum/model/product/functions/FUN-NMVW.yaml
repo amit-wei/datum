@@ -1,0 +1,17 @@
+id: FUN-NMVW
+status: draft
+name: Check tickets at boarding
+definition: Decides whether a ticket lets a rider board, also with no network, and records the boarding.
+serves:
+- SCN-GNEK#5
+- SCN-GNEK#6
+- SCN-MZS1#2
+- SCN-MZS1#3
+inputs:
+- name: presented ticket
+  from: rider
+outputs:
+- name: boarding record
+  to:
+  - settlement
+  - FUN-5YMM

@@ -1,0 +1,8 @@
+id: LOS-AYTA
+status: draft
+statement: An emergency reported through the platform is not seen by a control room.
+to:
+- user
+- third party
+from:
+- ELI-FB84#7

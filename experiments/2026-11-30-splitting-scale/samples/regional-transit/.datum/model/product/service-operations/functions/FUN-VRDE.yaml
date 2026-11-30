@@ -1,0 +1,19 @@
+id: FUN-VRDE
+status: draft
+name: Estimate arrival at each upcoming stop
+definition: Combines the vehicle's place, its delay, and typical running times to give an arrival time
+  and a confidence for each upcoming stop.
+parent: FUN-TJXV
+serves:
+- SCN-N8CM#6
+inputs:
+- name: place along the trip
+  from: FUN-GQK4
+- name: delay of a trip
+  from: FUN-4Y4M
+- name: typical running time
+  from: FUN-6BDW
+outputs:
+- name: predicted times
+  to:
+  - FUN-EN2Y

@@ -1,0 +1,29 @@
+id: FUN-EN2Y
+status: draft
+name: Publish the live service state
+definition: Gives the rest of the platform and third parties the current vehicle positions, delays and
+  predicted times, and says how fresh they are.
+parent: FUN-TJXV
+serves:
+- SCN-N8CM#6
+- SCN-GM00#5
+inputs:
+- name: predicted times
+  from: FUN-VRDE
+- name: vehicle place and trip
+  from: FUN-GQK4
+- name: delay of a trip
+  from: FUN-4Y4M
+- name: stale vehicle
+  from: FUN-3EEE
+- name: cancelled trips
+  from: FUN-F49T
+- name: service change
+  from: FUN-HPV5
+- name: fullness estimate
+  from: FUN-A9TR
+outputs:
+- name: live service state
+  holds: positions, delays, predictions with freshness
+  to:
+  - riders and third parties

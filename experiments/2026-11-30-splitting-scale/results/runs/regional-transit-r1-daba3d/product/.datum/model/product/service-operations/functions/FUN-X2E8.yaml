@@ -1,0 +1,17 @@
+id: FUN-X2E8
+status: draft
+name: Check driver hours and rest
+definition: Checks an assignment against the legal and agreed limits on hours and rest.
+parent: FUN-64K8
+serves:
+- SCN-HQ9X#4
+inputs:
+- name: hours rules
+  holds: legal and agreed limits
+  from: operator and national law
+- name: candidate assignment
+  from: FUN-2A0A
+outputs:
+- name: checked assignment
+  to:
+  - FUN-9FJ1

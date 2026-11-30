@@ -1,0 +1,15 @@
+id: SCN-ZA00
+status: draft
+name: The user checks the platform and its cost
+kind: main
+trigger: The user wants to know what the platform costs or whether it is healthy.
+steps:
+- n: 1
+  by: user
+  what: Asks.
+- n: 2
+  by: product
+  what: Gives the cost for the period, the health and the usage, and the state of each external source.
+outcome: The user knows whether the monthly cost is within USD 50.
+needs:
+- ELI-FB84#12

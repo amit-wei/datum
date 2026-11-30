@@ -1,0 +1,53 @@
+parts:
+  - id: PRT-XV8X
+    status: draft
+    folder: conversation
+    purpose: Reaches the user and hears them. Hides how speech and text are carried on the telephone and
+      the laptop, and how an exchange moves between them.
+    contributes_to: [FUN-09GB]
+  - id: PRT-Q57C
+    status: draft
+    folder: source-intake
+    purpose: Brings in data from the declared sources and tells when one did not deliver. Hides how each
+      source's data is taken and how its delivery is judged.
+    contributes_to: [FUN-0JGX, FUN-ES8B, FUN-R584, FUN-8R55, FUN-PW8K]
+  - id: PRT-JRKR
+    status: draft
+    folder: life-state
+    purpose: Holds the one body of life state. Holds the model in which a value is current or superseded,
+      observed or inferred, has an origin, is marked as stated or learned, and stays until the user removes it.
+    contributes_to: [FUN-HRJ4, FUN-GNEK, FUN-ES8B, FUN-RJSH, FUN-8R55, FUN-PW8K]
+  - id: PRT-QM23
+    status: draft
+    folder: agent-development
+    purpose: Holds what states each agent and how it changes. Holds the model of definition, earlier configuration,
+      correction, outcome and learning, and hides how an agent learns, including what is learned and from what feedback.
+    contributes_to: [FUN-2HR5, FUN-MZS1, FUN-RJSH, FUN-8R55, FUN-PW8K]
+  - id: PRT-MQKC
+    status: draft
+    folder: agent-runtime
+    purpose: Runs each agent for its work and exchanges. Hides which models and which running software
+      the agents use.
+    contributes_to: [FUN-F5JY]
+  - id: PRT-7ECS
+    status: draft
+    folder: work
+    purpose: Gets work to the right agent and keeps it until it is continued. Holds the model of task, hierarchy,
+      resource owner and declared condition.
+    contributes_to: [FUN-EC7M, FUN-GTTY, FUN-W1AF, FUN-ES8B, FUN-RJSH, FUN-8R55,
+      FUN-PW8K]
+  - id: PRT-11NW
+    status: draft
+    folder: acts
+    purpose: Takes the acts a caller asks for, both changes outside and changes to what the platform accepts.
+      Holds the model of act, class of action, the user's yes, declaration and refusal. Tells
+      agents how to ask for an act and what a refusal means. Holds the record of acts done outside and the
+      access to outside services, including taking its credential from the user.
+    contributes_to: [FUN-AYTA, FUN-KDVF, FUN-ES8B, FUN-RJSH, FUN-2E81, FUN-R584,
+      FUN-8R55, FUN-PW8K]
+  - id: PRT-4C24
+    status: draft
+    folder: operation
+    purpose: Keeps the platform itself going. Holds the model in which health, cost, usage and upkeep describe
+      the platform and its sources, where health elsewhere means the user's health. Runs the copy away from the host and its restoration.
+    contributes_to: [FUN-3YQT, FUN-5SEF, FUN-36Q7, FUN-8R55, FUN-PW8K, FUN-R584]

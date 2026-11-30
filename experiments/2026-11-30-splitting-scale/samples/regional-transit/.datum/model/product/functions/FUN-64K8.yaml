@@ -1,0 +1,21 @@
+id: FUN-64K8
+status: draft
+name: Dispatch vehicles and drivers
+definition: Lets control rooms assign, replace and instruct vehicles and drivers to keep service running.
+serves:
+- SCN-5SEF#1
+inputs:
+- name: dispatcher instruction
+  from: control room staff
+- name: disruption to resolve
+  from: FUN-Y65W
+- name: emergency to act on
+  from: FUN-ZA00
+- name: assistance to give
+  from: FUN-184Q
+- name: permitted scope
+  from: FUN-4WT7
+outputs:
+- name: instruction
+  to:
+  - driver

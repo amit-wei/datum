@@ -1,0 +1,7 @@
+id: HAZ-5YMM
+status: draft
+statement: The platform gives a superseded value as the current value.
+losses:
+- LOS-70K8
+arises_from:
+- FUN-HRJ4

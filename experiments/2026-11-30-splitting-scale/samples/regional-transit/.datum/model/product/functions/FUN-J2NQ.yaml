@@ -1,0 +1,13 @@
+id: FUN-J2NQ
+status: draft
+name: Publish open data
+definition: Gives third parties the timetables and live positions in the national format.
+inputs:
+- name: network and timetable
+  from: FUN-M29G
+- name: live vehicle state
+  from: FUN-P1S5
+outputs:
+- name: open data feed
+  to:
+  - third parties

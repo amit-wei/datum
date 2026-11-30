@@ -1,0 +1,27 @@
+id: SCN-2HR5
+status: draft
+name: Step-free journey with assistance
+kind: variation
+trigger: A wheelchair user wants to go to hospital.
+steps:
+- n: 1
+  by: user
+  what: States the access need and the destination.
+- n: 2
+  by: product
+  what: Offers only journeys the rider can make.
+- n: 3
+  by: user
+  what: Asks for assistance at the boarding stop.
+- n: 4
+  by: product
+  what: Passes the request to the operator running the vehicle.
+- n: 5
+  by: product
+  what: Confirms to the rider whether it was accepted.
+- n: 6
+  by: user
+  what: Boards.
+outcome: The rider boards with the operator ready for them.
+needs:
+- ELI-FB84#4

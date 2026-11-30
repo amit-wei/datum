@@ -1,0 +1,8 @@
+id: HAZ-RTAA
+status: draft
+statement: An emergency report waits unseen while the control room is on another task.
+losses:
+- LOS-AYTA
+arises_from:
+- FUN-ZA00
+- FUN-64K8

@@ -1,0 +1,12 @@
+id: FUN-A9TR
+status: draft
+name: Estimate how full a vehicle is
+definition: Gives an estimate of how full a vehicle is from what it reports, for riders and dispatchers.
+parent: FUN-TJXV
+inputs:
+- name: door and load state
+  from: FUN-VDTJ
+outputs:
+- name: fullness estimate
+  to:
+  - FUN-EN2Y

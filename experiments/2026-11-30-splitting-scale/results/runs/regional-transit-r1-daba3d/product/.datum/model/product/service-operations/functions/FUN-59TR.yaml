@@ -1,0 +1,15 @@
+id: FUN-59TR
+status: draft
+name: Close a disruption
+definition: Records that service is back to plan and restores trips and stops to normal.
+parent: FUN-Y65W
+inputs:
+- name: open disruption
+  from: FUN-X50F
+outputs:
+- name: restore order
+  to:
+  - FUN-HPV5
+- name: disruption closed
+  to:
+  - FUN-VV60

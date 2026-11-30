@@ -1,0 +1,13 @@
+id: HAZ-944R
+status: draft
+statement: A vehicle in service is shown at a position that is no longer true, without saying so.
+losses:
+- LOS-605Y
+- LOS-R52Q
+arises_from:
+- FUN-VDTJ
+- FUN-NZDX
+- FUN-QQ5R
+- FUN-3EEE
+- FUN-YFS3
+- FUN-62NM

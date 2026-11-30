@@ -1,0 +1,44 @@
+id: FUN-HRJ4
+status: draft
+name: Hold the life state
+definition: Holds the data that describes the life of the user as one body, organised and served, so every
+  agent reads the same data. Keeps it until the user removes it.
+serves:
+- SCN-TTPV#3
+- SCN-7F5J#3
+- SCN-64K8#3
+inputs:
+- name: data from sources
+  holds: what the declared sources gave
+  from: FUN-0JGX
+- name: origin of a value
+  holds: how a value was got and whether observed or inferred
+  from: FUN-GNEK
+- name: what agents learned
+  holds: held apart from what the user stated
+  from: FUN-MZS1
+- name: data from agents
+  holds: what agents write and derive
+  from: agent
+- name: restored life state
+  from: FUN-PW8K
+- name: declarations in force
+  holds: the kinds of item and the subjects
+  from: FUN-ES8B
+outputs:
+- name: life state to copy
+  holds: the life state as held
+  to:
+  - FUN-8R55
+- name: life state values
+  holds: the values a condition is evaluated over
+  to:
+  - FUN-W1AF
+- name: feedback data
+  holds: what a correction is read against
+  to:
+  - FUN-MZS1
+- name: life state served
+  holds: what an agent may read
+  to:
+  - agent

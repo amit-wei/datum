@@ -1,0 +1,28 @@
+id: SCN-N8CM
+status: draft
+name: Late bus held for a connection
+kind: main
+trigger: A bus is running behind and a rail connection is due at the next interchange.
+steps:
+- n: 1
+  by: product
+  what: Shows the bus behind the timetable.
+- n: 2
+  by: product
+  what: Shows the connection that would be missed.
+- n: 3
+  by: user
+  what: Dispatcher decides to hold the connecting service.
+- n: 4
+  by: product
+  what: Sends the instruction to the connecting vehicle's driver.
+- n: 5
+  by: user
+  what: Driver acknowledges.
+- n: 6
+  by: product
+  what: Updates the predicted times for riders.
+outcome: The connection is kept and riders see the corrected times.
+needs:
+- ELI-XFYC#2
+- ELI-XFYC#4

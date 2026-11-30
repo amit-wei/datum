@@ -1,0 +1,8 @@
+id: LOS-70K8
+status: draft
+statement: The user acts on a value that is no longer current, or on an answer that looks right and is
+  wrong.
+to:
+- builder
+from:
+- ELI-FB84#9

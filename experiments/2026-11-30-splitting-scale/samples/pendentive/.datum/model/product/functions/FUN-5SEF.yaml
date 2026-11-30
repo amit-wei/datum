@@ -1,0 +1,17 @@
+id: FUN-5SEF
+status: draft
+name: Report the platform's cost and health
+definition: Reports the cost, the health and the usage of the platform itself, including the state of
+  its external sources.
+serves:
+- SCN-ZA00#2
+- SCN-J2NQ#3
+inputs:
+- name: source delivery
+  holds: whether each source delivered as declared
+  from: FUN-0JGX
+outputs:
+- name: report of cost and health
+  holds: cost, health and usage
+  to:
+  - FUN-09GB

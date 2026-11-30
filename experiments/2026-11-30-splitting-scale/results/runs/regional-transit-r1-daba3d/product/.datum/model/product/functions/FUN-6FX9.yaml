@@ -1,0 +1,13 @@
+id: FUN-6FX9
+status: draft
+name: Send notices to riders
+definition: Sends booking confirmations, reminders and alerts by the rider's chosen channel in their language.
+serves:
+- SCN-5SEF#3
+inputs:
+- name: alert to send
+  from: FUN-FPJM
+outputs:
+- name: notice
+  to:
+  - rider

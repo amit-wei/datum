@@ -1,0 +1,8 @@
+id: HAZ-CATT
+status: draft
+statement: A dispatcher of one operator sees or changes another operator's vehicles.
+losses:
+- LOS-W1AF
+arises_from:
+- FUN-YFS3
+- FUN-597C

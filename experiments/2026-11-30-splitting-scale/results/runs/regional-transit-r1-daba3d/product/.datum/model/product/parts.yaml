@@ -1,0 +1,72 @@
+parts:
+- id: PRT-Z1WY
+  status: draft
+  folder: journey-planning
+  purpose: 'Plans and searches journeys across operators for the rider: places, routing, access needs.
+    Holds the rider''s view of the network (stops, interchanges, walking links) and its routing model.'
+  contributes_to:
+  - FUN-TTPV
+  - FUN-7F5J
+  - FUN-13F5
+  - FUN-NA76
+- id: PRT-96XN
+  status: draft
+  folder: fares-and-payment
+  purpose: Prices, sells and checks tickets and manages rider accounts, concessions and refunds. Holds
+    the fare structure and the ticket and payment vocabulary, and hides the fare rules the board will
+    change and the payment provider.
+  contributes_to:
+  - FUN-SEZD
+  - FUN-Y241
+  - FUN-NMVW
+  - FUN-70K8
+  - FUN-7D2Q
+  - FUN-AZ14
+- id: PRT-S0M2
+  status: draft
+  folder: service-operations
+  purpose: 'Runs the day''s service: where vehicles are, how they run against plan, disruptions, dispatch
+    of vehicles and drivers, emergencies, and the record of what actually ran.'
+  contributes_to:
+  - FUN-P1S5
+  - FUN-TJXV
+  - FUN-Y65W
+  - FUN-FPJM
+  - FUN-64K8
+  - FUN-ZA00
+  - FUN-9KNG
+- id: PRT-YNE8
+  status: draft
+  folder: network-data
+  purpose: Keeps the network and timetable data from every operator and publishes it in the open format.
+    Hides the format revision and the way operators submit data.
+  contributes_to:
+  - FUN-M29G
+  - FUN-J2NQ
+  - FUN-6TMP
+- id: PRT-GNBF
+  status: draft
+  folder: rider-channels
+  purpose: The apps, web and notices a rider meets, with language, audio and large-text support, and the
+    access control for every user class.
+  contributes_to:
+  - FUN-6FX9
+  - FUN-4WT7
+  - FUN-FPJM
+- id: PRT-YWAH
+  status: draft
+  folder: assisted-travel
+  purpose: Takes and tracks requests for help at stops and stations and holds the vocabulary of access
+    needs and assistance types.
+  contributes_to:
+  - FUN-184Q
+  - FUN-13F5
+- id: PRT-JZ1M
+  status: draft
+  folder: operator-settlement
+  purpose: Shares revenue and concession payments among operators and produces statements and the government
+    report. Hides the apportionment rules.
+  contributes_to:
+  - FUN-5YMM
+  - FUN-9KNG
+  - FUN-7D2Q

@@ -1,0 +1,32 @@
+id: FUN-ES8B
+status: draft
+name: Change what the platform accepts
+definition: Makes, changes and removes the declarations that bound what the platform accepts. These are
+  acts of the same kind as those of making changes outside, and a caller reaches them in the same way.
+serves:
+- SCN-P1S5#4
+- SCN-P1S5#5
+inputs:
+- name: declaration
+  holds: a new declaration, a change or a removal
+  from: agent
+- name: restored declarations
+  from: FUN-PW8K
+outputs:
+- name: declarations to copy
+  holds: what the user declared
+  to:
+  - FUN-8R55
+- name: declarations in force
+  holds: what the platform now accepts
+  to:
+  - agent
+  - FUN-AYTA
+  - FUN-W1AF
+  - FUN-EC7M
+  - FUN-0JGX
+  - FUN-HRJ4
+- name: source awaiting approval
+  holds: a new source the user has not yet approved
+  to:
+  - FUN-36Q7

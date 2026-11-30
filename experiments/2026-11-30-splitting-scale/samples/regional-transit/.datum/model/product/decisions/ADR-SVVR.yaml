@@ -1,0 +1,47 @@
+id: ADR-SVVR
+status: agreed
+decision: The product splits into seven child parts, each carrying the functions listed against it in
+  parts.yaml.
+reason: The functions mix several vocabularies (fares, timetables and trips, vehicles and duties, rider
+  access needs) and several decisions that will change on their own schedule (fare structure, national
+  data format, operator onboard equipment, apportionment rules). One part would hold all of them and could
+  not be verified or built as one thing.
+alternatives:
+- option: 'Stop: build the platform as one part.'
+  why_not: Twenty-two functions across eight vocabularies; the fare structure and the data format change
+    independently.
+- option: Split by rider and operator audience (a rider part and an operator part).
+  why_not: Both audiences use the network data and live state; each side would change with every change
+    to those.
+- option: Split along processing steps (collect, calculate, publish).
+  why_not: Each child would change with every change to the data.
+drivers:
+- FUN-TTPV
+- FUN-7F5J
+- FUN-13F5
+- FUN-NA76
+- FUN-TJXV
+- FUN-P1S5
+- FUN-Y65W
+- FUN-FPJM
+- FUN-64K8
+- FUN-ZA00
+- FUN-M29G
+- FUN-J2NQ
+- FUN-SEZD
+- FUN-Y241
+- FUN-NMVW
+- FUN-70K8
+- FUN-7D2Q
+- FUN-AZ14
+- FUN-184Q
+- FUN-5YMM
+- FUN-9KNG
+- FUN-4WT7
+- FUN-6FX9
+- FUN-6TMP
+- ELI-FB84#8
+- ELI-FB84#9
+- ELI-FB84#11
+- ELI-FB84#12
+- ELI-FB84#16

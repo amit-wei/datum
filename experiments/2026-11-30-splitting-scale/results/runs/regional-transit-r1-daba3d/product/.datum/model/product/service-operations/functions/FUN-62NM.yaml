@@ -1,0 +1,14 @@
+id: FUN-62NM
+status: draft
+name: Withdraw a radioed-in timing point
+definition: Lets a dispatcher take back a timing point entered wrongly, so the live state stops resting on it.
+parent: FUN-P1S5
+inputs:
+- name: withdrawal wanted
+  holds: the entry to take back
+  from: dispatcher
+outputs:
+- name: withdrawn report
+  to:
+  - FUN-H6TB
+rationale: A hand-entered point can be wrong, and the record correction does not change the live state (ELI-3KBT#6).

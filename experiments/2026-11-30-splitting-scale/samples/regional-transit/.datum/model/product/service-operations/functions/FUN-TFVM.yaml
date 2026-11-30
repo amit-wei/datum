@@ -1,0 +1,19 @@
+id: FUN-TFVM
+status: draft
+name: Take over a disruption
+definition: Lets an authority controller take a disruption and shows the operator's dispatcher that it
+  was taken.
+parent: FUN-64K8
+serves:
+- SCN-HJEJ#1
+- SCN-HJEJ#2
+inputs:
+- name: authority controller's take-over
+  from: authority controller
+outputs:
+- name: take-over
+  to:
+  - FUN-5ZYB
+- name: who may decide
+  to:
+  - FUN-HPV5

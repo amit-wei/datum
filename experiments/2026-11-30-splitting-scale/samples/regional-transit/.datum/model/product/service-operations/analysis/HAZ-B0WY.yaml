@@ -1,0 +1,8 @@
+id: HAZ-B0WY
+status: draft
+statement: The part shows an instruction as received before the driver has acknowledged it.
+losses:
+- LOS-R52Q
+arises_from:
+- FUN-597C
+- FUN-V257

@@ -1,0 +1,11 @@
+id: FUN-70K8
+status: draft
+name: Manage rider accounts and payment methods
+definition: Keeps a rider's account, saved payment methods and ticket history, and removes them on request.
+inputs:
+- name: account change
+  from: rider
+outputs:
+- name: saved payment method
+  to:
+  - FUN-SEZD

@@ -1,0 +1,8 @@
+id: LOS-605Y
+status: draft
+statement: A vehicle in service goes unseen by a control room.
+to:
+- user
+- third party
+from:
+- ELI-XFYC#7

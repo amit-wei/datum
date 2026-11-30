@@ -1,0 +1,16 @@
+id: FUN-2E81
+status: draft
+name: Record acts done outside
+definition: Records, for each act done outside the platform, which agent did it, when and on what authority,
+  so who did what can be told afterwards.
+serves:
+- SCN-NA76#6
+inputs:
+- name: act done
+  holds: the act, the agent, the time and the authority
+  from: FUN-KDVF
+outputs:
+- name: record of an act
+  holds: which agent did what, when and on what authority
+  to:
+  - agent

@@ -1,0 +1,27 @@
+id: FUN-X50F
+status: draft
+name: Raise a disruption
+definition: Opens a disruption record from a detection, an incident or a dispatcher's entry, with what
+  is affected.
+parent: FUN-Y65W
+serves:
+- SCN-GM00#1
+inputs:
+- name: dispatcher entry
+  holds: a problem the dispatcher saw
+  from: dispatcher
+- name: delay beyond tolerance
+  from: FUN-4Y4M
+- name: bunching found
+  from: FUN-WR1D
+- name: missing departure
+  from: FUN-DYWY
+- name: incident to disrupt
+  from: FUN-Y0BP
+outputs:
+- name: disruption
+  to:
+  - FUN-XZMX
+- name: open disruption
+  to:
+  - FUN-59TR

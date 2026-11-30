@@ -1,0 +1,31 @@
+id: ELI-HRJ4
+date: '2026-11-26'
+entries:
+- n: 1
+  question: Do riders need accounts?
+  answer: Not to look up journeys or to buy a single ticket. For seasons, concessions and capping they
+    do.
+  need: true
+- n: 2
+  question: Do you want riders to see where their vehicle is?
+  answer: Yes, on a map, with an honest arrival time. If we are not sure we should say so rather than
+    show a wrong time.
+  need: true
+- n: 3
+  question: Who may see what?
+  answer: An operator sees only its own vehicles and drivers. Our own staff see everything. Riders see
+    public information only.
+  constraint: true
+- n: 4
+  question: What about open data?
+  answer: Third parties should get timetables and live positions for free. Not rider data.
+  need: true
+- n: 5
+  question: Languages?
+  answer: Four languages at launch. The accessibility rules also require audio and large-text support.
+  constraint: true
+- n: 6
+  question: Out of scope?
+  answer: Taxi and bike sharing will come later but are not part of this. Road traffic signal priority
+    is a different project.
+  need: true

@@ -1,0 +1,16 @@
+id: FUN-NZDX
+status: draft
+name: Take a radioed-in timing point
+definition: Takes from a dispatcher where and when a driver says by radio their vehicle passed a timing point, for vehicles that send no reports.
+parent: FUN-P1S5
+serves:
+- SCN-H4GE#5
+inputs:
+- name: radioed timing point
+  holds: vehicle or trip, timing point, time passed
+  from: dispatcher
+outputs:
+- name: radioed report
+  to:
+  - FUN-H6TB
+rationale: Some old buses report nothing and the driver radios in (ELI-XFYC#3); the builder left adding this function to the agent (ELI-3KBT#3). The cause of a silence, such as failed equipment (SCN-H4GE#5), is recorded as an incident by FUN-Y0BP.

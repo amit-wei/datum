@@ -1,0 +1,17 @@
+id: FUN-Y241
+status: draft
+name: Price fares
+definition: Works out the fare for a journey or ticket kind, including concessions and capping, under
+  the structure in force on the date.
+serves:
+- SCN-F5JY#2
+inputs:
+- name: fare structure
+  holds: zones, prices, rules, start date
+  from: authority staff
+- name: entitlement
+  from: FUN-AZ14
+outputs:
+- name: fare
+  to:
+  - FUN-SEZD

@@ -1,0 +1,22 @@
+id: FUN-VV60
+status: draft
+name: Record what actually ran
+definition: 'Keeps for each trip what it did: start, stops reached, end, cancelled or not, with the reason.'
+parent: FUN-9KNG
+serves:
+- SCN-T65A#2
+inputs:
+- name: stops reached
+  from: FUN-GQK4
+- name: disruption closed
+  from: FUN-59TR
+- name: trip cancelled or changed
+  from: FUN-HPV5
+outputs:
+- name: run record
+  to:
+  - 'parent: report and settlement'
+- name: what ran
+  to:
+  - FUN-CG01
+  - FUN-GJE5

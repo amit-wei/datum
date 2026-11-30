@@ -1,0 +1,11 @@
+id: FUN-AZ14
+status: draft
+name: Verify concession entitlement
+definition: Checks that a rider is entitled to a concession fare and until when.
+inputs:
+- name: proof of entitlement
+  from: rider or issuing body
+outputs:
+- name: entitlement
+  to:
+  - FUN-Y241

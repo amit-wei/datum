@@ -1,0 +1,109 @@
+id: ADR-0NN9
+status: proposed
+decision: >-
+  Service operations splits into five child parts: vehicle-tracking, arrival-prediction,
+  service-control, driver-duties and run-record, each with the functions listed against
+  it in parts.yaml.
+reason: >-
+  vehicle-tracking passes the change test: onboard equipment differs by operator and
+  will change (ELI-XFYC#3, ELI-XFYC#12), met in FUN-VDTJ, FUN-H6TB and FUN-QQ5R. It
+  also passes the model test: a report is one sighting of a vehicle, sent by its
+  equipment or radioed in by its driver and entered by a dispatcher, and a position is
+  cleaned, placed on a trip and fresh or stale. FUN-GQK4, FUN-3EEE, FUN-4Y4M, FUN-A9TR
+  and FUN-EN2Y work in that model; FUN-4Y4M and FUN-EN2Y would not change with the
+  equipment alone. arrival-prediction passes the change test: the method will be
+  improved over years (ELI-XFYC#12), touching FUN-VRDE and FUN-6BDW. driver-duties
+  passes both: duty, hours, rest and qualification are its own words, and the hours
+  rules, from national law and union agreements (ELI-XFYC#12), are applied in
+  FUN-X2E8. run-record passes the model test: what it keeps is evidence read after the
+  day, of what ran for pay and the ministry (ELI-XFYC#11), of who did what and why
+  (ELI-XFYC#9, FUN-5ZYB) and replayed (ELI-C3S2#5, FUN-GJE5), where the other children
+  hold the day as it is now. It also hides the punctuality definition, which the
+  ministry may change, in FUN-CG01; that rule does not touch the log or replay.
+  service-control passes the model test: a take-over limits who may change a disruption
+  (ELI-C3S2#1), and an alert is something a controller must acknowledge (FUN-WCV9),
+  unlike the product's rider alerts (FUN-FPJM). Research (RES-AFNB) found driver and
+  depot management the clearest separations and live control grouped together; sources
+  differ on prediction and records, which rest on this part's own functions and
+  constraints. It found nothing showing the whole set bought as one thing; the evidence
+  is thin. It also assumes, as left to the agent (ELI-3KBT#2), that replacing an
+  onboard system changes vehicle reports only, not how instructions and replies reach
+  drivers (FUN-597C, FUN-V257) or how emergencies are reported (FUN-Y0BP). If it
+  changes those too, the vehicle-tracking boundary and the live-control, driver
+  messaging and incidents alternatives have to be tested again. FUN-NZDX goes to vehicle-tracking as
+  another source of reports, and FUN-4TDJ to run-record; withdrawing such a point (FUN-62NM) goes with the first and
+  approving a correction (FUN-2Y0T) with the second.
+alternatives:
+- option: Stop, and build or buy service operations as one part.
+  why_not: >-
+    Candidates pass the tests: equipment, prediction method, hours rules and punctuality
+    definition each change for their own reason. RES-AFNB found no evidence that the
+    whole set is bought as one thing.
+- option: One live-control child, tracking together with control (CAD/AVL or ITCS), as RES-AFNB groups them.
+  why_not: >-
+    It would join two things that change for different reasons. The onboard equipment
+    (ELI-XFYC#3, ELI-XFYC#12) is met in tracking, and the take-over, instruction and
+    alert model does not depend on it, as far as the functions say. A product covering
+    both can still be bought for both children in synthesis.
+- option: A disruption child apart from dispatch (detect, raise, rate, close).
+  why_not: >-
+    A take-over of a disruption limits the dispatch changes (ELI-C3S2#1, FUN-TFVM,
+    FUN-HPV5), so both share one model of a disruption.
+- option: A child holding only the late and cancelled rules (FUN-F49T).
+  why_not: >-
+    No separate model is found for one function inside service-control. Decided on an
+    assumption the builder left to the agent (ELI-3KBT#1), not on a known fact: a change
+    of the late and cancelled rules changes only FUN-F49T, and the delay tolerance
+    (FUN-4Y4M) and missing departures (FUN-DYWY) do not follow those rules. If either
+    does, a decision is spread over children and this cut has to be tested again.
+- option: An incidents and emergencies child (FUN-Y0BP, FUN-WCV9, FUN-GZGG).
+  why_not: >-
+    No stated change is hidden by it. An incident feeds disruptions and the alert queue
+    also takes silent vehicles; no separate model was found. Isolating it for safety is
+    not one of the tests.
+- option: A driver messaging child (FUN-597C, FUN-V257).
+  why_not: >-
+    The model states no likely change of the way drivers are reached, and instruction
+    and acknowledgement are the words of dispatch.
+- option: A depot and vehicle availability child (FUN-JZ5J, FUN-TFD1), as products often offer.
+  why_not: >-
+    RES-AFNB names depot management a clear separation, but here the change test fails:
+    the stated change, electric buses (ELI-C3S2#4), is charge that FUN-JZ5J gives to
+    dispatch, so FUN-35K3 outside such a child would change with it. No model of depot work beyond movements and
+    availability is in these functions.
+- option: A rider information child (FUN-EN2Y, FUN-6XE4).
+  why_not: >-
+    Neither hides a stated change here; rider notices and the open data format belong to
+    other parts of the product.
+- option: Split by processing steps (receive, detect, act, report).
+  why_not: Each child would change with every change to the data.
+drivers:
+- FUN-VDTJ
+- FUN-H6TB
+- FUN-QQ5R
+- FUN-VRDE
+- FUN-6BDW
+- FUN-TFVM
+- FUN-HPV5
+- FUN-F49T
+- FUN-X2E8
+- FUN-VV60
+- FUN-CG01
+- FUN-5ZYB
+- FUN-GJE5
+- FUN-WCV9
+- ELI-XFYC#3
+- ELI-XFYC#9
+- ELI-XFYC#11
+- ELI-XFYC#12
+- ELI-C3S2#1
+- ELI-C3S2#4
+- ELI-C3S2#5
+- ELI-3KBT#1
+- ELI-3KBT#2
+- FUN-NZDX
+- FUN-4TDJ
+- FUN-62NM
+- FUN-2Y0T
+evidence:
+- RES-AFNB

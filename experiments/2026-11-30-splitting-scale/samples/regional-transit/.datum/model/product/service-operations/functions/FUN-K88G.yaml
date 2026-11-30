@@ -1,0 +1,17 @@
+id: FUN-K88G
+status: draft
+name: Hold the day's duties
+definition: Holds which driver is planned to run which vehicle's trips today, and their hours so far.
+parent: FUN-64K8
+serves:
+- SCN-HQ9X#2
+inputs:
+- name: operator's day plan
+  holds: drivers and blocks
+  from: operator rostering
+- name: changed duty
+  from: FUN-9FJ1
+outputs:
+- name: day's duties
+  to:
+  - FUN-2A0A

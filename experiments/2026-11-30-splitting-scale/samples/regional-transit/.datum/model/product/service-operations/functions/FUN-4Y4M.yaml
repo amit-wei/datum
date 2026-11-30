@@ -1,0 +1,23 @@
+id: FUN-4Y4M
+status: draft
+name: Compare a vehicle with its schedule
+definition: Works out how far ahead or behind its timetable a trip is at each stop.
+parent: FUN-Y65W
+serves:
+- SCN-N8CM#1
+inputs:
+- name: place along the trip
+  from: FUN-GQK4
+outputs:
+- name: delay of a trip
+  to:
+  - FUN-F49T
+  - FUN-VRDE
+  - FUN-EN2Y
+  - FUN-CG01
+- name: delays on a route
+  to:
+  - FUN-WR1D
+- name: delay beyond tolerance
+  to:
+  - FUN-X50F

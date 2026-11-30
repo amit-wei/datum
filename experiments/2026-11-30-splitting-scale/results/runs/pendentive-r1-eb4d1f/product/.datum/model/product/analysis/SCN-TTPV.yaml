@@ -1,0 +1,21 @@
+id: SCN-TTPV
+status: draft
+name: Life data arrives without the user moving it
+kind: main
+trigger: New data appears at an external source the user declared.
+steps:
+- n: 1
+  by: source
+  what: Gives new data.
+- n: 2
+  by: product
+  what: Takes the data from the source.
+- n: 3
+  by: product
+  what: Holds it with where it came from.
+- n: 4
+  by: agent
+  what: Reads it with the other life state.
+outcome: The agents see the new data without the user moving it.
+needs:
+- ELI-FB84#3

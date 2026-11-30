@@ -1,0 +1,13 @@
+id: FUN-RJSH
+status: draft
+name: Describe the platform to agents
+definition: Describes the platform's interface to each agent it runs, so an agent knows what to ask, how
+  a resource is named and what a refusal means.
+serves:
+- SCN-7F5J#3
+inputs: []
+outputs:
+- name: description of the platform
+  holds: what an agent must know to operate through the platform
+  to:
+  - agent

@@ -1,0 +1,25 @@
+id: FUN-PW8K
+status: draft
+name: Restore from the copy
+definition: When the user starts a restoration, takes back the copy kept away from the host, so the platform
+  holds the life state, agent definitions and declarations it held.
+serves:
+- SCN-64K8#2
+- SCN-64K8#3
+inputs:
+- name: copy away from the host
+  holds: life state, agent definitions and declarations
+  from: FUN-8R55
+- name: request to restore
+  holds: the user's start of a restoration, with what the user holds away from the host to reach and open the copy
+  from: user
+outputs:
+- name: restored life state
+  to:
+  - FUN-HRJ4
+- name: restored agent definitions
+  to:
+  - FUN-2HR5
+- name: restored declarations
+  to:
+  - FUN-ES8B

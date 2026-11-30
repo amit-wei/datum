@@ -1,0 +1,9 @@
+id: HAZ-184Q
+status: draft
+statement: An agent puts life state into material that reaches a person outside the platform.
+losses:
+- LOS-SEZD
+arises_from:
+- FUN-KDVF
+- FUN-HRJ4
+- FUN-F5JY

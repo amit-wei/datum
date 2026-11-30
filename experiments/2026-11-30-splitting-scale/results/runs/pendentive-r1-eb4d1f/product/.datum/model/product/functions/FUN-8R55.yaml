@@ -1,0 +1,33 @@
+id: FUN-8R55
+status: draft
+name: Keep a copy away from the host
+definition: Keeps, away from the host, a copy of the life state, what states each agent and what the user
+  declared, so they outlast the loss of the host.
+serves:
+- SCN-P0JR#1
+inputs:
+- name: life state to copy
+  holds: the life state as held
+  from: FUN-HRJ4
+- name: agent definitions to copy
+  holds: what states each agent
+  from: FUN-2HR5
+- name: declarations to copy
+  holds: what the user declared
+  from: FUN-ES8B
+- name: protection for the copy
+  holds: what lets the copy be closed to others; the user holds the key away from the host (ELI-FB84#14)
+  from: user
+- name: credential for a service
+  holds: access to the copy store, where it needs any
+  from: FUN-R584
+outputs:
+- name: copy away from the host
+  holds: life state, agent definitions and declarations
+  to:
+  - copy store
+  - FUN-PW8K
+- name: credential refused in copying
+  holds: the copy store that no longer accepts its credential, where it needs one
+  to:
+  - FUN-36Q7

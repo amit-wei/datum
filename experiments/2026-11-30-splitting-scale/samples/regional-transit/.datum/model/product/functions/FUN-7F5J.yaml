@@ -1,0 +1,23 @@
+id: FUN-7F5J
+status: draft
+name: Plan journeys
+definition: Offers journeys between two places across all operators for a time, ordered by what the rider
+  prefers.
+serves:
+- SCN-GNEK#2
+- SCN-2HR5#2
+inputs:
+- name: origin and destination
+  from: rider
+- name: rider preferences
+  holds: speed, changes, walking
+  from: rider
+- name: network and timetable
+  from: FUN-M29G
+- name: journeys that pass
+  from: FUN-13F5
+outputs:
+- name: journey options
+  to:
+  - rider
+  - FUN-13F5

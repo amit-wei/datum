@@ -1,0 +1,17 @@
+id: FUN-4WT7
+status: draft
+name: Control who sees what
+definition: Signs in staff and third parties and shows each only what its role and operator permit, with
+  a record of who looked.
+inputs:
+- name: sign-in
+  from: any user
+- name: operator staff roles
+  from: FUN-6TMP
+outputs:
+- name: audit record
+  to:
+  - authority
+- name: permitted scope
+  to:
+  - FUN-64K8

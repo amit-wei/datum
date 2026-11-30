@@ -1,0 +1,16 @@
+id: FUN-JZ5J
+status: draft
+name: Know vehicle availability
+definition: 'Knows each vehicle''s state: in depot, in service, out of use, with charge or fuel and defects
+  reported.'
+parent: FUN-64K8
+inputs:
+- name: vehicle condition report
+  holds: charge, fuel, defects
+  from: operator and driver
+- name: vehicle at depot
+  from: FUN-TFD1
+outputs:
+- name: vehicles available
+  to:
+  - FUN-35K3

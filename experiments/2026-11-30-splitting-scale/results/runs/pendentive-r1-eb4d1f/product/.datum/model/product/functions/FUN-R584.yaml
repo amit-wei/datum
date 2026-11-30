@@ -1,0 +1,17 @@
+id: FUN-R584
+status: draft
+name: Take service credentials from the user
+definition: Takes from the user the credential for an outside service, so the platform can reach that service.
+serves:
+- SCN-Y65W#5
+inputs:
+- name: credential from the user
+  holds: the consent given at a service or the key the user made
+  from: user
+outputs:
+- name: credential for a service
+  holds: what lets the platform reach one outside service
+  to:
+  - FUN-0JGX
+  - FUN-KDVF
+  - FUN-8R55

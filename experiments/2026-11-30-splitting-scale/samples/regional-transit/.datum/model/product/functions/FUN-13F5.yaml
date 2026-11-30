@@ -1,0 +1,16 @@
+id: FUN-13F5
+status: draft
+name: Match journeys to access needs
+definition: Removes or marks journeys the rider cannot make because of a step, lift, ramp or sensory need.
+serves:
+- SCN-2HR5#2
+inputs:
+- name: access need
+  holds: mobility, sight, hearing, cognitive
+  from: rider
+- name: journey options
+  from: FUN-7F5J
+outputs:
+- name: journeys that pass
+  to:
+  - FUN-7F5J

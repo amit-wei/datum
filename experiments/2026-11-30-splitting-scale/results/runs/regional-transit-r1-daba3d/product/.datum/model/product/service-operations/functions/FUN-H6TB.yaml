@@ -1,0 +1,29 @@
+id: FUN-H6TB
+status: draft
+name: Match a report to a vehicle and trip
+definition: Works out which vehicle sent the report and which scheduled trip it is running, or that it
+  is out of service.
+parent: FUN-P1S5
+serves:
+- SCN-N8CM#1
+inputs:
+- name: block assignment for the day
+  holds: which vehicle runs which trips
+  from: operator's day plan
+- name: trip schedule
+  holds: trips and stop times for today
+  from: 'parent: network data'
+- name: vehicle report
+  from: FUN-VDTJ
+- name: radioed report
+  from: FUN-NZDX
+- name: withdrawn report
+  from: FUN-62NM
+outputs:
+- name: identified report
+  to:
+  - FUN-QQ5R
+- name: trips in service
+  to:
+  - FUN-3EEE
+  - FUN-DYWY

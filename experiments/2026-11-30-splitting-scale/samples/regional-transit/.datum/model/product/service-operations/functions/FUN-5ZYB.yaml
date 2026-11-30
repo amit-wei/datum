@@ -1,0 +1,27 @@
+id: FUN-5ZYB
+status: draft
+name: Keep the log of control actions
+definition: Records every instruction, change and message with who, when and why.
+parent: FUN-64K8
+serves:
+- SCN-HJEJ#4
+- SCN-T65A#3
+inputs:
+- name: driver reply
+  from: FUN-V257
+- name: instruction sent
+  from: FUN-597C
+- name: service change
+  from: FUN-HPV5
+- name: assignment
+  from: FUN-9FJ1
+- name: hand-over record
+  from: FUN-GZGG
+- name: take-over
+  from: FUN-TFVM
+- name: message sent
+  from: FUN-6XE4
+outputs:
+- name: log entries
+  to:
+  - FUN-GJE5

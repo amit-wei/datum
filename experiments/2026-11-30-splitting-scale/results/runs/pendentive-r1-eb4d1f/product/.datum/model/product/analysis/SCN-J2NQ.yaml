@@ -1,0 +1,19 @@
+id: SCN-J2NQ
+status: draft
+name: A source stops delivering
+kind: failure
+trigger: An external source stops giving data.
+steps:
+- n: 1
+  by: source
+  what: Gives nothing.
+- n: 2
+  by: product
+  what: Finds that the source did not deliver as declared.
+- n: 3
+  by: product
+  what: Reports it to the user.
+outcome: The user is told that data is old, and no agent reasons from it as if it were current.
+needs:
+- ELI-FB84#3
+- ELI-FB84#9

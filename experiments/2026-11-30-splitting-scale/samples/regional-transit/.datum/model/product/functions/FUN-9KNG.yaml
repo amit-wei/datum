@@ -1,0 +1,18 @@
+id: FUN-9KNG
+status: draft
+name: Report to the authority and ministry
+definition: Gathers punctuality, passenger counts and complaints and produces the required reports.
+serves:
+- SCN-ES8B#1
+- SCN-ES8B#2
+- SCN-ES8B#3
+inputs:
+- name: journeys and revenue
+  from: FUN-5YMM
+- name: punctuality record
+  from: FUN-P1S5
+outputs:
+- name: report
+  to:
+  - authority
+  - ministry

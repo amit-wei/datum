@@ -1,0 +1,20 @@
+id: FUN-WCV9
+status: draft
+name: Alert the control room
+definition: Puts something that needs a controller's eyes in front of them, in order of urgency, until
+  acknowledged.
+parent: FUN-ZA00
+serves:
+- SCN-H4GE#2
+inputs:
+- name: stale vehicle
+  from: FUN-3EEE
+- name: incident
+  from: FUN-Y0BP
+outputs:
+- name: alert
+  to:
+  - controller
+- name: incident to hand over
+  to:
+  - FUN-GZGG

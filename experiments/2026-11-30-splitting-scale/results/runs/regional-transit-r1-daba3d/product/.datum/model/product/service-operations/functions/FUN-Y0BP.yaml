@@ -1,0 +1,21 @@
+id: FUN-Y0BP
+status: draft
+name: Record an incident
+definition: Takes an incident from a driver, rider or dispatcher (accident, breakdown, equipment failure, assault, medical) and ties
+  it to a vehicle and place.
+parent: FUN-ZA00
+serves:
+- SCN-H4GE#4
+- SCN-H4GE#5
+inputs:
+- name: incident report
+  from: driver, rider or dispatcher
+- name: emergency report
+  from: 'parent: emergency reports'
+outputs:
+- name: incident
+  to:
+  - FUN-WCV9
+- name: incident to disrupt
+  to:
+  - FUN-X50F

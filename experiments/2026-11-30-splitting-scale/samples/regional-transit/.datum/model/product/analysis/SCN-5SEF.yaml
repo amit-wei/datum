@@ -1,0 +1,25 @@
+id: SCN-5SEF
+status: draft
+name: A service is cancelled
+kind: failure
+trigger: An operator cancels a trip after riders hold tickets for it.
+steps:
+- n: 1
+  by: product
+  what: Learns the trip is cancelled.
+- n: 2
+  by: product
+  what: Finds the riders affected.
+- n: 3
+  by: product
+  what: Tells them and offers another journey.
+- n: 4
+  by: user
+  what: Takes another journey or asks for a refund.
+- n: 5
+  by: product
+  what: Settles the refund or lets the ticket carry over.
+outcome: No rider is left unaware and no rider loses the fare.
+needs:
+- ELI-FB84#3
+- ELI-FB84#5

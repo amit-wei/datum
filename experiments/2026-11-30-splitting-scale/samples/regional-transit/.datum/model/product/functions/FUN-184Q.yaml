@@ -1,0 +1,18 @@
+id: FUN-184Q
+status: draft
+name: Arrange assisted travel
+definition: Takes a request for help at a stop or station and gets it to the operator who will give it.
+serves:
+- SCN-2HR5#3
+- SCN-2HR5#4
+- SCN-2HR5#5
+inputs:
+- name: assistance request
+  from: rider
+outputs:
+- name: assistance confirmation
+  to:
+  - rider
+- name: assistance to give
+  to:
+  - FUN-64K8

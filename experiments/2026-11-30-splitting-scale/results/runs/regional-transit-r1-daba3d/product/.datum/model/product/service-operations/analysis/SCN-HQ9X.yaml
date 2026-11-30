@@ -1,0 +1,25 @@
+id: SCN-HQ9X
+status: draft
+name: Driver off sick at start of day
+kind: failure
+trigger: A driver reports sick before pulling out.
+steps:
+- n: 1
+  by: user
+  what: Dispatcher marks the driver absent.
+- n: 2
+  by: product
+  what: Lists drivers who could cover, with hours already worked.
+- n: 3
+  by: user
+  what: Dispatcher picks one.
+- n: 4
+  by: product
+  what: Checks the rest and hours rules and assigns.
+- n: 5
+  by: product
+  what: Tells the replacement driver and the depot.
+outcome: The block is covered by a driver within the legal hours, or the trips are cancelled and riders
+  told.
+needs:
+- ELI-XFYC#6

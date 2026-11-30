@@ -1,0 +1,33 @@
+id: ELI-29M5
+date: '2026-11-30'
+entries:
+- n: 1
+  question: 'Gap, open. Should you be told when a backup fails or falls behind, and after a restore whether it worked and what is missing? Recommended yes.'
+  answer: 'No preference, you decide.'
+- n: 2
+  question: 'Gap, open. After a restore, should you be asked again for service credentials and for what protects the backup? Recommended yes.'
+  answer: 'Only I can give consent at a service or make a key, so a credential comes from me only, never from an agent or through one (ELI-FB84#18). I hold the backup key away from the host (ELI-FB84#14). On whether to ask me again after a restore: No preference, you decide.'
+- n: 3
+  question: 'Gap, open. If a requested credential is not given or does not work, should you be told and the request stay open? Recommended yes.'
+  answer: 'No preference, you decide.'
+- n: 4
+  question: 'Gap, open. Should you see which services are connected and withdraw access, set up, check and replace what protects the backup, and should the agent runtime get any credential its model service needs? Recommended yes.'
+  answer: 'Any service credential comes from me only, never from an agent or through one (ELI-FB84#18). On the rest: No preference, you decide.'
+- n: 5
+  question: 'Gap, open. Should you be able to remove entries from the record of outside acts, and should that record be in the backup? Recommended yes to both.'
+  answer: 'I must be able to remove my data. Life state is kept until I remove it, with no automatic expiry (ELI-FB84#11). A restore may bring back data I removed within the keeping period, and I accept that (ELI-FB84#14). On backing up the record of outside acts: what must survive losing the host is my life state, what states each agent, and what I declared: kinds of item, subjects, classes of action, parties that count as me, acts and sources (ELI-FB84#14). On anything beyond that: No preference, you decide.'
+- n: 6
+  question: 'Gap, open. Should tasks, learning feedback and earlier agent settings also be backed up? Recommended yes.'
+  answer: 'What must survive losing the host is my life state, what states each agent, and what I declared: kinds of item, subjects, classes of action, parties that count as me, acts and sources (ELI-FB84#14). On also backing up tasks, learning feedback or earlier agent settings: No preference, you decide.'
+- n: 7
+  question: 'Gap, open. Is a replacement for a lost host allowed, as the restore scenario assumes? Recommended yes.'
+  answer: 'It runs on one host that I control, is verified on that host only, and supports no installation on another host (ELI-FB84#13). The copy kept away from the host is not for rebuilding the host (ELI-FB84#14). It must be updatable, need no installer, and hold after an update what it held before (ELI-FB84#16). On whether a replacement for a lost host is allowed: No preference, you decide.'
+- n: 8
+  question: 'Do the functions cover what you expect, and do you agree with the eight-part split?'
+  answer: 'No preference, you decide.'
+- n: 9
+  question: 'Should the functional analysis be updated and reviewed again?'
+  answer: 'Not now.'
+- n: 10
+  question: 'Should the open items be raised as GitHub issues, the steps closed and the files committed?'
+  answer: 'No preference, you decide.'

@@ -1,0 +1,7 @@
+id: HAZ-9KNG
+status: draft
+statement: An agent gets authority it was not given, through a question to another agent.
+losses:
+- LOS-Y241
+arises_from:
+- FUN-EC7M

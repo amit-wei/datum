@@ -1,0 +1,21 @@
+id: FUN-0JGX
+status: draft
+name: Acquire life data from sources
+definition: Takes data from the external sources the user has declared, continuously, so the user does
+  not move data between systems. Tells when a source did not deliver.
+serves:
+- SCN-TTPV#2
+- SCN-J2NQ#2
+inputs:
+- name: declared sources
+  holds: the sources the user declared and what they gave
+  from: external source
+outputs:
+- name: data from sources
+  holds: what the declared sources gave
+  to:
+  - FUN-HRJ4
+- name: source delivery
+  holds: whether each source delivered as declared
+  to:
+  - FUN-5SEF

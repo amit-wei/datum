@@ -1,0 +1,7 @@
+id: LOS-NMVW
+status: draft
+statement: Life state, an agent's definition or a declaration is lost with the host.
+to:
+- builder
+from:
+- ELI-FB84#14

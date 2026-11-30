@@ -1,0 +1,88 @@
+d51ef2a 2026-11-30 17:17:41 +0100 record the open standards and legal question
+
+ .datum/model/product/analysis/ELI-AAK2.yaml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+924e484 2026-11-30 17:17:20 +0100 split the product into eight parts; add backup, restore, act record and credential functions
+
+ .datum/model/product/analysis/ELI-29M5.yaml  |  33 ++++
+ .datum/model/product/analysis/ELI-HBXB.yaml  |  23 +++
+ .datum/model/product/analysis/ELI-T6ZN.yaml  |  23 +++
+ .datum/model/product/analysis/HAZ-5WQD.yaml  |   5 +
+ .datum/model/product/analysis/HAZ-EZ42.yaml  |   5 +
+ .datum/model/product/analysis/HAZ-X6GK.yaml  |   5 +
+ .datum/model/product/analysis/HAZ-XT4Q.yaml  |   5 +
+ .datum/model/product/analysis/RES-9JQ7.yaml  | 222 +++++++++++++++++++++++++++
+ .datum/model/product/analysis/SCN-P0JR.yaml  |  12 ++
+ .datum/model/product/analysis/SCN-Y65W.yaml  |   3 +
+ .datum/model/product/decisions/ADR-6D1J.yaml | 118 ++++++++++++++
+ .datum/model/product/functions/FUN-0JGX.yaml |  14 +-
+ .datum/model/product/functions/FUN-2E81.yaml |  16 ++
+ .datum/model/product/functions/FUN-2HR5.yaml |   7 +
+ .datum/model/product/functions/FUN-36Q7.yaml |  14 +-
+ .datum/model/product/functions/FUN-8R55.yaml |  33 ++++
+ .datum/model/product/functions/FUN-AYTA.yaml |  11 +-
+ .datum/model/product/functions/FUN-EC7M.yaml |   3 +
+ .datum/model/product/functions/FUN-ES8B.yaml |  15 ++
+ .datum/model/product/functions/FUN-F5JY.yaml |   5 +-
+ .datum/model/product/functions/FUN-GNEK.yaml |   1 -
+ .datum/model/product/functions/FUN-HRJ4.yaml |   9 ++
+ .datum/model/product/functions/FUN-KDVF.yaml |  16 +-
+ .datum/model/product/functions/FUN-PW8K.yaml |  25 +++
+ .datum/model/product/functions/FUN-R584.yaml |  17 ++
+ .datum/model/product/functions/FUN-W1AF.yaml |   3 +
+ .datum/model/product/parts.yaml              |  53 +++++++
+ 27 files changed, 688 insertions(+), 8 deletions(-)
+8e3e79d 2026-11-30 17:03:38 +0100 close functional analysis
+
+ .datum/model/product/steps.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+5604056 2026-11-30 17:03:38 +0100 functional analysis of the product
+
+ .datum/model/product/analysis/ELI-FB84.yaml  | 99 ++++++++++++++++++++++++++++
+ .datum/model/product/analysis/HAZ-184Q.yaml  |  9 +++
+ .datum/model/product/analysis/HAZ-4WT7.yaml  | 10 +++
+ .datum/model/product/analysis/HAZ-5BXE.yaml  |  7 ++
+ .datum/model/product/analysis/HAZ-5YMM.yaml  |  7 ++
+ .datum/model/product/analysis/HAZ-6FX9.yaml  | 10 +++
+ .datum/model/product/analysis/HAZ-6TMP.yaml  |  9 +++
+ .datum/model/product/analysis/HAZ-9KNG.yaml  |  7 ++
+ .datum/model/product/analysis/HAZ-AZ14.yaml  |  8 +++
+ .datum/model/product/analysis/HAZ-E68S.yaml  | 10 +++
+ .datum/model/product/analysis/HAZ-NRA6.yaml  | 10 +++
+ .datum/model/product/analysis/LOS-70K8.yaml  |  8 +++
+ .datum/model/product/analysis/LOS-7D2Q.yaml  |  7 ++
+ .datum/model/product/analysis/LOS-NMVW.yaml  |  7 ++
+ .datum/model/product/analysis/LOS-SEZD.yaml  |  7 ++
+ .datum/model/product/analysis/LOS-Y241.yaml  |  9 +++
+ .datum/model/product/analysis/SCN-13F5.yaml  | 21 ++++++
+ .datum/model/product/analysis/SCN-64K8.yaml  | 18 +++++
+ .datum/model/product/analysis/SCN-7F5J.yaml  | 29 ++++++++
+ .datum/model/product/analysis/SCN-FPJM.yaml  | 23 +++++++
+ .datum/model/product/analysis/SCN-J2NQ.yaml  | 19 ++++++
+ .datum/model/product/analysis/SCN-M29G.yaml  | 21 ++++++
+ .datum/model/product/analysis/SCN-NA76.yaml  | 27 ++++++++
+ .datum/model/product/analysis/SCN-P1S5.yaml  | 26 ++++++++
+ .datum/model/product/analysis/SCN-TJXV.yaml  | 22 +++++++
+ .datum/model/product/analysis/SCN-TTPV.yaml  | 21 ++++++
+ .datum/model/product/analysis/SCN-Y65W.yaml  | 22 +++++++
+ .datum/model/product/analysis/SCN-ZA00.yaml  | 15 +++++
+ .datum/model/product/functions/FUN-09GB.yaml | 43 ++++++++++++
+ .datum/model/product/functions/FUN-0JGX.yaml | 21 ++++++
+ .datum/model/product/functions/FUN-2HR5.yaml | 17 +++++
+ .datum/model/product/functions/FUN-36Q7.yaml | 15 +++++
+ .datum/model/product/functions/FUN-3YQT.yaml | 12 ++++
+ .datum/model/product/functions/FUN-5SEF.yaml | 17 +++++
+ .datum/model/product/functions/FUN-AYTA.yaml | 24 +++++++
+ .datum/model/product/functions/FUN-EC7M.yaml | 31 +++++++++
+ .datum/model/product/functions/FUN-ES8B.yaml | 17 +++++
+ .datum/model/product/functions/FUN-F5JY.yaml | 24 +++++++
+ .datum/model/product/functions/FUN-GNEK.yaml | 14 ++++
+ .datum/model/product/functions/FUN-GTTY.yaml | 21 ++++++
+ .datum/model/product/functions/FUN-HRJ4.yaml | 35 ++++++++++
+ .datum/model/product/functions/FUN-KDVF.yaml | 17 +++++
+ .datum/model/product/functions/FUN-MZS1.yaml | 20 ++++++
+ .datum/model/product/functions/FUN-RJSH.yaml | 13 ++++
+ .datum/model/product/functions/FUN-W1AF.yaml | 20 ++++++
+ .datum/model/product/steps.yaml              |  2 +
+ CLAUDE.md                                    |  1 +
+ 47 files changed, 852 insertions(+)

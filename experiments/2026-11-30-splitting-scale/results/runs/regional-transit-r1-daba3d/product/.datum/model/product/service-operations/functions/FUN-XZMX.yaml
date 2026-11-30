@@ -1,0 +1,20 @@
+id: FUN-XZMX
+status: draft
+name: Work out affected trips and stops
+definition: Lists the trips, stops and connections a disruption touches, now and for the rest of the day.
+parent: FUN-Y65W
+serves:
+- SCN-N8CM#2
+- SCN-GM00#2
+inputs:
+- name: network and timetable
+  from: 'parent: network data'
+- name: disruption
+  from: FUN-X50F
+outputs:
+- name: affected trips
+  to:
+  - FUN-F49T
+- name: affected trips and stops
+  to:
+  - FUN-6XE4

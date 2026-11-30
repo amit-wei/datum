@@ -1,0 +1,19 @@
+id: FUN-GJE5
+status: draft
+name: Replay a trip or a day
+definition: Shows how a trip ran with positions, disruptions, instructions and messages.
+parent: FUN-9KNG
+serves:
+- SCN-T65A#1
+- SCN-T65A#2
+inputs:
+- name: day and trip wanted
+  from: planner
+- name: what ran
+  from: FUN-VV60
+- name: log entries
+  from: FUN-5ZYB
+outputs:
+- name: replay
+  to:
+  - planner

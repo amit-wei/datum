@@ -1,0 +1,25 @@
+id: FUN-GQK4
+status: draft
+name: Place a vehicle along its route
+definition: Finds where on the trip's path the vehicle is, and which stop it passed or is at.
+parent: FUN-P1S5
+serves:
+- SCN-N8CM#1
+inputs:
+- name: clean position
+  from: FUN-QQ5R
+outputs:
+- name: place along the trip
+  to:
+  - FUN-4Y4M
+  - FUN-VRDE
+- name: latest position time
+  to:
+  - FUN-3EEE
+- name: vehicle place and trip
+  to:
+  - FUN-YFS3
+  - FUN-EN2Y
+- name: stops reached
+  to:
+  - FUN-VV60

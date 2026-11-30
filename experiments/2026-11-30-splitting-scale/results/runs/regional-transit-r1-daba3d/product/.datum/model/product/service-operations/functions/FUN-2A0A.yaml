@@ -1,0 +1,20 @@
+id: FUN-2A0A
+status: draft
+name: Find cover for a duty
+definition: Lists drivers who could take over uncovered work, with their qualifications and hours.
+parent: FUN-64K8
+serves:
+- SCN-HQ9X#2
+- SCN-HQ9X#3
+inputs:
+- name: uncovered work
+  from: FUN-BDAP
+- name: day's duties
+  from: FUN-K88G
+outputs:
+- name: candidate list
+  to:
+  - dispatcher
+- name: candidate assignment
+  to:
+  - FUN-X2E8

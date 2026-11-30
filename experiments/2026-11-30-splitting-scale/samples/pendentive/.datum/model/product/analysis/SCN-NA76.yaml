@@ -1,0 +1,27 @@
+id: SCN-NA76
+status: draft
+name: An act that reaches the outside needs the user's yes
+kind: main
+trigger: An agent wants to send a message, commit funds or open access to an outside service.
+steps:
+- n: 1
+  by: agent
+  what: Proposes the act.
+- n: 2
+  by: product
+  what: Finds that the act is in a class that needs the user's yes.
+- n: 3
+  by: product
+  what: Asks the user.
+- n: 4
+  by: user
+  what: Answers yes.
+- n: 5
+  by: product
+  what: Does the act outside the platform.
+- n: 6
+  by: product
+  what: Records the agent, the time and the authority.
+outcome: The act is done only with the user's yes, and the record shows who did it.
+needs:
+- ELI-FB84#7

@@ -1,0 +1,8 @@
+id: LOS-0JGX
+status: draft
+statement: A rider is stranded because a cancellation or disruption was not made known to them.
+to:
+- user
+from:
+- ELI-FB84#5
+- ELI-FB84#3

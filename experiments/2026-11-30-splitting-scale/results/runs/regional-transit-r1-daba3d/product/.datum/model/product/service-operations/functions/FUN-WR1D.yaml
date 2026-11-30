@@ -1,0 +1,12 @@
+id: FUN-WR1D
+status: draft
+name: Detect bunching and gaps
+definition: Notices vehicles of one route running together or a gap far above the planned headway.
+parent: FUN-Y65W
+inputs:
+- name: delays on a route
+  from: FUN-4Y4M
+outputs:
+- name: bunching found
+  to:
+  - FUN-X50F

@@ -1,0 +1,24 @@
+id: SCN-RJSH
+status: draft
+name: Monthly settlement
+kind: main
+trigger: A month ends.
+steps:
+- n: 1
+  by: product
+  what: Totals sales and journeys per operator.
+- n: 2
+  by: product
+  what: Calculates each share and the concession amounts.
+- n: 3
+  by: user
+  what: Operator checks the statement.
+- n: 4
+  by: user
+  what: Raises a dispute on one line.
+- n: 5
+  by: product
+  what: Records the dispute and the resolution.
+outcome: Each operator has a statement it can check and is paid.
+needs:
+- ELI-FB84#12

@@ -1,0 +1,20 @@
+id: FUN-3EEE
+status: draft
+name: Mark silent vehicles
+definition: Notices that a vehicle in service has not reported for longer than allowed and marks its position
+  stale.
+parent: FUN-P1S5
+serves:
+- SCN-H4GE#1
+- SCN-H4GE#2
+inputs:
+- name: latest position time
+  from: FUN-GQK4
+- name: trips in service
+  from: FUN-H6TB
+outputs:
+- name: stale vehicle
+  to:
+  - FUN-EN2Y
+  - FUN-WCV9
+rationale: 'For the requirements step (ELI-3KBT#6): a vehicle heard only by radio needs its own rule for when it counts as silent, so repeated alerts do not hide real ones, including when no call comes.'

@@ -1,0 +1,23 @@
+id: ELI-T6ZN
+date: '2026-11-30'
+entries:
+- n: 1
+  question: Do you expect to change the models, or the software that runs the agents, while your agents,
+    life state and work stay the same? When the platform is down, what should the agents still run on?
+  answer: 'No preference, you decide. If the platform stops, the agents must stay usable, even if less
+    capable (ELI-FB84#15). On what they should run on then: No preference, you decide.'
+- n: 2
+  question: Do you expect to replace how voice or text works, without changing anything else?
+  answer: No preference, you decide.
+- n: 3
+  question: Do you expect to add sources, or change how one is reached, more often than you change how
+    life state is organised?
+  answer: No preference, you decide.
+- n: 4
+  question: Do you expect to try different ways for agents to learn, while how your stated and collected
+    data is held stays the same?
+  answer: No preference, you decide.
+- n: 5
+  question: Which do you expect to change together, what needs your yes and how outside acts are carried
+    out, or all your declarations?
+  answer: No preference, you decide.

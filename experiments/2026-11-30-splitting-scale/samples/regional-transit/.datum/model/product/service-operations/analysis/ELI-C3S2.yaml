@@ -1,0 +1,27 @@
+id: ELI-C3S2
+date: '2026-11-28'
+entries:
+- n: 1
+  question: When the authority controller steps in, what exactly happens?
+  answer: They take over one disruption, not a whole operator. The operator's dispatcher sees that the
+    controller is on it and cannot make a conflicting change.
+  need: true
+- n: 2
+  question: What should riders see during a disruption?
+  answer: A short message in plain language and the alternatives, produced quickly. A dispatcher should
+    be able to write a message by hand when the automatic one is wrong.
+  need: true
+- n: 3
+  question: What about the ferries?
+  answer: A ferry sails when the weather allows, the captain decides. The platform should show a cancelled
+    sailing but not second-guess it.
+  constraint: true
+- n: 4
+  question: How do vehicles get back to the depot, charging and so on?
+  answer: Electric buses are coming, around a third of the fleet in five years. Dispatchers will need
+    to know the charge before they send a bus out for a long block.
+  need: true
+- n: 5
+  question: Do you need to replay a day?
+  answer: Yes, for complaints and for the ministry; sometimes the police ask where a bus was at a time.
+  need: true

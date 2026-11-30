@@ -1,0 +1,16 @@
+id: FUN-GZGG
+status: draft
+name: Escalate to emergency services
+definition: Hands an incident to the right emergency service with location and vehicle details, and records
+  what was said.
+parent: FUN-ZA00
+inputs:
+- name: incident to hand over
+  from: FUN-WCV9
+outputs:
+- name: request for help
+  to:
+  - emergency service
+- name: hand-over record
+  to:
+  - FUN-5ZYB

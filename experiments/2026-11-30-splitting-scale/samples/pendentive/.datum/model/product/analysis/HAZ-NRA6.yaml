@@ -1,0 +1,10 @@
+id: HAZ-NRA6
+status: draft
+statement: An agent follows an instruction that arrives inside content it reads, and acts against the
+  user.
+losses:
+- LOS-SEZD
+- LOS-Y241
+arises_from:
+- FUN-F5JY
+- FUN-EC7M

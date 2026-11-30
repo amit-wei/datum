@@ -1,0 +1,18 @@
+id: SCN-ES8B
+status: draft
+name: Quarterly report
+kind: main
+trigger: A quarter ends.
+steps:
+- n: 1
+  by: product
+  what: Gathers punctuality and passenger counts per route.
+- n: 2
+  by: user
+  what: Planner reviews them.
+- n: 3
+  by: product
+  what: Produces the ministry form.
+outcome: The ministry form is filled from recorded data.
+needs:
+- ELI-FB84#13

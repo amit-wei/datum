@@ -1,0 +1,12 @@
+id: FUN-3YQT
+status: draft
+name: Keep the platform running
+definition: Runs the platform without a person and starts it again when it stops.
+serves:
+- SCN-FPJM#3
+- SCN-FPJM#4
+inputs:
+- name: host
+  holds: the machine and its operating system the platform runs on
+  from: host
+outputs: []

@@ -1,0 +1,7 @@
+id: LOS-GTTY
+status: draft
+statement: A rider is charged wrongly or penalised for a ticket that should have been valid.
+to:
+- user
+from:
+- ELI-FB84#5

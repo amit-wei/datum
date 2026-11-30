@@ -1,0 +1,31 @@
+id: FUN-VV60
+status: draft
+name: Record what actually ran
+definition: 'Keeps for each trip what it did: start, stops reached, end, how late it was, cancelled or not, with the reason.'
+parent: FUN-9KNG
+serves:
+- SCN-T65A#2
+inputs:
+- name: stops reached
+  from: FUN-GQK4
+- name: disruption closed
+  from: FUN-59TR
+- name: trip cancelled or changed
+  from: FUN-HPV5
+- name: correction
+  from: FUN-4TDJ
+- name: approved correction
+  from: FUN-2Y0T
+- name: delay of a trip
+  from: FUN-4Y4M
+outputs:
+- name: run record
+  holds: what ran, with corrected lines marked, also those corrected after they were sent
+  to:
+  - 'parent: report and settlement'
+- name: what ran
+  to:
+  - FUN-CG01
+  - FUN-GJE5
+  - FUN-6BDW
+rationale: 'For the requirements step (ELI-3KBT#6): stops between radioed timing points are kept as unconfirmed, neither reached nor missed, and a correction made after the record was sent is flagged to report and settlement.'

@@ -1,0 +1,21 @@
+id: SCN-36Q7
+status: draft
+name: Emergency on a vehicle
+kind: failure
+trigger: A passenger reports an emergency through the app.
+steps:
+- n: 1
+  by: user
+  what: Presses the emergency button.
+- n: 2
+  by: product
+  what: Sends the location and vehicle to the control room.
+- n: 3
+  by: user
+  what: Control room staff acknowledges.
+- n: 4
+  by: product
+  what: Shows the rider that it was seen.
+outcome: The control room knew within seconds and acted.
+needs:
+- ELI-FB84#7

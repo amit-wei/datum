@@ -1,0 +1,23 @@
+id: FUN-Y65W
+status: draft
+name: Manage disruptions
+definition: Detects that service is off plan, decides what is affected, and records it until it ends.
+serves:
+- SCN-5SEF#1
+- SCN-36Q7#2
+inputs:
+- name: incident report
+  from: operators and riders
+- name: vehicle deviation
+  from: FUN-P1S5
+outputs:
+- name: disruption record
+  to:
+  - control room
+  - FUN-FPJM
+- name: disruption to resolve
+  to:
+  - FUN-64K8
+- name: cancelled trips
+  to:
+  - FUN-7D2Q

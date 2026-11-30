@@ -1,0 +1,14 @@
+id: FUN-BDAP
+status: draft
+name: Record a driver absence
+definition: Marks a driver as unavailable and opens the uncovered work.
+parent: FUN-64K8
+serves:
+- SCN-HQ9X#1
+inputs:
+- name: absence notice
+  from: dispatcher
+outputs:
+- name: uncovered work
+  to:
+  - FUN-2A0A

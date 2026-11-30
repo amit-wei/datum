@@ -1,0 +1,5 @@
+id: HAZ-EZ42
+status: draft
+statement: The part keeps, away from the host, a copy that a person outside the platform can read.
+losses: [LOS-SEZD]
+arises_from: [FUN-8R55]

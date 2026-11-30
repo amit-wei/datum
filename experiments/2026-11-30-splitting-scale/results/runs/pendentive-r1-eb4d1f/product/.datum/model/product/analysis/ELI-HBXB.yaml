@@ -1,0 +1,23 @@
+id: ELI-HBXB
+date: '2026-11-30'
+entries:
+- n: 1
+  question: Should a function be added for keeping the copy away from the host and restoring from it? Recommended
+    yes, run by operation, with the parts holding the data contributing.
+  answer: No preference, you decide.
+- n: 2
+  question: Should a separate function under acts record which agent did an outside act, when and with
+    what authority? Recommended yes.
+  answer: No preference, you decide.
+- n: 3
+  question: Should a function be added that accepts a service credential from you? Recommended yes, probably
+    under acts, with source intake contributing.
+  answer: No preference, you decide. What I can say is that the credential comes from me only, never from
+    an agent or through one, because only I can give consent at a service or make a key (ELI-FB84#18).
+  constraint: true
+- n: 4
+  question: Do you agree with the eight parts and their purposes?
+  answer: No preference, you decide.
+- n: 5
+  question: Do you want any of the assumptions changed?
+  answer: No preference, you decide.

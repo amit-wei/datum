@@ -1,0 +1,8 @@
+id: LOS-09GB
+status: draft
+statement: An operator is paid less or more than it carried, or the amount cannot be shown.
+to:
+- third party
+from:
+- ELI-FB84#6
+- ELI-FB84#12

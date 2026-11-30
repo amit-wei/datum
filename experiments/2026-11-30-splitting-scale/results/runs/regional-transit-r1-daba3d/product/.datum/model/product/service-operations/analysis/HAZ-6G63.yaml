@@ -1,0 +1,8 @@
+id: HAZ-6G63
+status: draft
+statement: The part gives a driver an instruction that was meant for another driver or vehicle.
+losses:
+- LOS-R52Q
+arises_from:
+- FUN-597C
+- FUN-9FJ1

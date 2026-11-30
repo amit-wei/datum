@@ -1,0 +1,12 @@
+id: SCN-P0JR
+status: draft
+name: The platform keeps a copy away from the host
+kind: main
+trigger: Something that must survive the loss of the host is new or has changed.
+steps:
+- n: 1
+  by: product
+  what: Keeps a copy of life state, agent definitions and declarations away from the host.
+outcome: A copy to restore from exists if the host is lost.
+needs:
+- ELI-FB84#14

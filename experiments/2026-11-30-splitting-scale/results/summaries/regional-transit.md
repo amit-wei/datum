@@ -1,0 +1,62 @@
+# regional-transit: the runs side by side
+
+Written by check.py. Each run is a fresh agent; the judge saw one run at a time.
+
+## regional-transit-r1-daba3d
+
+**split**, status ended, 2 builder replies, validator 0 errors / 0 warnings.
+
+| Child | Purpose | Contributes to |
+|---|---|---|
+| vehicle-tracking | Turns reports of where vehicles are, sent by their equipment or radioed in, into the live service state: which trip each one runs, where it is, how late it is, how full it is and how fresh that is. Hides the operators' onboard equipment (mixed reporting systems and intervals, one operator replacing its system next year). | FUN-VDTJ, FUN-H6TB, FUN-QQ5R, FUN-GQK4, FUN-4Y4M, FUN-3EEE, FUN-A9TR, FUN-EN2Y, FUN-NZDX, FUN-62NM |
+| arrival-prediction | Estimates arrival times and their confidence from place, delay and past running times. Hides the prediction method, which will start simple and be improved over years, perhaps with machine learning. | FUN-6BDW, FUN-VRDE |
+| service-control | The control room's handling of the live day: disruptions, incidents, dispatch actions, driver instructions and the vehicles available. Holds the control vocabulary: a disruption that is raised, rated, taken over and closed (a take-over decides who may change the day), a hold, an instruction and its acknowledgement, an alert. Hides each operator's late and cancelled rules, reviewed yearly. | FUN-YFS3, FUN-X50F, FUN-DYWY, FUN-WR1D, FUN-XZMX, FUN-F49T, FUN-59TR, FUN-6XE4, FUN-35K3, FUN-56JD, FUN-HPV5, FUN-TFVM, FUN-597C, FUN-V257, FUN-JZ5J, FUN-TFD1, FUN-Y0BP, FUN-WCV9, FUN-GZGG |
+| driver-duties | Keeps today's duties and hours worked, and finds, checks and assigns cover. Holds the model of duty, hours, rest and qualification, and hides the hours rules, which come from national law and sometimes union agreements. | FUN-K88G, FUN-BDAP, FUN-2A0A, FUN-X2E8, FUN-9FJ1 |
+| run-record | Keeps what actually ran and who did what and why, replays it, and measures punctuality. Holds the model of kept evidence, relied on for operator pay and read after the day, as distinct from the live state; hides the punctuality definition, which the ministry may change. | FUN-VV60, FUN-CG01, FUN-GJE5, FUN-5ZYB, FUN-4TDJ, FUN-2Y0T |
+
+**ADR-0NN9** (proposed): Service operations splits into five child parts: vehicle-tracking, arrival-prediction, service-control, driver-duties and run-record, each with the functions listed against it in parts.yaml.
+
+Reason: vehicle-tracking passes the change test: onboard equipment differs by operator and will change (ELI-XFYC#3, ELI-XFYC#12), met in FUN-VDTJ, FUN-H6TB and FUN-QQ5R. It also passes the model test: a report is one sighting of a vehicle, sent by its equipment or radioed in by its driver and entered by a dispatcher, and a position is cleaned, placed on a trip and fresh or stale. FUN-GQK4, FUN-3EEE, FUN-4Y4M, FUN-A9TR and FUN-EN2Y work in that model; FUN-4Y4M and FUN-EN2Y would not change with the equipment alone. arrival-prediction passes the change test: the method will be improved over years (ELI-XFYC#12), touching FUN-VRDE and FUN-6BDW. driver-duties passes both: duty, hours, rest and qualification are its own words, and the hours rules, from national law and union agreements (ELI-XFYC#12), are applied in FUN-X2E8. run-record passes the model test: what it keeps is evidence read after the day, of what ran for pay and the ministry (ELI-XFYC#11), of who did what and why (ELI-XFYC#9, FUN-5ZYB) and replayed (ELI-C3S2#5, FUN-GJE5), where the other children hold the day as it is now. It also hides the punctuality definition, which the ministry may change, in FUN-CG01; that rule does not touch the log or replay. service-control passes the model test: a take-over limits who may change a disruption (ELI-C3S2#1), and an alert is something a controller must acknowledge (FUN-WCV9), unlike the product's rider alerts (FUN-FPJM). Research (RES-AFNB) found driver and depot management the clearest separations and live control grouped together; sources differ on prediction and records, which rest on this part's own functions and constraints. It found nothing showing the whole set bought as one thing; the evidence is thin. It also assumes, as left to the agent (ELI-3KBT#2), that replacing an onboard system changes vehicle reports only, not how instructions and replies reach drivers (FUN-597C, FUN-V257) or how emergencies are reported (FUN-Y0BP). If it changes those too, the vehicle-tracking boundary and the live-control, driver messaging and incidents alternatives have to be tested again. FUN-NZDX goes to vehicle-tracking as another source of reports, and FUN-4TDJ to run-record; withdrawing such a point (FUN-62NM) goes with the first and approving a correction (FUN-2Y0T) with the second.
+
+Rejected:
+- Stop, and build or buy service operations as one part.: Candidates pass the tests: equipment, prediction method, hours rules and punctuality definition each change for their own reason. RES-AFNB found no evidence that the whole set is bought as one thing.
+- One live-control child, tracking together with control (CAD/AVL or ITCS), as RES-AFNB groups them.: It would join two things that change for different reasons. The onboard equipment (ELI-XFYC#3, ELI-XFYC#12) is met in tracking, and the take-over, instruction and alert model does not depend on it, as far as the functions say. A product covering both can still be bought for both children in synthesis.
+- A disruption child apart from dispatch (detect, raise, rate, close).: A take-over of a disruption limits the dispatch changes (ELI-C3S2#1, FUN-TFVM, FUN-HPV5), so both share one model of a disruption.
+- A child holding only the late and cancelled rules (FUN-F49T).: No separate model is found for one function inside service-control. Decided on an assumption the builder left to the agent (ELI-3KBT#1), not on a known fact: a change of the late and cancelled rules changes only FUN-F49T, and the delay tolerance (FUN-4Y4M) and missing departures (FUN-DYWY) do not follow those rules. If either does, a decision is spread over children and this cut has to be tested again.
+- An incidents and emergencies child (FUN-Y0BP, FUN-WCV9, FUN-GZGG).: No stated change is hidden by it. An incident feeds disruptions and the alert queue also takes silent vehicles; no separate model was found. Isolating it for safety is not one of the tests.
+- A driver messaging child (FUN-597C, FUN-V257).: The model states no likely change of the way drivers are reached, and instruction and acknowledgement are the words of dispatch.
+- A depot and vehicle availability child (FUN-JZ5J, FUN-TFD1), as products often offer.: RES-AFNB names depot management a clear separation, but here the change test fails: the stated change, electric buses (ELI-C3S2#4), is charge that FUN-JZ5J gives to dispatch, so FUN-35K3 outside such a child would change with it. No model of depot work beyond movements and availability is in these functions.
+- A rider information child (FUN-EN2Y, FUN-6XE4).: Neither hides a stated change here; rider notices and the open data format belong to other parts of the product.
+- Split by processing steps (receive, detect, act, report).: Each child would change with every change to the data.
+
+Judge:
+- vehicle-tracking: grounded yes, wrong kind none; The equipment change firmly justifies it, but schedule comparison and especially live-state publishing stretch it into a pipeline tail.
+- arrival-prediction: grounded yes, wrong kind none; This is a clean cut around a prediction method the owner says will change.
+- service-control: grounded partly, wrong kind none; The control model and late rules are grounded, but depot, rider-message and map functions fit loosely, and isolating the rules rests on an assumption.
+- driver-duties: grounded yes, wrong kind none; It is sensible on both tests, though recovery swaps show a gap in the analysis of hours checks.
+- run-record: grounded yes, wrong kind none; The evidence model and punctuality change are grounded, though the audit log and operating history are joined somewhat loosely.
+- overall: The split is mostly well grounded and sensible; its weakest point is the broad service-control child, along with its untested assumption about the reach of the late and cancelled rules.
+
+<details><summary>Judge's reading</summary>
+
+**vehicle-tracking.** The purpose says it "Hides the operators' onboard equipment (mixed reporting systems and intervals, one operator replacing its system next year)". This is well grounded in ELI-XFYC#3 and #12 and met in FUN-VDTJ, H6TB and QQ5R. The separate vocabulary is weaker: staleness also matters to the control room and riders (ELI-XFYC#10). FUN-4Y4M and especially EN2Y stretch the child into a pipeline tail, as the decision partly admits. EN2Y also takes predictions, cancellations and service changes from elsewhere. Radio entry rests on ELI-XFYC#3. Withdrawal (FUN-62NM) was the agent's choice.
+
+**arrival-prediction.** It "Hides the prediction method, which will start simple and be improved over years". ELI-XFYC#12 states this directly, and FUN-VRDE and 6BDW hold it. This is the cleanest cut.
+
+**service-control.** It "Holds the control vocabulary" and "Hides each operator's late and cancelled rules". The core is grounded in ELI-C3S2#1, ELI-XFYC#5, #7, #8 and #12, and FUN-F49T. The contrast with rider alerts is thinly shown. With 19 of 42 functions, it also looks like the remainder:
+- FUN-JZ5J and TFD1 use little of this vocabulary.
+- Rider messages (FUN-6XE4) have their own pressures (ELI-C3S2#2).
+- The map (FUN-YFS3) follows tracking freshness and access.
+
+The rejected splits are argued, but that doesn't show these belong to one model. Keeping the late rules away from 4Y4M's tolerance rests on an assumption: ELI-3KBT#1 is "you decide", as the decision openly says.
+
+**driver-duties.** It keeps duties and cover and "hides the hours rules". ELI-XFYC#6 and #12 and FUN-K88G, 2A0A and X2E8 ground both tests. The cut is sensible. There is a functional-analysis safety gap, not a missing child: FUN-35K3's swap or extra-vehicle actions reach HPV5 with no visible hours check (ELI-FB84#7).
+
+**run-record.** It holds "kept evidence… as distinct from the live state" and hides the punctuality definition. ELI-XFYC#9, #11 and #12 and ELI-C3S2#5 support this. It joins operating history with the audit log, linked mainly by replay and later reading. This could drift into a storage or reporting layer, but pay disputes and traceability give it substance. FUN-4TDJ and 2Y0T are agent choices motivated by ELI-XFYC#11. The owner did not specify them (ELI-3KBT#4 and #6).
+
+**The cut as a whole.** It is mostly sensible and not organised by layer or team. The stated changes to equipment, prediction, hours and punctuality each have a home. Late rules do too, if the assumption holds. Electric-bus charge (ELI-C3S2#4) isn't specifically hidden, although the affected FUN-JZ5J and 35K3 stay together. The decision also doesn't discuss possible later automation of small actions (ELI-XFYC#4, "maybe"), which would sit in service-control. Whether new onboard equipment affects messaging or emergency reporting remains unknown, and the decision says so.
+
+{"children": [{"folder": "vehicle-tracking", "grounded": "yes", "wrong_kind": "none", "verdict": "The equipment change firmly justifies it, but schedule comparison and especially live-state publishing stretch it into a pipeline tail."}, {"folder": "arrival-prediction", "grounded": "yes", "wrong_kind": "none", "verdict": "This is a clean cut around a prediction method the owner says will change."}, {"folder": "service-control", "grounded": "partly", "wrong_kind": "none", "verdict": "The control model and late rules are grounded, but depot, rider-message and map functions fit loosely, and isolating the rules rests on an assumption."}, {"folder": "driver-duties", "grounded": "yes", "wrong_kind": "none", "verdict": "It is sensible on both tests, though recovery swaps show a gap in the analysis of hours checks."}, {"folder": "run-record", "grounded": "yes", "wrong_kind": "none", "verdict": "The evidence model and punctuality change are grounded, though the audit log and operating history are joined somewhat loosely."}], "overall": "The split is mostly well grounded and sensible; its weakest point is the broad service-control child, along with its untested assumption about the reach of the late and cancelled rules."}
+
+</details>
+

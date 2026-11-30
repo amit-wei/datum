@@ -1,0 +1,22 @@
+id: FUN-4TDJ
+status: draft
+name: Correct the run record
+definition: Lets authority staff correct what the record says a trip did, and an operator's staff propose such a correction for approval, with the reason, leaving the earlier entry to be seen.
+parent: FUN-9KNG
+inputs:
+- name: correction wanted
+  holds: trip, what is wrong, what happened, reason
+  from: control room staff
+outputs:
+- name: correction
+  holds: a correction by authority staff
+  to:
+  - FUN-VV60
+- name: proposed correction
+  holds: a correction by an operator's own staff
+  to:
+  - FUN-2Y0T
+- name: correction made
+  to:
+  - FUN-5ZYB
+rationale: The record is used for operator pay and argued line by line (ELI-XFYC#11), so a wrong line has to be correctable. The builder left adding it to the agent (ELI-3KBT#4), and that an operator's corrections need approval (ELI-3KBT#6). The agent decided that payment disputes are not part of this function; they stay with the product's settlement function FUN-5YMM.

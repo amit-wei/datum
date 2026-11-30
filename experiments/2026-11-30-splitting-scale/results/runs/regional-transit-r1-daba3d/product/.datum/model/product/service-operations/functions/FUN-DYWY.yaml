@@ -1,0 +1,14 @@
+id: FUN-DYWY
+status: draft
+name: Detect a missing departure
+definition: Notices a trip that should have started and has not, or a trip that stopped partway.
+parent: FUN-Y65W
+inputs:
+- name: scheduled start times
+  from: 'parent: network data'
+- name: trips in service
+  from: FUN-H6TB
+outputs:
+- name: missing departure
+  to:
+  - FUN-X50F

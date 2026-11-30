@@ -1,0 +1,25 @@
+id: SCN-GM00
+status: draft
+name: Road closed, bus diverted
+kind: variation
+trigger: A road closure blocks a route.
+steps:
+- n: 1
+  by: user
+  what: Dispatcher records the closure and the diversion.
+- n: 2
+  by: product
+  what: Marks affected stops as skipped and trips as diverted.
+- n: 3
+  by: product
+  what: Produces a message for riders.
+- n: 4
+  by: user
+  what: Dispatcher edits and approves the message.
+- n: 5
+  by: product
+  what: Publishes it and updates the live feed.
+outcome: Riders know which stops are served and the live feed matches the diversion.
+needs:
+- ELI-XFYC#5
+- ELI-C3S2#2

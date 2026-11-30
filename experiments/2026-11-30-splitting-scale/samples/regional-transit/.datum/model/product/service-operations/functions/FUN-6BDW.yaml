@@ -1,0 +1,12 @@
+id: FUN-6BDW
+status: draft
+name: Learn typical running times
+definition: Keeps how long each part of a route takes at each time of day and kind of day, from past trips.
+parent: FUN-TJXV
+inputs:
+- name: completed trips
+  from: what ran, from the run record
+outputs:
+- name: typical running time
+  to:
+  - FUN-VRDE

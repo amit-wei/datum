@@ -1,0 +1,17 @@
+id: FUN-VDTJ
+status: draft
+name: Receive vehicle reports
+definition: Takes a report of position and state from a vehicle's onboard equipment, however often it
+  sends.
+parent: FUN-P1S5
+inputs:
+- name: vehicle report
+  holds: position, time, speed, door state
+  from: onboard equipment of the vehicle
+outputs:
+- name: vehicle report
+  to:
+  - FUN-H6TB
+- name: door and load state
+  to:
+  - FUN-A9TR

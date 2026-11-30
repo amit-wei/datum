@@ -1,0 +1,29 @@
+id: SCN-7F5J
+status: draft
+name: The user talks to an agent
+kind: main
+trigger: The user wants something done or answered.
+steps:
+- n: 1
+  by: user
+  what: Speaks on the telephone, or writes on the laptop.
+- n: 2
+  by: product
+  what: Takes the exchange to the agent, the spoken one or the one the user chose.
+- n: 3
+  by: product
+  what: Runs the agent, which reads the life state it is allowed to.
+- n: 4
+  by: agent
+  what: Answers, or raises work for other agents.
+- n: 5
+  by: product
+  what: Returns the answer in speech or text.
+- n: 6
+  by: user
+  what: Continues the exchange on the other client.
+outcome: The user gets an answer and can carry on from either client.
+needs:
+- ELI-FB84#4
+- ELI-FB84#5
+- ELI-FB84#2

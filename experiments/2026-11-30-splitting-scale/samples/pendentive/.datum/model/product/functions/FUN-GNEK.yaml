@@ -1,0 +1,14 @@
+id: FUN-GNEK
+status: draft
+name: Record where a value came from
+definition: Records how the platform got a value, and whether it observed the value or inferred it, with
+  the data used and the time.
+serves:
+- SCN-TTPV#3
+- SCN-NA76#6
+inputs: []
+outputs:
+- name: origin of a value
+  holds: how a value was got and whether observed or inferred
+  to:
+  - FUN-HRJ4

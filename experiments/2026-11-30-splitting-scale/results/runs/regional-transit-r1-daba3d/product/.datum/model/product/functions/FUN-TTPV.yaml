@@ -1,0 +1,15 @@
+id: FUN-TTPV
+status: draft
+name: Find places and stops
+definition: Finds a stop, address or place from what a rider types or says, in any supported language.
+serves:
+- SCN-GNEK#1
+- SCN-2HR5#1
+inputs:
+- name: place text
+  holds: what the rider typed or said
+  from: rider
+outputs:
+- name: matching places
+  to:
+  - rider

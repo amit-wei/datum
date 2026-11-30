@@ -1,0 +1,22 @@
+id: SCN-TJXV
+status: draft
+name: An act is refused without the user's yes
+kind: failure
+trigger: The user answers no, or does not answer.
+steps:
+- n: 1
+  by: agent
+  what: Proposes an act that needs the user's yes.
+- n: 2
+  by: product
+  what: Asks the user.
+- n: 3
+  by: user
+  what: Answers no, or gives no answer.
+- n: 4
+  by: product
+  what: Does not do the act.
+outcome: Nothing reaches the outside.
+needs:
+- ELI-FB84#7
+- ELI-FB84#8

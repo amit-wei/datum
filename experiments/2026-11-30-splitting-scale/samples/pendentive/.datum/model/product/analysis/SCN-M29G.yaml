@@ -1,0 +1,21 @@
+id: SCN-M29G
+status: draft
+name: An agent learns from the user's correction
+kind: main
+trigger: The user corrects an agent.
+steps:
+- n: 1
+  by: user
+  what: Corrects the agent.
+- n: 2
+  by: product
+  what: Keeps the correction, the outcome of the work and the agent's earlier configuration.
+- n: 3
+  by: agent
+  what: Changes how it works from what was kept.
+- n: 4
+  by: product
+  what: Keeps the change under control, with the earlier configuration.
+outcome: The agent works better next time, and what it learned is held apart from what the user stated.
+needs:
+- ELI-FB84#1

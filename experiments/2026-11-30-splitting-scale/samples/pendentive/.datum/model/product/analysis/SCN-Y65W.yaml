@@ -1,0 +1,22 @@
+id: SCN-Y65W
+status: draft
+name: The platform needs something to keep going
+kind: variation
+trigger: A credential stops being valid, or a new source needs approval.
+steps:
+- n: 1
+  by: product
+  what: Raises work for the upkeep.
+- n: 2
+  by: product
+  what: Sends the work to an agent.
+- n: 3
+  by: agent
+  what: Puts the question or message to the user where the user is needed.
+- n: 4
+  by: user
+  what: Answers or acts at the outside service.
+outcome: The platform continues to operate.
+needs:
+- ELI-FB84#6
+- ELI-FB84#18

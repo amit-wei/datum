@@ -1,0 +1,90 @@
+id: ELI-FB84
+date: '2026-11-23'
+entries:
+- n: 1
+  question: What is this and why now?
+  answer: The regional transport authority is replacing the patchwork of operator apps and paper timetables
+    across four counties with one platform. Today a rider needs a different app for each bus company,
+    the tram and the two ferries, and nobody can see the whole network at once.
+  need: true
+- n: 2
+  question: Who uses it?
+  answer: Riders, including many with reduced mobility, visitors who do not speak the language, and commuters
+    with season tickets. Drivers and control-room staff of the operators. Our own planners and finance
+    staff. Third-party app makers who take our data.
+  need: true
+- n: 3
+  question: What should a rider be able to do?
+  answer: Say where they want to go and get journeys across any operator, with the next departures live,
+    and buy one ticket that works on all of them. If something goes wrong on the way they should be told
+    and offered another way.
+  need: true
+- n: 4
+  question: What about riders who need help getting on?
+  answer: A wheelchair user or a blind passenger must be able to find a journey they can actually make,
+    and ask for assistance at a stop or station, and the driver or station staff must know it is coming.
+  need: true
+- n: 5
+  question: What is the worst thing that could happen to a rider?
+  answer: 'Being stranded: a last service that is cancelled with nobody telling them, or an assistance
+    request that is never passed on. Also being charged twice or fined for a ticket that should have worked.'
+  loss: true
+- n: 6
+  question: What must never happen with money and personal data?
+  answer: A rider's payment details or travel history must never leak, and an operator must never be paid
+    less than its share because the platform lost a journey record.
+  loss: true
+- n: 7
+  question: What about safety?
+  answer: Control rooms must never miss a driver or passenger emergency that someone reported through
+    the platform, and a vehicle must never be sent out with a driver who has run out of legal hours.
+  loss: true
+- n: 8
+  question: How do operators fit in?
+  answer: There are six operators, from a big bus company to a family-run ferry. They keep their own vehicles,
+    drivers and onboard equipment. We want them all to run their service through the platform but they
+    will not all do it on the same day.
+  constraint: true
+- n: 9
+  question: What fares do you sell?
+  answer: Single, day, season tickets, and concessions for students, the elderly and disabled riders.
+    Fares capping so nobody pays more than the day price. Prices are set by the authority board and change
+    every year; zones may be redrawn.
+  need: true
+- n: 10
+  question: How do riders pay and board?
+  answer: Phone, contactless bank card, or a physical smart card for people without phones. Boarding is
+    checked by tapping or showing a code. A bad network signal at rural stops must not stop a rider boarding.
+  need: true
+- n: 11
+  question: What rules apply?
+  answer: Payment card industry rules for card handling, the data protection law, the national accessibility
+    rules for public transport information, and the national open-data transport format that we must publish
+    timetables and live positions in. That format is being revised.
+  constraint: true
+- n: 12
+  question: How are operators paid?
+  answer: Money from sales is shared out to operators by how much each carried, with monthly settlement
+    and a statement they can check. Concession riders are paid for by the authority and have to be reported
+    separately.
+  need: true
+- n: 13
+  question: What do you report to government?
+  answer: Punctuality, passenger numbers per route and accessibility complaints every quarter; the ministry
+    has a form for it.
+  need: true
+- n: 14
+  question: Who builds and runs this?
+  answer: A development team of about twenty plus a vendor for the card payments. We run it ourselves
+    after launch with an on-call rota.
+  constraint: true
+- n: 15
+  question: How big?
+  answer: About 1.4 million residents in the region, around 300 thousand journeys on a weekday, around
+    2 400 vehicles at peak.
+  constraint: true
+- n: 16
+  question: Is anything certain to change?
+  answer: The fare structure will change in two years, the board has already said so. One operator is
+    leaving next year and another may join.
+  need: true

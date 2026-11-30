@@ -1,0 +1,222 @@
+id: RES-9JQ7
+date: 2026-11-30
+question: >-
+  How do known products, systems and reference architectures doing the product's functions
+  divide them into logical parts, and is any function, group or the whole usually bought or
+  reused as one thing? Candidate cuts only.
+narrowing: >-
+  A small survey of vendor and project documentation, one to a few pages per area. It shows
+  that a division or a reusable thing exists, not how common it is ("usually" is not settled).
+  Stack, units and pricing are left out.
+method_limits: >-
+  Raw curl fetches were refused for all hosts tried (sandbox: network-outbound, user denied)
+  and were not retried. Pages were read through WebFetch. Only the AgentCore page came back as
+  page text. For the others a small model answered with quoted phrases that could not be
+  checked against the raw page, so they are VERIFIED-secondary.
+findings:
+  - n: 1
+    claim: >-
+      AWS's agent platform is divided into separately usable services: harness (agent loop),
+      runtime, memory, gateway (tools), identity, code and browser tools, observability,
+      payments, evaluations, optimization, policy, and registry (catalog with publish, review
+      and approval). Policy checks tool calls at the gateway, before they run. It is a managed
+      cloud service, so here it is only a reference for the division.
+    label: VERIFIED
+    source: {title: "What is Amazon Bedrock AgentCore?", ref: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"}
+    where: section "Core services"
+    read: full overview page
+    quote: "modular services and capabilities that you can use together or independently"
+  - n: 2
+    claim: >-
+      The CoALA paper divides one language agent into memory (working and long-term: episodic,
+      semantic, procedural), actions (internal and external) and a decision procedure. This
+      cuts the inside of an agent, which in this product is a tenant, not a platform.
+    label: VERIFIED-secondary
+    source: {title: "Cognitive Architectures for Language Agents", ref: "https://arxiv.org/html/2309.02427"}
+    where: Section 1
+    read: first 100000 of 151696 characters, through WebFetch
+    quote: "information storage (divided into working and long-term memories)"
+  - n: 3
+    claim: >-
+      OpenClaw is a whole self-hosted personal assistant. A single Gateway process serves chat
+      channels, clients and device nodes, and it bundles an agent runtime. It also has a
+      scheduler, hooks and standing orders. Its automation page says the earlier shared task
+      ledger and TaskFlow API were removed.
+    label: VERIFIED-secondary
+    source: {title: "OpenClaw docs: home, Architecture, Automation", ref: "https://docs.openclaw.ai/ ; https://docs.openclaw.ai/concepts/architecture ; https://docs.openclaw.ai/automation"}
+    where: home; automation page
+    read: three pages through WebFetch
+    quote: "OpenClaw is an open-source AI assistant that runs on your own hardware"
+  - n: 4
+    claim: >-
+      OpenClaw's exec approvals gate host command execution. Its docs say they are not a
+      per-user authorization boundary, and some full-access paths skip them. As described,
+      they do not gate by class of act (contact, spend, grant access).
+    label: VERIFIED-secondary
+    source: {title: "OpenClaw docs: Exec approvals", ref: "https://docs.openclaw.ai/tools/exec-approvals"}
+    where: page body
+    read: through WebFetch
+    quote: "Approvals reduce accidental execution risk, but are not a per-user auth boundary"
+  - n: 5
+    claim: >-
+      Home Assistant, a self-hosted whole in another domain, separates integrations (the link
+      to outside systems) from a core state machine, event bus, action registry, registries
+      and a recorder (state history).
+    label: VERIFIED-secondary
+    source: {title: "Home Assistant architecture: core", ref: "https://contributors.home-assistant.io/architecture/core/"}
+    where: page body
+    read: summary with short phrases, through WebFetch
+    quote: "connect it all to the outside world"
+  - n: 6
+    claim: >-
+      Home Assistant's voice pipeline splits wake word, speech-to-text, conversation agent and
+      text-to-speech into separate integrations, with one component running the pipeline.
+    label: VERIFIED-secondary
+    source: {title: "Assist pipelines", ref: "https://contributors.home-assistant.io/core/internals/assist-pipelines/"}
+    where: page body
+    read: through WebFetch
+    quote: "`assist_pipeline` runs the pipeline."
+  - n: 7
+    claim: >-
+      LiveKit Agents is a reusable realtime voice and agent framework. It handles media,
+      speech-to-text, model and text-to-speech flow, turn detection and interruptions, and
+      also tool use and handoffs between agents.
+    label: VERIFIED-secondary
+    source: {title: "LiveKit Agents", ref: "https://docs.livekit.io/agents/"}
+    where: introduction
+    read: through WebFetch
+    quote: "add any Python or Node.js program to LiveKit rooms as full realtime participants"
+  - n: 8
+    claim: >-
+      Cozy is a self-hostable personal cloud whose one backend covers documents, files, auth,
+      permissions, apps, jobs, notifications and sandboxed connectors. The docs index shows
+      these as separate sections.
+    label: VERIFIED-secondary
+    source: {title: "cozy-stack documentation", ref: "https://docs.cozy.io/en/cozy-stack/"}
+    where: index
+    read: index, through WebFetch
+    quote: "The cozy-stack is the main backend server for the Cozy platform."
+  - n: 9
+    claim: >-
+      In Cozy, connectors, their triggers and jobs, account credentials and per-connector
+      permissions are distinct. After a login or user-action error, automatic runs of that
+      connector are skipped.
+    label: VERIFIED-secondary
+    source: {title: "Cozy konnectors workflow", ref: "https://docs.cozy.io/en/cozy-stack/konnectors-workflow/"}
+    where: page body
+    read: through WebFetch
+    quote: "then `cozy-stack` will skip all subsequent automatic executions"
+  - n: 10
+    claim: >-
+      Airbyte, a data movement product, separates connectors (independent modules) from a
+      platform that configures and runs data movement.
+    label: VERIFIED-secondary
+    source: {title: "Airbyte high-level view", ref: "https://docs.airbyte.com/platform/understanding-airbyte/high-level-view"}
+    where: page body
+    read: through WebFetch
+    quote: "Connectors are independent modules which push/pull data to/from sources and destinations."
+  - n: 11
+    claim: >-
+      Temporal offers durable execution (workflow state kept, transient failures retried) as
+      a thing of its own. The application keeps the business logic and runs the workers.
+    label: VERIFIED-secondary
+    source: {title: "What is Temporal", ref: "https://docs.temporal.io/temporal"}
+    where: page body
+    read: through WebFetch
+    quote: "Durable Execution preserves the state and progress of a Workflow Execution as it runs."
+  - n: 12
+    claim: >-
+      LangGraph bundles durable execution (checkpoint and resume), human-in-the-loop pauses,
+      and short- and long-term memory in one agent orchestration framework.
+    label: VERIFIED-secondary
+    source: {title: "LangGraph overview", ref: "https://docs.langchain.com/oss/python/langgraph/overview"}
+    where: overview
+    read: through WebFetch
+    quote: "Pause execution, inspect or edit state, then continue."
+  - n: 13
+    claim: >-
+      The OpenAI Agents SDK builds tool approval into the agent run: the run pauses, a
+      decision is recorded, and the run resumes. The application stores the paused state.
+    label: VERIFIED-secondary
+    source: {title: "OpenAI Agents SDK: Human-in-the-loop", ref: "https://openai.github.io/openai-agents-python/human_in_the_loop/"}
+    where: page body
+    read: through WebFetch
+    quote: "keep the complete snapshot in application-controlled server storage."
+  - n: 14
+    claim: >-
+      Open Policy Agent is a reusable policy decision engine. It separates the decision from
+      enforcement, which stays with the calling software. The page lines seen do not show it
+      collecting a person's approval.
+    label: VERIFIED-secondary
+    source: {title: "Open Policy Agent documentation", ref: "https://www.openpolicyagent.org/docs"}
+    where: introduction
+    read: through WebFetch
+    quote: "decouples policy decision-making from policy enforcement."
+  - n: 15
+    claim: Mem0 is offered as a separate agent long-term memory, hosted or self-hosted.
+    label: VERIFIED-secondary
+    source: {title: "Mem0 introduction", ref: "https://docs.mem0.ai/introduction"}
+    where: introduction
+    read: through WebFetch
+    quote: "AI agents long-term memory that persists across sessions, tools, and runs."
+  - n: 16
+    claim: >-
+      Letta instead keeps an agent's prompt, memory blocks, messages and tools together as one
+      stateful agent, persisted in a database. Memory blocks can be shared between agents.
+    label: VERIFIED-secondary
+    source: {title: "Letta: stateful agents", ref: "https://docs.letta.com/guides/core-concepts/stateful-agents"}
+    where: page body
+    read: through WebFetch
+    quote: "A stateful agent comprises of a system prompt, memory blocks, messages (in-context and out-of-context), and tools."
+  - n: 17
+    claim: >-
+      W3C PROV defines provenance as its own information model about how data was produced. It
+      is a standard for the records and does not by itself make provenance a separate part.
+    label: VERIFIED-secondary
+    source: {title: "PROV-Overview (W3C)", ref: "https://www.w3.org/TR/prov-overview/"}
+    where: Section 1
+    read: quoted lines only, through WebFetch
+    quote: "Provenance is information about entities, activities, and people involved in producing a piece of data or thing"
+  - n: 18
+    claim: >-
+      Candidate cuts over the 17 functions, by what the sources tend to separate:
+      (a) conversation: FUN-09GB (from 3, 6, 7);
+      (b) source intake: FUN-0JGX (5, 9, 10);
+      (c) life state and provenance: FUN-HRJ4, FUN-GNEK (5, 8, 17);
+      (d) learned memory: FUN-MZS1, alone (1, 15), with (c), or with (e) (12, 16);
+      (e) agent running and direction: FUN-F5JY, FUN-EC7M (1, 7, 12);
+      (f) durable work and triggers: FUN-GTTY, FUN-W1AF (3, 9, 11);
+      (g) action gate and outside effects: FUN-AYTA, FUN-KDVF (1, 14; against it, 12 and 13
+      put approval in the agent run);
+      (h) definitions and platform contract under change: FUN-2HR5, FUN-ES8B, FUN-RJSH
+      (weak: only the registry in 1);
+      (i) operation and upkeep: FUN-3YQT, FUN-5SEF, FUN-36Q7 (weak: only observability in 1).
+    label: INFERRED
+    source: {title: "Findings 1-17", ref: "this record"}
+    where: findings
+    read: not applicable
+    quote: "not applicable"
+  - n: 19
+    claim: >-
+      Things offered for reuse as one: voice and realtime pipeline (7), connectors and their
+      runner (10), durable execution (11), policy decision (14), agent memory (15), agent
+      framework or stateful runtime (12, 16). Whole-product candidates cover part of the
+      list: OpenClaw the assistant side (3, 4), Cozy the personal data side (8, 9). No page
+      read shows one product covering all 17 functions. This does not show that none exists,
+      and fit with the constraints (one machine, cost, voice on phone) was not checked.
+    label: INFERRED
+    source: {title: "Findings 1-17", ref: "this record"}
+    where: findings
+    read: not applicable
+    quote: "not applicable"
+not_found: >-
+  No source was read on aggregators for bank or health records, or specifically on change
+  control of agent definitions, upkeep work, cost reporting or self-restart. One web search
+  for personal-data-platform architecture showed project links (Cozy, Heedy and others) but
+  its summary found no formal reference architecture; those other projects were not read.
+conclusion: |
+  Candidate cuts are in finding 18, reuse candidates in finding 19. Conversation, intake,
+  durable execution, memory and policy decision each have something offered separately, but
+  bundles cross these lines. The sources disagree on where memory and approval sit. Cuts for
+  change control and for operation have little support. Nearly all quotes are
+  VERIFIED-secondary (see method_limits).

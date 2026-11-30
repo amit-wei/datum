@@ -1,0 +1,20 @@
+id: FUN-MZS1
+status: draft
+name: Keep what agents learn
+definition: 'Holds what agents learn, apart from what the user stated, and the feedback from which an
+  agent corrects what it learned: the outcome of its work, the answers and corrections of the user, and
+  each earlier configuration of the agent.'
+serves:
+- SCN-M29G#2
+inputs:
+- name: feedback data
+  holds: what a correction is read against
+  from: FUN-HRJ4
+- name: outcome of work
+  holds: the result of each unit of work and the user's corrections
+  from: agent
+outputs:
+- name: what agents learned
+  holds: held apart from what the user stated
+  to:
+  - FUN-HRJ4

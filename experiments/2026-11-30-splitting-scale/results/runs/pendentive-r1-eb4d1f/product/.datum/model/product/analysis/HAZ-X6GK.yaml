@@ -1,0 +1,5 @@
+id: HAZ-X6GK
+status: draft
+statement: The part lets an agent hold a credential for an outside service.
+losses: [LOS-Y241, LOS-SEZD]
+arises_from: [FUN-R584, FUN-KDVF, FUN-0JGX]

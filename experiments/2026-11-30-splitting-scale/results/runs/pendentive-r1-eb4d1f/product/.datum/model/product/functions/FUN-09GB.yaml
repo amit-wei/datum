@@ -1,0 +1,43 @@
+id: FUN-09GB
+status: draft
+name: Converse with the user
+definition: Accepts and returns interaction by speech and by text, on any client of the platform, so an
+  exchange can continue from one client to the other.
+serves:
+- SCN-7F5J#1
+- SCN-7F5J#5
+- SCN-13F5#4
+- SCN-7F5J#6
+inputs:
+- name: message to the user
+  holds: the condition that started it and the values that met it
+  from: FUN-W1AF
+- name: reply of the agent
+  holds: what the agent answers
+  from: FUN-F5JY
+- name: request for the user's answer
+  holds: the action that waits
+  from: FUN-AYTA
+- name: report of cost and health
+  holds: cost, health and usage
+  from: FUN-5SEF
+- name: speech or text
+  holds: what the user says on the telephone or writes on the laptop
+  from: user
+outputs:
+- name: statement of the user
+  holds: what the user said or wrote
+  to:
+  - FUN-EC7M
+- name: exchange with an agent
+  holds: what the user said, for the agent of the exchange
+  to:
+  - FUN-F5JY
+- name: answer of the user
+  holds: the user's yes or no, as received
+  to:
+  - FUN-AYTA
+- name: speech or text
+  holds: what the platform says or writes to the user
+  to:
+  - user

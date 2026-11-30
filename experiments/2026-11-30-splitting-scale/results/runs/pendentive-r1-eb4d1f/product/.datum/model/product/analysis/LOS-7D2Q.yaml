@@ -1,0 +1,7 @@
+id: LOS-7D2Q
+status: draft
+statement: The monthly running cost passes USD 50.
+to:
+- builder
+from:
+- ELI-FB84#12

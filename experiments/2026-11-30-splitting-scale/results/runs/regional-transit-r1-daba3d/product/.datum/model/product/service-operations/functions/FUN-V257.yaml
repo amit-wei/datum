@@ -1,0 +1,14 @@
+id: FUN-V257
+status: draft
+name: Receive driver replies
+definition: Takes the driver's acknowledgement, refusal or message and shows it against the instruction.
+parent: FUN-64K8
+serves:
+- SCN-N8CM#5
+inputs:
+- name: instruction sent
+  from: FUN-597C
+outputs:
+- name: driver reply
+  to:
+  - FUN-5ZYB

@@ -1,0 +1,19 @@
+id: SCN-3YQT
+status: draft
+name: An operator joins the platform
+kind: variation
+trigger: A new operator signs up.
+steps:
+- n: 1
+  by: user
+  what: Authority staff registers the operator.
+- n: 2
+  by: product
+  what: Takes the operator's routes and timetables.
+- n: 3
+  by: product
+  what: Begins showing and selling its service.
+outcome: The operator's service appears in journeys.
+needs:
+- ELI-FB84#8
+- ELI-FB84#16

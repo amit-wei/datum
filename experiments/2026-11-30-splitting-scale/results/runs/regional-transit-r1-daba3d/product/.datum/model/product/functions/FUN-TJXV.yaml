@@ -1,0 +1,18 @@
+id: FUN-TJXV
+status: draft
+name: Predict arrival times
+definition: Estimates when each vehicle reaches each upcoming stop from where it is and how it has been
+  running.
+serves:
+- SCN-GNEK#2
+inputs:
+- name: vehicle position
+  from: FUN-P1S5
+- name: scheduled timetable
+  from: FUN-M29G
+outputs:
+- name: predicted times
+  to:
+  - rider
+  - third parties
+  - FUN-NA76

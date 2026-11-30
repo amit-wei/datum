@@ -1,0 +1,10 @@
+id: HAZ-5BXE
+status: draft
+statement: A cancelled trip stays offered to riders as running.
+losses:
+- LOS-0JGX
+- LOS-GTTY
+arises_from:
+- FUN-Y65W
+- FUN-7F5J
+- FUN-FPJM

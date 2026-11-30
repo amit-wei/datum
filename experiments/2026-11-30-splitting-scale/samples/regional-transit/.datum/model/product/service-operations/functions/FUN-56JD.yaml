@@ -1,0 +1,16 @@
+id: FUN-56JD
+status: draft
+name: Hold a connection
+definition: Marks a connecting service as waiting for another, with a limit.
+parent: FUN-64K8
+serves:
+- SCN-N8CM#3
+inputs:
+- name: dispatcher decision
+  from: dispatcher
+- name: hold order
+  from: FUN-HPV5
+outputs:
+- name: hold instruction
+  to:
+  - FUN-597C

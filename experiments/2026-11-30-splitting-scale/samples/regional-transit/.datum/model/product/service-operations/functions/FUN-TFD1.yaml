@@ -1,0 +1,12 @@
+id: FUN-TFD1
+status: draft
+name: Follow depot movements
+definition: Records vehicles leaving and entering depots and terminals and their layover.
+parent: FUN-64K8
+inputs:
+- name: gate event
+  from: depot gate
+outputs:
+- name: vehicle at depot
+  to:
+  - FUN-JZ5J

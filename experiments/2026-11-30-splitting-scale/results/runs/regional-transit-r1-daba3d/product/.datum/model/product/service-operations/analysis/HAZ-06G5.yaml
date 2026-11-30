@@ -1,0 +1,9 @@
+id: HAZ-06G5
+status: draft
+statement: The part assigns a driver whose hours so far are not what the part holds.
+losses:
+- LOS-KDVF
+arises_from:
+- FUN-K88G
+- FUN-X2E8
+- FUN-9FJ1

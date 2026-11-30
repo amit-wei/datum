@@ -1,0 +1,19 @@
+id: FUN-YFS3
+status: draft
+name: Show the control room the live picture
+definition: Shows controllers vehicles on a map and in lists against their timetable, within the operator
+  they may see.
+parent: FUN-P1S5
+serves:
+- SCN-N8CM#1
+- SCN-HJEJ#2
+inputs:
+- name: chosen scope
+  holds: operator the user may see
+  from: 'parent: access control'
+- name: vehicle place and trip
+  from: FUN-GQK4
+outputs:
+- name: live picture
+  to:
+  - control room staff

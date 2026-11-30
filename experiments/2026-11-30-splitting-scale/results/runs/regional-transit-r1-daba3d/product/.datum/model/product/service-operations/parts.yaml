@@ -1,0 +1,48 @@
+parts:
+- id: PRT-5B3Q
+  status: draft
+  folder: vehicle-tracking
+  purpose: >-
+    Turns reports of where vehicles are, sent by their equipment or radioed in, into the live service state: which trip each one runs,
+    where it is, how late it is, how full it is and how fresh that is. Hides the
+    operators' onboard equipment (mixed reporting systems and intervals, one operator
+    replacing its system next year).
+  contributes_to: [FUN-VDTJ, FUN-H6TB, FUN-QQ5R, FUN-GQK4, FUN-4Y4M, FUN-3EEE, FUN-A9TR, FUN-EN2Y,
+    FUN-NZDX, FUN-62NM]
+- id: PRT-H5R4
+  status: draft
+  folder: arrival-prediction
+  purpose: >-
+    Estimates arrival times and their confidence from place, delay and past running
+    times. Hides the prediction method, which will start simple and be improved over
+    years, perhaps with machine learning.
+  contributes_to: [FUN-6BDW, FUN-VRDE]
+- id: PRT-QPW9
+  status: draft
+  folder: service-control
+  purpose: >-
+    The control room's handling of the live day: disruptions, incidents, dispatch
+    actions, driver instructions and the vehicles available. Holds the control
+    vocabulary: a disruption that is raised, rated, taken over and closed (a take-over
+    decides who may change the day), a hold, an instruction and its acknowledgement,
+    an alert. Hides each operator's late and cancelled rules, reviewed yearly.
+  contributes_to: [FUN-YFS3, FUN-X50F, FUN-DYWY, FUN-WR1D, FUN-XZMX, FUN-F49T, FUN-59TR, FUN-6XE4,
+    FUN-35K3, FUN-56JD, FUN-HPV5, FUN-TFVM, FUN-597C, FUN-V257, FUN-JZ5J, FUN-TFD1, FUN-Y0BP,
+    FUN-WCV9, FUN-GZGG]
+- id: PRT-HJ8G
+  status: draft
+  folder: driver-duties
+  purpose: >-
+    Keeps today's duties and hours worked, and finds, checks and assigns cover. Holds
+    the model of duty, hours, rest and qualification, and hides the hours rules, which
+    come from national law and sometimes union agreements.
+  contributes_to: [FUN-K88G, FUN-BDAP, FUN-2A0A, FUN-X2E8, FUN-9FJ1]
+- id: PRT-Y8GQ
+  status: draft
+  folder: run-record
+  purpose: >-
+    Keeps what actually ran and who did what and why, replays it, and measures
+    punctuality. Holds the model of kept evidence, relied on for operator pay and
+    read after the day, as distinct from the live state; hides the punctuality definition, which the ministry
+    may change.
+  contributes_to: [FUN-VV60, FUN-CG01, FUN-GJE5, FUN-5ZYB, FUN-4TDJ, FUN-2Y0T]

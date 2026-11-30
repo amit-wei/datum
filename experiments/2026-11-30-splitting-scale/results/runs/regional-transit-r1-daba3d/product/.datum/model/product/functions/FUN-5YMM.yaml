@@ -1,0 +1,27 @@
+id: FUN-5YMM
+status: draft
+name: Apportion revenue to operators
+definition: Shares sales and concession payments among operators by what each carried and issues a checkable
+  statement.
+serves:
+- SCN-RJSH#1
+- SCN-RJSH#2
+- SCN-RJSH#3
+- SCN-RJSH#4
+- SCN-RJSH#5
+inputs:
+- name: dispute
+  from: operators
+- name: sale record
+  from: FUN-SEZD
+- name: boarding record
+  from: FUN-NMVW
+- name: refund adjustment
+  from: FUN-7D2Q
+outputs:
+- name: operator statement
+  to:
+  - operators
+- name: journeys and revenue
+  to:
+  - FUN-9KNG

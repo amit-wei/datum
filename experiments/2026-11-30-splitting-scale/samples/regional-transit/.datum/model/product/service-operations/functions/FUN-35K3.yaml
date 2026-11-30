@@ -1,0 +1,22 @@
+id: FUN-35K3
+status: draft
+name: Suggest recovery actions
+definition: Lists what a dispatcher could do about a disruption (hold, short turn, skip a stop, extra
+  vehicle, swap) with its effect on connections.
+parent: FUN-64K8
+serves:
+- SCN-N8CM#2
+inputs:
+- name: connection timetable
+  from: 'parent: network data'
+- name: rated disruption
+  from: FUN-F49T
+- name: vehicles available
+  from: FUN-JZ5J
+outputs:
+- name: options
+  to:
+  - dispatcher
+- name: chosen action
+  to:
+  - FUN-HPV5

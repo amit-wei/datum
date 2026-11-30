@@ -1,0 +1,15 @@
+id: HAZ-HHTN
+status: draft
+statement: The part's run record says a trip ran differently from what happened.
+losses:
+- LOS-09GB
+arises_from:
+- FUN-NZDX
+- FUN-4TDJ
+- FUN-VV60
+- FUN-62NM
+- FUN-2Y0T
+- FUN-H6TB
+- FUN-GQK4
+- FUN-4Y4M
+- FUN-QQ5R

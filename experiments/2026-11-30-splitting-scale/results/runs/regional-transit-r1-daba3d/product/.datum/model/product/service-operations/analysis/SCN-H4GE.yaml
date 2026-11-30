@@ -1,0 +1,24 @@
+id: SCN-H4GE
+status: draft
+name: Vehicle stops reporting
+kind: failure
+trigger: A bus in service sends no position for two minutes.
+steps:
+- n: 1
+  by: product
+  what: Marks the position as stale to riders.
+- n: 2
+  by: product
+  what: Raises an alert in the control room.
+- n: 3
+  by: user
+  what: Dispatcher calls the driver.
+- n: 4
+  by: user
+  what: Driver says the equipment failed, the bus is fine.
+- n: 5
+  by: user
+  what: Dispatcher records it and notes the manual timing points.
+outcome: The rider shows an honest estimate and the control room knows the cause.
+needs:
+- ELI-XFYC#7

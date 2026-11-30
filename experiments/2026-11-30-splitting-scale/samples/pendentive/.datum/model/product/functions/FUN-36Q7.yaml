@@ -1,0 +1,15 @@
+id: FUN-36Q7
+status: draft
+name: Raise the platform's own upkeep work
+definition: Raises the work the platform needs in order to keep operating, such as a credential that stops
+  being valid or a new source that needs approval, and sends it to an agent, which asks the user where
+  the user is needed.
+serves:
+- SCN-Y65W#1
+- SCN-Y65W#3
+inputs: []
+outputs:
+- name: upkeep work
+  holds: what the platform needs to continue
+  to:
+  - FUN-EC7M

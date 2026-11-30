@@ -1,0 +1,21 @@
+id: SCN-MZS1
+status: draft
+name: A weak signal at a rural stop
+kind: variation
+trigger: A rider boards where there is no data signal.
+steps:
+- n: 1
+  by: user
+  what: Shows the ticket.
+- n: 2
+  by: product
+  what: Checks it without a network.
+- n: 3
+  by: product
+  what: Records the boarding for later.
+- n: 4
+  by: product
+  what: Reports it when the network is back.
+outcome: The rider boards and the journey is counted once.
+needs:
+- ELI-FB84#10

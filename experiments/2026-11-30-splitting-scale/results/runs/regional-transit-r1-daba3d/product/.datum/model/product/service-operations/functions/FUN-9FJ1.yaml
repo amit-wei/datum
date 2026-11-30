@@ -1,0 +1,21 @@
+id: FUN-9FJ1
+status: draft
+name: Assign a driver to work
+definition: Gives a driver a duty or part of one, after the checks, and informs them.
+parent: FUN-64K8
+serves:
+- SCN-HQ9X#4
+- SCN-HQ9X#5
+inputs:
+- name: checked assignment
+  from: FUN-X2E8
+outputs:
+- name: new assignment to tell
+  to:
+  - FUN-597C
+- name: changed duty
+  to:
+  - FUN-K88G
+- name: assignment
+  to:
+  - FUN-5ZYB

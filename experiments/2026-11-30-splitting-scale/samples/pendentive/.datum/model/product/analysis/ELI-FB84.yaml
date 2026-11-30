@@ -1,0 +1,99 @@
+id: ELI-FB84
+date: '2026-11-30'
+entries:
+- n: 1
+  question: What is the platform for?
+  answer: Infrastructure for a set of AI agents that manage my life. The agents are the tenants and the
+    platform is what they stand on. It gives them one body of life state, a hierarchy that sets their
+    authority, a place where work stays between conversations, and a way to reach me.
+  need: true
+- n: 2
+  question: Which agents will run on it?
+  answer: 'A set of them: for personal development, for my studies, for finance, for my career, for my
+    health, and more. My goals are held by the personal development agent, and the platform does not write
+    them.'
+  need: true
+- n: 3
+  question: Where does your data come from today, and who moves it?
+  answer: 'Calendar, mail, my university learning portal, banking, health records and a file drive. I
+    do not want to move data between systems myself: data that a person moves arrives late, or does not
+    arrive.'
+  need: true
+- n: 4
+  question: How do you want to talk to it?
+  answer: By voice on my telephone and by text on my laptop. An exchange that starts on one must be able
+    to continue on the other. I need no other client than the two surfaces the platform gives me, and
+    I accept losing rich formatting that another client would show.
+  need: true
+  constraint: true
+- n: 5
+  question: Who do you want to speak to?
+  answer: One agent, one personality, for every spoken exchange whatever the subject. In text I choose
+    which agent I talk to.
+  need: true
+- n: 6
+  question: What do you want to happen without you asking?
+  answer: Work continues when no client is connected. The platform can start work, and contact me, on
+    its own when a condition I declared is met.
+  need: true
+- n: 7
+  question: What must it never do without asking you first?
+  answer: Anything that communicates with a third party, commits funds, or gives the platform access to
+    an external service needs my yes first. This is a hard boundary and the only firm data boundary I
+    state.
+  constraint: true
+  loss: true
+- n: 8
+  question: What is the worst thing that could happen to your data?
+  answer: My life state reaching a person outside the platform. Publication cannot be reversed.
+  loss: true
+- n: 9
+  question: What would make you stop using it?
+  answer: If it gives a superseded value as the current one. I would stop using the system.
+  loss: true
+- n: 10
+  question: How do you want to change what it holds or accepts?
+  answer: I do not write to the platform. I tell an agent what I want, that agent structures it into a
+    declaration or a change and proposes it, and I decide. This holds for a new source, a new kind of
+    item, a new agent, and for removing data. I accept an agent between me and the data.
+  constraint: true
+- n: 11
+  question: What must you be able to do with your data?
+  answer: Remove it. A personal system whose data the person cannot remove is not a personal system. Life
+    state is kept until I remove it, with no automatic expiry.
+  need: true
+  constraint: true
+- n: 12
+  question: What may it cost to run?
+  answer: No more than USD 50 each month in recurring cost. The machine it runs on is not counted.
+  constraint: true
+- n: 13
+  question: Where does it run?
+  answer: On one host that I control, and I want it verified on that host only. It supports no installation
+    on another host.
+  constraint: true
+- n: 14
+  question: What must survive the loss of the host?
+  answer: 'My life state, what states each agent, and what I declared: kinds of item, subjects, classes
+    of action, parties that count as me, acts and sources. A copy kept away from the host serves this.
+    The copy is not for rebuilding the host. I hold the key away from the host. A restoration may bring
+    back data I removed within the keeping period, and I accept that.'
+  constraint: true
+  loss: true
+- n: 15
+  question: What if the platform itself stops?
+  answer: The agents must stay usable, even if less capable.
+  constraint: true
+- n: 16
+  question: How do you install it and keep it current?
+  answer: It must be updatable and need no installer. After an update it holds what it held before.
+  constraint: true
+- n: 17
+  question: Is there something you want an agent to do that is unusual?
+  answer: An agent that grades an exam by solving the problems.
+  need: true
+- n: 18
+  question: Does a credential for an outside service come from an agent?
+  answer: No. Only I can give consent at a service or make a key, so the credential comes from me only,
+    never from an agent or through one.
+  constraint: true

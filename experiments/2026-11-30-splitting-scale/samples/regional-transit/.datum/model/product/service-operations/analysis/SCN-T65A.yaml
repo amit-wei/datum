@@ -1,0 +1,19 @@
+id: SCN-T65A
+status: draft
+name: Review of a complaint
+kind: main
+trigger: A rider complains a bus did not come.
+steps:
+- n: 1
+  by: user
+  what: Planner names a trip and a day.
+- n: 2
+  by: product
+  what: Replays the trip with positions, instructions and messages.
+- n: 3
+  by: user
+  what: Planner reads the log and answers.
+outcome: The planner can say what happened and why.
+needs:
+- ELI-C3S2#5
+- ELI-XFYC#11

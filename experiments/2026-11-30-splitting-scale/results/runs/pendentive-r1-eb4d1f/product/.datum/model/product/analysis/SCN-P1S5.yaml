@@ -1,0 +1,26 @@
+id: SCN-P1S5
+status: draft
+name: The user changes what the platform holds or accepts
+kind: main
+trigger: The user wants a new source, a new agent, a new kind of item, or data removed.
+steps:
+- n: 1
+  by: user
+  what: Tells an agent what is wanted.
+- n: 2
+  by: agent
+  what: Structures it into a declaration or a change and proposes it.
+- n: 3
+  by: user
+  what: Decides.
+- n: 4
+  by: product
+  what: Accepts the declaration, change or removal from the agent.
+- n: 5
+  by: product
+  what: Keeps the history of the change.
+outcome: The platform holds what the user decided, and the user never wrote to the platform.
+needs:
+- ELI-FB84#10
+- ELI-FB84#11
+- ELI-FB84#18

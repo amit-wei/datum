@@ -1,0 +1,10 @@
+id: HAZ-E68S
+status: draft
+statement: The only copy of life state, agent definitions and declarations is on the host that is lost.
+losses:
+- LOS-NMVW
+arises_from:
+- FUN-HRJ4
+- FUN-2HR5
+- FUN-ES8B
+- FUN-3YQT

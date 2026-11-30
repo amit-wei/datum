@@ -1,0 +1,7 @@
+id: HAZ-TWBY
+status: draft
+statement: A dispatcher assigns a driver without seeing the driver's hours so far.
+losses:
+- LOS-KDVF
+arises_from:
+- FUN-64K8

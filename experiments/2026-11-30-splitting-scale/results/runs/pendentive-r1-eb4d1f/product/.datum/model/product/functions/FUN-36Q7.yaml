@@ -1,0 +1,27 @@
+id: FUN-36Q7
+status: draft
+name: Raise the platform's own upkeep work
+definition: Raises the work the platform needs in order to keep operating, such as a credential that stops
+  being valid or a new source that needs approval, and sends it to an agent, which asks the user where
+  the user is needed.
+serves:
+- SCN-Y65W#1
+- SCN-Y65W#3
+inputs:
+- name: credential refused in taking data
+  holds: the service that no longer accepts its credential
+  from: FUN-0JGX
+- name: credential refused in an act
+  holds: the service that no longer accepts its credential
+  from: FUN-KDVF
+- name: credential refused in copying
+  holds: the copy store that no longer accepts its credential, where it needs one
+  from: FUN-8R55
+- name: source awaiting approval
+  holds: a new source the user has not yet approved
+  from: FUN-ES8B
+outputs:
+- name: upkeep work
+  holds: what the platform needs to continue
+  to:
+  - FUN-EC7M

@@ -1,0 +1,22 @@
+id: SCN-HJEJ
+status: draft
+name: Authority controller steps in
+kind: variation
+trigger: A disruption crosses two operators.
+steps:
+- n: 1
+  by: user
+  what: Authority controller takes over the disruption.
+- n: 2
+  by: product
+  what: Shows both operators' dispatchers that it was taken.
+- n: 3
+  by: user
+  what: Controller orders a short turn on one operator's trips.
+- n: 4
+  by: product
+  what: Applies it and records who ordered it.
+outcome: Both operators work to one plan and the log says who decided.
+needs:
+- ELI-C3S2#1
+- ELI-XFYC#9

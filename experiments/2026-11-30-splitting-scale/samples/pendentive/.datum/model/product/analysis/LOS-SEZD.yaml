@@ -1,0 +1,7 @@
+id: LOS-SEZD
+status: draft
+statement: The user's life state reaches a person outside the platform.
+to:
+- builder
+from:
+- ELI-FB84#8

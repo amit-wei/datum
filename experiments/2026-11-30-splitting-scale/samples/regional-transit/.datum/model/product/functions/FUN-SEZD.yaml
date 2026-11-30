@@ -1,0 +1,22 @@
+id: FUN-SEZD
+status: draft
+name: Sell tickets
+definition: Sells a ticket for a journey or period and issues it to the rider's phone, card or smart card.
+serves:
+- SCN-GNEK#3
+- SCN-GNEK#4
+inputs:
+- name: purchase
+  holds: ticket kind, rider
+  from: rider
+- name: fare
+  from: FUN-Y241
+- name: saved payment method
+  from: FUN-70K8
+outputs:
+- name: ticket
+  to:
+  - rider
+- name: sale record
+  to:
+  - FUN-5YMM

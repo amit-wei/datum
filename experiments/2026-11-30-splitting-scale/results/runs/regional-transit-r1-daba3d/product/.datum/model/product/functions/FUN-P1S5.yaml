@@ -1,0 +1,24 @@
+id: FUN-P1S5
+status: draft
+name: Track vehicles
+definition: Knows where every vehicle on the network is and which trip it is running.
+serves:
+- SCN-5SEF#1
+inputs:
+- name: vehicle reports
+  holds: position and status of a vehicle
+  from: operator onboard equipment
+outputs:
+- name: live vehicle state
+  to:
+  - control room
+  - FUN-J2NQ
+- name: vehicle position
+  to:
+  - FUN-TJXV
+- name: vehicle deviation
+  to:
+  - FUN-Y65W
+- name: punctuality record
+  to:
+  - FUN-9KNG

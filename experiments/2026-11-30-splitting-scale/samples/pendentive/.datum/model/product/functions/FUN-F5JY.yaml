@@ -1,0 +1,24 @@
+id: FUN-F5JY
+status: draft
+name: Run the agents
+definition: Runs each agent on its model, for the work sent to it and for each exchange of the user with
+  it.
+serves:
+- SCN-7F5J#3
+- SCN-M29G#3
+inputs:
+- name: work to run
+  holds: the work an agent is to do
+  from: FUN-EC7M
+- name: exchange with an agent
+  holds: what the user said, for the agent of the exchange
+  from: FUN-09GB
+outputs:
+- name: reply of the agent
+  holds: what the agent answers
+  to:
+  - FUN-09GB
+- name: proposed action
+  holds: an action an agent wants done
+  to:
+  - FUN-AYTA

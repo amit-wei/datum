@@ -1,0 +1,114 @@
+id: RES-AFNB
+date: 2026-11-30
+question: |
+  How do public transport operations standards, reference architectures and products divide the
+  functions of the service operations part, and which of them, or the whole set, is usually bought
+  or reused as one thing?
+  Narrowed to: what a reference model (Transmodel), US decision-support requirements (TODSS), one
+  interface specification, one recent tender and one product page group together or keep apart.
+  Fares, journey planning, timetable data, stacks and prices are left out. This is not a market
+  survey, so "usually" cannot be measured from it.
+findings:
+  - n: 1
+    claim: Transmodel has separate parts for operations monitoring and control (4), driver management (7) and management information and statistics (8), apart from passenger information (6).
+    label: VERIFIED
+    source: {title: "Key elements of Transmodel standard (Data4PT training slides, 2021)", ref: "https://data4pt-project.eu/wp-content/uploads/2021/04/5-KB_Key-elements-of-Transmodel-standard.pdf"}
+    where: slide listing the parts, and the slides for Parts 4, 7 and 8
+    read: text extracted from the PDF, the part list and the slides for Parts 4, 7 and 8. It is training material about the standard, not the standard.
+    quote: "4. Operations Monitoring & Control 5. Fare Management 6. Passenger Information 7. Driver Management 8. Management Information & Statistics"
+  - n: 2
+    claim: Part 4 holds, in one domain for the operating day, the plan for the day, vehicle detection and monitoring, control actions, events, messages, situations (incidents and deviations) and the availability of monitored facilities. It is implemented through the SIRI exchange services.
+    label: VERIFIED
+    source: {title: "Key elements of Transmodel standard (Data4PT, 2021)", ref: "https://data4pt-project.eu/wp-content/uploads/2021/04/5-KB_Key-elements-of-Transmodel-standard.pdf"}
+    where: slides "Part 4 Operations Monitoring & Control"
+    read: those slides. The EN 12896-4 text was not read.
+    quote: "deals with all the aspects needed to operate the PT service on a particular OPERATING DAY."
+  - n: 3
+    claim: Part 7 holds driver scheduling (duties, breaks), rosters, driver control actions (such as change of driver or driver cancellation) and driver accounting (recording driver activity). A search summary says it was published as EN 12896-7:2026, with a "personnel disposition" package.
+    label: VERIFIED
+    source: {title: "Key elements of Transmodel standard (Data4PT, 2021)", ref: "https://data4pt-project.eu/wp-content/uploads/2021/04/5-KB_Key-elements-of-Transmodel-standard.pdf"}
+    where: slides "Part 7 Driver Management". The 2026 publication and its package names are only VERIFIED-secondary (search summary of https://standards.iteh.ai/articles/blog/information-technology/driver-management-it-july-2026; a fetch of that page returned no text).
+    read: those slides
+    quote: "Driver Control Actions (change of driver, driver cancellation, etc)"
+  - n: 4
+    claim: US decision support for dispatchers (finding service disruptions, defining and carrying out recovery) is described as an analysis layer on top of CAD/AVL data, with business rules the agency configures. It was prototyped on Pace's existing CAD/AVL system, bought from a supplier in 2004.
+    label: VERIFIED
+    source: {title: "TODSS Core Requirements Prototype Development Case Study and Lessons Learned, Final Report (February 2010)", ref: "https://rosap.ntl.bts.gov/view/dot/4374/dot_4374_DS1.pdf"}
+    where: section 1.2 System Overview; Pace background
+    read: passages found by text search in the extracted PDF text (broken spacing repaired in quotes)
+    quote: "a layer of analysis tools and displays that encapsulates, consolidates, and summarizes standard CAD/AVL system data into a more efficient and meaningful form"
+  - n: 5
+    claim: After the trial, the report says the TODSS requirements are interwoven with CAD and AVL requirements, that mature CAD/AVL products already cover some of them, and that a stand-alone decision-support product would be more likely only if interchange standards (such as TCIP) were proven.
+    label: VERIFIED
+    source: {title: "TODSS Prototype Case Study, Final Report (2010)", ref: "https://rosap.ntl.bts.gov/view/dot/4374/dot_4374_DS1.pdf"}
+    where: section 6.2 Recommended Changes to the Core TODSS Requirements
+    read: passages of that section found by text search
+    quote: "core TODSS requirements interweaves specific AVL and CAD requirements together with decision support requirements ... If standards such as TCIP can be successfully demonstrated in the future then the prospects for a stand-alone TODSS application would be more likely."
+  - n: 6
+    claim: One 2026 US tender (about 50 vehicles) lists separate functional areas. CAD, AVL, scheduling, workforce management and driver management are under operations management; passenger counters under vehicle technology; real-time information, rider alerts and next-bus prediction under customer information; reporting on its own. It accepts one integrated platform or a combination, with bids per component.
+    label: VERIFIED
+    source: {title: "Mason Transit Authority RFP (August 2026), transit technology platform", ref: "https://masontransit.org/wp-content/uploads/2026/08/Mason-Transit-Authority-RFP-2026-Release-Version-.pdf"}
+    where: sections 1.1 and 1.3
+    read: sections 1.1 and 1.3, extracted text. It shows what a buyer allows, not what is awarded.
+    quote: "The selected solution may consist of a fully integrated platform or a combination of interoperable solutions. Vendors may submit proposals for individual components, multiple functional areas, or a complete turnkey solution."
+  - n: 7
+    claim: One control-system (ITCS) product page puts these inside the one system. Vehicle location, arrival forecast, connection protection, driver communication, passenger information, fault and detour handling, management reports and use by several operating companies. Depot management and personnel scheduling are listed as separate products with interfaces.
+    label: VERIFIED-secondary
+    source: {title: "PEAK.ITCS operations control system (vendor page)", ref: "https://peakmobility.de/en/operations-control-system/"}
+    where: function list and Solutions menu
+    read: WebFetch summary only. The page does not say whether the separate products are sold separately.
+    quote: "Integrated fault and detour management"
+  - n: 8
+    claim: VDV 461 standardises a live data interface between the control system (ITCS) and a separate depot management system (BMS), with services for logon, logoff and reassignment, forecasts of arrival at the depot, and coded messages. So in this German practice the two are separate systems.
+    label: VERIFIED-secondary
+    source: {title: "VDV-Schrift 461, real-time data interface ITCS - depot management system", ref: "https://www.vdv.de/461-sds2.pdfx (2009 edition https://www.vdv.de/vdv-schrift-461.pdfx)"}
+    where: scope and service list, 3/2023 edition
+    read: search summary only. The 2009 PDF was fetched but is encrypted and its text could not be extracted.
+    quote: "VDV-Schrift 461 3/2023 Ist-Daten-Schnittstelle Leitsystem (ITCS) - (result title; the summary says it sets requirements for the interface between ITCS and BMS)"
+  - n: 9
+    claim: Cal-ITP lists arrival prediction as a component of its own, taking CAD/AVL output and turning it into real-time information. The page says nothing on whether it is bought separately; it notes that some vendors cover several functions.
+    label: VERIFIED-secondary
+    source: {title: "Cal-ITP technology components (Caltrans)", ref: "https://dot.ca.gov/cal-itp/technology-components"}
+    where: entry "Arrival predictions"
+    read: WebFetch extract
+    quote: "Converts the CAD/AVL output into real-time transit information."
+  - n: 10
+    claim: At Pace, trip segment running times and recovery ratios were worked out from past schedule adherence in a module of the scheduling software (Hastus ATP), outside the CAD/AVL system. This is about planning run times; the passage does not say live predictions used them.
+    label: VERIFIED
+    source: {title: "TODSS Prototype Case Study, Final Report (2010)", ref: "https://rosap.ntl.bts.gov/view/dot/4374/dot_4374_DS1.pdf"}
+    where: Pace background, service planning
+    read: passage found by text search
+    quote: "The Hastus ATP module has been introduced to determine trip segment running times and route recovery ratios based upon historical adherence data."
+  - n: 11
+    claim: Grouping the brief's functions by these sources. The closely bound core is report intake, matching, placing, the live map and monitoring, disruption detection and handling, control actions, driver messages and their log (findings 2, 4, 5, 7). Prediction and publishing sit inside the control system in one product and appear as a separate component elsewhere (6, 7, 9). Driver-day management and depot management have their own model, product or interface (1, 3, 6, 7, 8), though driver control actions tie driver management to live control (3). Records and statistics are a separate model part (1) that one product bundles (7).
+    label: INFERRED
+    source: {title: "Findings 1-10", ref: "this record"}
+    where: findings 1-10
+    read: not applicable
+    quote: "not applicable"
+gaps: |
+  - No source read shows the whole function set bought or reused as one thing, or measures what is usual.
+  - Nothing read settles where these usually sit: vehicle fullness (only passenger counters listed as
+    vehicle equipment, finding 6), authority take-over, per-operator late/cancel rating, escalation to
+    emergency services and control-room alerting, silent-vehicle marking, replay. A search summary
+    mentions covert alarms integrated with CAD/AVL; not read, so not relied on.
+  - Driver hours-and-rest checks: no source places them; putting them with driver management is inference.
+  - No reference architecture was read for ITxPT (a search says its back-office architecture is a
+    separate specification, S03; not read) or for the US ARC-IT service packages (a search summary of a
+    secondary article says PT02 Fixed-Route Operations includes dispatch, monitoring and operator
+    assignment, which would cut across the driver-management split; not verified).
+  - The sandbox refused, as "user denied": transmodel-cen.eu, onlinepubs.trb.org (TCRP Synthesis 73),
+    initse.com (INIT ITCS brochure) and www.arc-it.net. They were not reached another way.
+  - transit.dot.gov TODSS memo returned HTTP 403. TCRP Synthesis 73 on nationalacademies.org gave no
+    chapter text. iteh.ai pages gave no scope text. The EN 12896 texts were not read.
+conclusion: |
+  No source read shows the whole set as one indivisible purchase. A live-control core (vehicle tracking
+  and monitoring, disruption handling, control actions, driver messaging) is modelled and mostly
+  supplied together as CAD/AVL or ITCS. Even decision support, described as a layer on it, was found
+  interwoven with CAD/AVL requirements (findings 2, 4, 5, 7). Driver management and depot management
+  are the clearest seams (1, 3, 6, 7, 8). Arrival prediction is a seam in some sources and built in
+  in another (6, 7, 9). Statistics is a separate model part but also bundled (1, 7). One buyer allows
+  either an integrated platform or separate components (6).
+  The sources leave open: whether to buy or build one integrated platform or interoperable pieces,
+  and whether prediction and records/statistics stand apart. A standard's model parts are not
+  proof of separate procurement, and the product and tender evidence is one example each.

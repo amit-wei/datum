@@ -1,0 +1,31 @@
+id: FUN-EC7M
+status: draft
+name: Direct work among agents
+definition: Sends work to agents and lets an agent get an answer from another, inside a declared hierarchy.
+  Gives each declared resource one owner.
+serves:
+- SCN-7F5J#2
+- SCN-Y65W#2
+inputs:
+- name: statement of the user
+  holds: what the user said or wrote
+  from: FUN-09GB
+- name: upkeep work
+  holds: what the platform needs to continue
+  from: FUN-36Q7
+- name: proposal of an agent
+  holds: work an agent wants sent to another agent
+  from: agent
+outputs:
+- name: work for an agent
+  holds: one unit of work and the agent it goes to
+  to:
+  - FUN-GTTY
+- name: work to run
+  holds: the work an agent is to do
+  to:
+  - FUN-F5JY
+- name: answer from another agent
+  holds: what one agent got from another
+  to:
+  - agent

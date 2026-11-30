@@ -1,0 +1,74 @@
+id: ELI-XFYC
+date: '2026-11-27'
+entries:
+- n: 1
+  question: Tell me about the control rooms today.
+  answer: Each operator has its own control room, some of them are two people in a back office. The big
+    bus company has twelve dispatchers on a shift. The tram and the ferries have a controller each. We
+    want the authority's own control room as well, to see the whole region and step in when things cross
+    operators.
+  need: true
+- n: 2
+  question: What do dispatchers do all day?
+  answer: 'Watch the vehicles against the timetable, hear from drivers on the radio or phone, and decide:
+    hold a bus for a connection, turn a bus around early, send a spare out, swap drivers. They write it
+    all on paper or in whatever their old system is.'
+  need: true
+- n: 3
+  question: What do the vehicles report today?
+  answer: Buses report their position every 10 to 30 seconds depending on the company. The trams every
+    few seconds. The ferries on a different system, once a minute. Some old buses report nothing and the
+    driver radios in at timing points. One company is replacing its onboard system next year.
+  constraint: true
+- n: 4
+  question: What should the platform do about a vehicle that is late?
+  answer: Show it honestly to riders, tell the dispatcher, and suggest what could be done. I do not want
+    it to act on its own at first, a dispatcher approves. Maybe later for small things.
+  need: true
+- n: 5
+  question: What is a disruption to you?
+  answer: 'Anything that means riders cannot do what the timetable promised: a cancelled trip, a diversion,
+    a stop closed, a breakdown, a road closed, a missing driver. The operators have their own rules about
+    when a late bus counts as cancelled and they differ.'
+  need: true
+- n: 6
+  question: What about drivers?
+  answer: Their day is planned already, by the operator's rostering, we are not replacing that. But when
+    someone is sick at 5am the dispatcher has to find a replacement and must not break the hours rules.
+    The platform has to know about the planned day and the hours already worked.
+  need: true
+- n: 7
+  question: What must the control room never miss?
+  answer: A driver pressing the emergency button, a passenger emergency from the app, a vehicle that stops
+    reporting while it is in service. Those need to jump out at them.
+  loss: true
+- n: 8
+  question: What must never happen with instructions to drivers?
+  answer: A driver must never get an instruction meant for another one. An instruction must never be shown
+    as received when it was not.
+  loss: true
+- n: 9
+  question: Who is allowed to do what?
+  answer: A dispatcher only sees and instructs their own operator's vehicles. Our authority controllers
+    can see everything but must say so when they step in. Every instruction and every change is to be
+    kept so we can see afterwards who did what and why.
+  constraint: true
+- n: 10
+  question: How fast must it be?
+  answer: A dispatcher must see a vehicle move within a few seconds of it moving. Riders should not see
+    anything older than half a minute. In the control room a screen that freezes is worse than a screen
+    that says it is stale.
+  constraint: true
+- n: 11
+  question: What do you do with the day's data?
+  answer: We keep what actually ran. Punctuality goes in the ministry report and operators are paid partly
+    on running what they promised, so it has to be reliable and argued over line by line.
+  need: true
+- n: 12
+  question: Is anything about this likely to change?
+  answer: 'The predictions: we will start simple and want to improve them over years, perhaps use machine
+    learning later. The operator''s onboard equipment as I said. The rules for what counts as late or
+    cancelled, the board reviews them every year after complaints. The ministry may change the punctuality
+    definition. The rules for drivers'' hours come from the national law and sometimes from the union
+    agreements.'
+  need: true

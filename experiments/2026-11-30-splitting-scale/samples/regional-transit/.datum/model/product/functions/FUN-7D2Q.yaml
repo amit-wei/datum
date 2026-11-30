@@ -1,0 +1,18 @@
+id: FUN-7D2Q
+status: draft
+name: Refund and carry over tickets
+definition: Returns the fare or carries a ticket over when service fails or a rider is wrongly charged.
+serves:
+- SCN-5SEF#5
+inputs:
+- name: claim
+  from: rider
+- name: cancelled trips
+  from: FUN-Y65W
+outputs:
+- name: refund
+  to:
+  - rider
+- name: refund adjustment
+  to:
+  - FUN-5YMM

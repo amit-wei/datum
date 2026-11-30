@@ -1,0 +1,20 @@
+id: FUN-M29G
+status: draft
+name: Maintain the network and timetables
+definition: Holds stops, routes, timetables, and calendars from every operator and the authority, and
+  releases new versions on a date.
+serves:
+- SCN-3YQT#2
+inputs:
+- name: timetable submission
+  from: operator planners
+- name: operator to include
+  from: FUN-6TMP
+outputs:
+- name: network and timetable
+  to:
+  - FUN-7F5J
+  - FUN-J2NQ
+- name: scheduled timetable
+  to:
+  - FUN-TJXV

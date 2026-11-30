@@ -1,0 +1,118 @@
+id: ADR-6D1J
+status: proposed
+decision: The product splits into conversation (PRT-XV8X), source intake (PRT-Q57C), life state (PRT-JRKR),
+  agent development (PRT-QM23), agent runtime (PRT-MQKC), work (PRT-7ECS), acts (PRT-11NW) and operation
+  (PRT-4C24).
+reason: >-
+  The user left the questions on likely change to the agent (ELI-T6ZN#1-5). Every "likely to change"
+  below is therefore the agent's assumption, not a plan the user stated.
+  Conversation, change test: speech and text handling on the two surfaces (FUN-09GB; ELI-FB84#4, #5).
+  Assumed likely to change. If it only ever changes together with the agent runtime, this cut hides nothing.
+  Source intake, change test: how a source's data is taken and its delivery judged (FUN-0JGX). There
+  are several unlike sources (ELI-FB84#3) and the user wants to be able to add one (ELI-FB84#10); that
+  the way of taking data changes is assumed (ELI-T6ZN#3). FUN-5SEF takes only whether each source
+  delivered. FUN-KDVF makes changes outside after the user's yes, which is assumed to change apart from
+  taking data in; FUN-36Q7 raises upkeep from what the platform needs, however data is taken. If one
+  change at a service (such as to calendar or mail) regularly changes both FUN-0JGX and FUN-KDVF, this
+  boundary is wrong.
+  Life state, model test: "current" is said of a value that nothing has superseded (ELI-FB84#9), and a
+  value also has an origin, observed or inferred (FUN-GNEK). Outside, a task or an agent definition is
+  not current or inferred in this sense.
+  Agent development, model test: a "correction" is the user changing how an agent works, kept as
+  feedback with the agent's earlier "configuration" (FUN-MZS1, SCN-M29G); in life state a newer value
+  only supersedes an older one. Change test: how an agent learns, assumed likely to change
+  (ELI-T6ZN#4). This part decides what is learned and keeps the feedback; life state holds and serves
+  the learned values apart from stated ones (the FUN-MZS1 output into FUN-HRJ4). FUN-F5JY also serves
+  SCN-M29G#3; a new way of learning is assumed to leave how an agent is run unchanged.
+  Agent runtime, change test: the models and running software (FUN-F5JY). Assumed likely to change
+  (ELI-T6ZN#1) while definitions, work and life state stay. If a change of model or software also forces definitions to be
+  rewritten, this stops holding. It is apart from agent development on that
+  assumption. Agents must stay usable without the platform (ELI-FB84#15); how is left to later steps.
+  Work, model test: an "owner" is the one agent a declared resource is given to (FUN-EC7M), while life
+  state is the user's; a "task" is held work that outlasts its conversation (FUN-GTTY; ELI-FB84#1).
+  The hierarchy sets authority (ELI-FB84#1): here it covers who gets work and who may ask whom
+  (HAZ-9KNG), while acts decides by class what needs the user's yes. If the hierarchy also decides
+  that, the two parts must be looked at again.
+  Acts, model test: an "act" is something a caller asks the platform to do that has a class, may need
+  the user's yes and can be refused (FUN-AYTA, FUN-KDVF; ELI-FB84#7). Outside it, what agents do is
+  work. FUN-ES8B states that its changes are acts of the same kind, reached the same way. Acts holds
+  that one way; source intake, life state and work each hold what their own declarations mean (sources;
+  kinds of item and subjects; conditions, hierarchy and owners), so they contribute to FUN-ES8B.
+  FUN-RJSH covers what to ask, how a resource is named and what a refusal means. Each part agents ask
+  describes its own: life state, agent development, work and acts; acts also what a refusal means.
+  Operation, model test: "health" is the platform's and its sources' condition, while for a health agent
+  it is the user's (ELI-FB84#2; FUN-5SEF, FUN-36Q7, FUN-3YQT).
+  Constraints that move no boundary: the USD 50 limit (ELI-FB84#12) binds every part with recurring
+  cost, the runtime above all, and operation reports it. Removal and keeping until removed
+  (ELI-FB84#11) bind every part that holds data, with removals asked as acts. Holding data through an
+  update (ELI-FB84#16) binds every part that holds data. A credential comes only from the user
+  (ELI-FB84#18), which bears on source intake, acts and operation.
+  Added functions, which the user left to the agent (ELI-HBXB#1-3). Record of outside acts (FUN-2E81):
+  acts, because it records an act with its class and authority. Credentials (FUN-R584): acts, by the
+  model test. "Access" here is the platform's access to an outside service, which only the user's yes
+  opens (ELI-FB84#7), and the credential is how the user gives it (ELI-FB84#18); life state read by an
+  agent is not access in this sense. Where access sits is the agent's choice. One rule sets the other
+  contributors: a part that itself reaches a service with a credential says what kind it needs, so
+  source intake (sources) and operation (the copy store, where it needs one) contribute to FUN-R584.
+  How a service grants or refuses access is assumed to leave what an opened access means unchanged
+  (the agent's assumption); each part that reaches the service handles its own use and reports a
+  refusal (FUN-36Q7). If such a change regularly forces acts and those parts to change together,
+  access needs another look. Copy and restore (FUN-8R55, FUN-PW8K):
+  operation runs them; life state, agent development and acts, and source intake and work for their
+  own declarations, say what of theirs is copied and what restoring it means. The agent runtime holds
+  nothing ELI-FB84#14 lists. Tasks are not in that list either.
+alternatives:
+- option: The product stops and is built or bought as one thing.
+  why_not: Several candidates pass a test. RES-9JQ7 saw no product covering all the functions in the
+    pages it read, which does not show that none exists.
+- option: Learning inside life state.
+  why_not: Correction, outcome and earlier configuration are about how an agent works, not about whether
+    a value is current. Sources disagree on where memory goes (RES-9JQ7).
+- option: Learned memory as a part of its own, apart from agent definitions.
+  why_not: Both turn on an agent's configurations and their history (FUN-MZS1, SCN-M29G#4), and no open
+    choice tells them apart.
+- option: Agent definitions and learning inside the agent runtime.
+  why_not: What states an agent is declared to survive loss of the host (ELI-FB84#14) and is assumed
+    to stay when models or running software change.
+- option: Running agents (FUN-F5JY) and directing work among them (FUN-EC7M) as one part.
+  why_not: Models and running software are assumed to change while hierarchy, owners and tasks stay.
+    If the runtime adopted also directs the work, this boundary must be looked at again (RES-9JQ7).
+- option: Keeping tasks (FUN-GTTY) apart from directing work (FUN-EC7M), such as a bought task engine.
+  why_not: Both are about one unit of work and the agent it goes to; no open choice found changes one
+    without the other, and being sold alone passes neither test.
+- option: Deciding whether an act needs the user's yes (a policy part) apart from enforcing it.
+  why_not: The decision reads the act and its class, the same model enforcing uses. A policy engine
+    offered for reuse (RES-9JQ7) is a choice for synthesis.
+- option: Access and credentials as a part of their own.
+  why_not: Access is opened only by the user's yes, which acts already holds, and no separate choice was
+    found. Identity is a separate service in one product seen (RES-9JQ7), which alone passes neither test.
+- option: Access and credentials in source intake or in operation.
+  why_not: Source intake is not the only user of a credential (FUN-KDVF, FUN-8R55), and operation raises
+    upkeep when one is refused but does not decide what access the user has allowed.
+- option: Copy and restore as a part of their own.
+  why_not: What is copied and what restoring it means change with the parts that hold it, and no choice
+    or vocabulary of their own was found. Operation runs them as part of keeping the platform going.
+- option: Provenance as its own part.
+  why_not: Origin is part of what a value means in life state; no separate choice or vocabulary.
+- option: Triggers (FUN-W1AF) apart from tasks and direction of work.
+  why_not: A met condition only starts work and a message; no open choice found that separates it.
+- option: The user's yes as a part apart from carrying out outside changes.
+  why_not: Both use the same act and class of action, and no open choice found separates them. Kept together,
+    one part sees both the check and the act (HAZ-4WT7), though the cut alone does not prevent a bypass.
+- option: Declarations (FUN-ES8B) with agent definitions as one governance part, or each part changing
+    its own.
+  why_not: FUN-ES8B ties its changes to outside acts. Agent definitions have their own configuration
+    history. One governance part would have to hold the meaning of every other part's declarations.
+- option: The platform description (FUN-RJSH) as its own part, or with the agent runtime.
+  why_not: It has no vocabulary of its own and would change whenever what another part offers changes;
+    it does not change with models or running software.
+- option: Frontend, backend and database.
+  why_not: Layers; a question of units for synthesis.
+- option: Take in, hold and serve as processing-step parts.
+  why_not: Processing steps; source intake is kept for what it hides about sources, not as a step.
+drivers: [FUN-09GB, FUN-0JGX, FUN-HRJ4, FUN-GNEK, FUN-2HR5, FUN-MZS1, FUN-F5JY, FUN-EC7M, FUN-GTTY,
+  FUN-W1AF, FUN-AYTA, FUN-KDVF, FUN-ES8B, FUN-RJSH, FUN-3YQT, FUN-5SEF, FUN-36Q7, 'ELI-FB84#1', 'ELI-FB84#2',
+  'ELI-FB84#3', 'ELI-FB84#4', 'ELI-FB84#7', 'ELI-FB84#9', 'ELI-FB84#10', 'ELI-FB84#11', 'ELI-FB84#12', 'ELI-FB84#14', 'ELI-FB84#15', 'ELI-FB84#16', 'ELI-FB84#18', FUN-8R55, FUN-PW8K, FUN-2E81, FUN-R584, 'ELI-HBXB#1', 'ELI-HBXB#2', 'ELI-HBXB#3',
+  'ELI-HBXB#4', 'ELI-HBXB#5', 'ELI-T6ZN#1',
+  'ELI-T6ZN#2', 'ELI-T6ZN#3', 'ELI-T6ZN#4', 'ELI-T6ZN#5']
+evidence: [RES-9JQ7]

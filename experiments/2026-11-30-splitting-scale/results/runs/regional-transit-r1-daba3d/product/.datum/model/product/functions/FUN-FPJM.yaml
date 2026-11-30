@@ -1,0 +1,16 @@
+id: FUN-FPJM
+status: draft
+name: Tell riders about disruptions
+definition: Tells riders on the platform which journeys are affected and what else they can take.
+serves:
+- SCN-5SEF#3
+inputs:
+- name: disruption record
+  from: FUN-Y65W
+outputs:
+- name: alerts
+  to:
+  - rider
+- name: alert to send
+  to:
+  - FUN-6FX9

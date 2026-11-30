@@ -1,0 +1,23 @@
+id: SCN-FPJM
+status: draft
+name: The host stops and starts again
+kind: failure
+trigger: The host loses power, or the platform stops.
+steps:
+- n: 1
+  by: product
+  what: Stops.
+- n: 2
+  by: agent
+  what: Stays usable, with less capability, with no platform.
+- n: 3
+  by: product
+  what: Starts again with no act of a person.
+- n: 4
+  by: product
+  what: Holds what it held before.
+outcome: Work resumes and no life state is lost.
+needs:
+- ELI-FB84#14
+- ELI-FB84#15
+- ELI-FB84#16

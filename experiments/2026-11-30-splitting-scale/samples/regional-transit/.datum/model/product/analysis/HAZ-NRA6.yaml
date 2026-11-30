@@ -1,0 +1,8 @@
+id: HAZ-NRA6
+status: draft
+statement: The product shows a departure time as certain when the vehicle position is unknown or stale.
+losses:
+- LOS-0JGX
+arises_from:
+- FUN-TJXV
+- FUN-NA76

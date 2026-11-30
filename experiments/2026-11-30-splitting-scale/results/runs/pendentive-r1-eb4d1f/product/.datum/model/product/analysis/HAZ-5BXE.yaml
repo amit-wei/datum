@@ -1,0 +1,7 @@
+id: HAZ-5BXE
+status: draft
+statement: Life state leaves the platform in a call that needs no answer of the user.
+losses:
+- LOS-SEZD
+arises_from:
+- FUN-KDVF

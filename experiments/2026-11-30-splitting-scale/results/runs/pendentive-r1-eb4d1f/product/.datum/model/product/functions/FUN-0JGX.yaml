@@ -1,0 +1,31 @@
+id: FUN-0JGX
+status: draft
+name: Acquire life data from sources
+definition: Takes data from the external sources the user has declared, continuously, so the user does
+  not move data between systems. Tells when a source did not deliver.
+serves:
+- SCN-TTPV#2
+- SCN-J2NQ#2
+inputs:
+- name: data at a source
+  holds: what a declared source gives
+  from: external source
+- name: credential for a service
+  holds: what lets the platform reach one outside service
+  from: FUN-R584
+- name: declarations in force
+  holds: the sources the user declared
+  from: FUN-ES8B
+outputs:
+- name: data from sources
+  holds: what the declared sources gave
+  to:
+  - FUN-HRJ4
+- name: source delivery
+  holds: whether each source delivered as declared
+  to:
+  - FUN-5SEF
+- name: credential refused in taking data
+  holds: the service that no longer accepts its credential
+  to:
+  - FUN-36Q7

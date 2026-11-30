@@ -1,0 +1,8 @@
+{
+  "run": "regional-transit-r1-daba3d",
+  "sample": "regional-transit",
+  "repeat": 1,
+  "datum": "543d7b2",
+  "part": ".datum/model/product/service-operations",
+  "base": "cdef686ee22c665a615ea686e55c8a50027ba59c"
+}

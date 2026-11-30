@@ -1,0 +1,12 @@
+id: FUN-QQ5R
+status: draft
+name: Clean positions
+definition: Drops impossible jumps and repeated reports, and fills short gaps so the position is believable.
+parent: FUN-P1S5
+inputs:
+- name: identified report
+  from: FUN-H6TB
+outputs:
+- name: clean position
+  to:
+  - FUN-GQK4

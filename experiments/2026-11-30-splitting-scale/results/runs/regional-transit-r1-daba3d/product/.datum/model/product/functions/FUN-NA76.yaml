@@ -1,0 +1,15 @@
+id: FUN-NA76
+status: draft
+name: Show live departures
+definition: Shows when vehicles leave a stop next, with a statement of how sure the time is.
+serves:
+- SCN-GNEK#2
+inputs:
+- name: stop
+  from: rider
+- name: predicted times
+  from: FUN-TJXV
+outputs:
+- name: next departures
+  to:
+  - rider

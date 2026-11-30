@@ -1,0 +1,29 @@
+id: SCN-GNEK
+status: draft
+name: Plan and ride a journey
+kind: main
+trigger: A rider wants to get to another town.
+steps:
+- n: 1
+  by: user
+  what: Names a destination and a time.
+- n: 2
+  by: product
+  what: Offers journeys across operators with live departures.
+- n: 3
+  by: user
+  what: Picks one and buys a ticket.
+- n: 4
+  by: product
+  what: Issues the ticket.
+- n: 5
+  by: user
+  what: Boards and shows the ticket.
+- n: 6
+  by: product
+  what: Checks it and records the journey.
+outcome: The rider reaches the destination with a valid ticket and the journey is recorded.
+needs:
+- ELI-FB84#3
+- ELI-FB84#9
+- ELI-FB84#10

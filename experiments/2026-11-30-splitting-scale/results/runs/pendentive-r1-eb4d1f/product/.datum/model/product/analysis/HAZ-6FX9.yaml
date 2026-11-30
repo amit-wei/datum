@@ -1,0 +1,10 @@
+id: HAZ-6FX9
+status: draft
+statement: A call that generates from a model happens outside the run of an agent, with no bound on its
+  cost and no change control.
+losses:
+- LOS-7D2Q
+- LOS-70K8
+arises_from:
+- FUN-F5JY
+- FUN-0JGX

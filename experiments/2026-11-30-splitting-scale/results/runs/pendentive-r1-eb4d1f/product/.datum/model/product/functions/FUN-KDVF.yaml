@@ -1,0 +1,31 @@
+id: FUN-KDVF
+status: draft
+name: Make changes outside the platform
+definition: Makes changes outside the platform, such as to a calendar, a file, a message or an external
+  system, so an agent can act and not only advise.
+serves:
+- SCN-NA76#5
+- SCN-TJXV#4
+inputs:
+- name: action the user allowed
+  holds: the action, which agent proposed it, and the user's yes
+  from: FUN-AYTA
+- name: credential for a service
+  holds: what lets the platform reach one outside service
+  from: FUN-R584
+- name: action that needs no yes
+  holds: the action and which agent proposed it
+  from: FUN-AYTA
+outputs:
+- name: change outside
+  holds: an act on a calendar, file, message or service
+  to:
+  - external service
+- name: act done
+  holds: the act, the agent, the time and the authority
+  to:
+  - FUN-2E81
+- name: credential refused in an act
+  holds: the service that no longer accepts its credential
+  to:
+  - FUN-36Q7

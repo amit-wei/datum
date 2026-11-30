@@ -1,0 +1,8 @@
+id: HAZ-E68S
+status: draft
+statement: An assistance request is accepted but never reaches the operator.
+losses:
+- LOS-EC7M
+arises_from:
+- FUN-184Q
+- FUN-64K8

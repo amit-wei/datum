@@ -1,0 +1,18 @@
+id: SCN-64K8
+status: draft
+name: The host is lost
+kind: failure
+trigger: The machine is gone.
+steps:
+- n: 1
+  by: user
+  what: Installs the platform on a new host and starts a restoration.
+- n: 2
+  by: product
+  what: Takes back the copy kept away from the host.
+- n: 3
+  by: product
+  what: Holds life state, agent definitions and declarations as before the loss.
+outcome: The user has the life state, the agents and the declarations back.
+needs:
+- ELI-FB84#14

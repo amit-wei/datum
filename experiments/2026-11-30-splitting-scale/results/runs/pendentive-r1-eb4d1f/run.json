@@ -1,0 +1,8 @@
+{
+  "run": "pendentive-r1-eb4d1f",
+  "sample": "pendentive",
+  "repeat": 1,
+  "datum": "543d7b2",
+  "part": ".datum/model/product",
+  "base": "8e3e79ded339e95c1aa6f94f7ff2c5be44862342"
+}

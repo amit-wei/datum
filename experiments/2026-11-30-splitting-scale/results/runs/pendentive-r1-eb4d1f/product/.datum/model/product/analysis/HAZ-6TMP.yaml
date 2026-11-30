@@ -1,0 +1,9 @@
+id: HAZ-6TMP
+status: draft
+statement: The work of an agent gets worse over time, or its answers look right and are wrong, and nothing
+  fails.
+losses:
+- LOS-70K8
+arises_from:
+- FUN-F5JY
+- FUN-MZS1

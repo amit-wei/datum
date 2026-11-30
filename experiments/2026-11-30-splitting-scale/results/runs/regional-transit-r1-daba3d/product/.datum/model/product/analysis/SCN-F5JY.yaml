@@ -1,0 +1,19 @@
+id: SCN-F5JY
+status: draft
+name: A new fare structure
+kind: variation
+trigger: The board changes fares.
+steps:
+- n: 1
+  by: user
+  what: Authority staff enters the new structure with a start date.
+- n: 2
+  by: product
+  what: Applies it from that date to new sales and keeps old tickets valid.
+- n: 3
+  by: user
+  what: Rider buys at the new price.
+outcome: Old tickets are honoured and new ones are priced anew.
+needs:
+- ELI-FB84#9
+- ELI-FB84#16

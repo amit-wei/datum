@@ -1,0 +1,18 @@
+id: FUN-ZA00
+status: draft
+name: Handle emergency reports
+definition: Takes an emergency report from a rider or driver and puts it in front of a control room with
+  location and vehicle.
+serves:
+- SCN-36Q7#2
+- SCN-36Q7#3
+inputs:
+- name: emergency report
+  from: rider or driver
+outputs:
+- name: acknowledgement
+  to:
+  - rider
+- name: emergency to act on
+  to:
+  - FUN-64K8

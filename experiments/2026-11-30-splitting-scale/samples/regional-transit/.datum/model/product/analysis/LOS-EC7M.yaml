@@ -1,0 +1,8 @@
+id: LOS-EC7M
+status: draft
+statement: A rider needing assistance boards or arrives and no one at the vehicle or stop knew.
+to:
+- user
+from:
+- ELI-FB84#5
+- ELI-FB84#4

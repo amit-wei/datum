@@ -1,0 +1,14 @@
+id: FUN-CG01
+status: draft
+name: Measure punctuality
+definition: Works out how many trips were on time by the rule in force, per route and day.
+parent: FUN-9KNG
+inputs:
+- name: delay of a trip
+  from: FUN-4Y4M
+- name: what ran
+  from: FUN-VV60
+outputs:
+- name: punctuality figures
+  to:
+  - 'parent: report'

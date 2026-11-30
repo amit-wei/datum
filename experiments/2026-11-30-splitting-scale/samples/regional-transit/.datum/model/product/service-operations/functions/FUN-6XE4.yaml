@@ -1,0 +1,23 @@
+id: FUN-6XE4
+status: draft
+name: Write the rider message for a disruption
+definition: Produces a short message about what is affected and what to do, and lets a dispatcher edit
+  and approve it.
+parent: FUN-FPJM
+serves:
+- SCN-GM00#3
+- SCN-GM00#4
+inputs:
+- name: dispatcher edit
+  from: dispatcher
+- name: affected trips and stops
+  from: FUN-XZMX
+- name: rated disruption
+  from: FUN-F49T
+outputs:
+- name: rider message
+  to:
+  - 'parent: rider notices'
+- name: message sent
+  to:
+  - FUN-5ZYB

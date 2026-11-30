@@ -1,0 +1,9 @@
+id: LOS-R52Q
+status: draft
+statement: A driver, vehicle or rider acts on an instruction meant for another, or is wrongly shown one
+  as received.
+to:
+- user
+- third party
+from:
+- ELI-XFYC#8

@@ -1,0 +1,17 @@
+id: FUN-2HR5
+status: draft
+name: Govern the agents' definitions
+definition: Defines, makes, changes, retires and keeps under change control the definitions of agents,
+  with the history of each, and accepts a change common to all agents in one place.
+serves:
+- SCN-P1S5#4
+- SCN-M29G#4
+inputs:
+- name: definition of an agent
+  holds: what an agent is for and what it may do
+  from: agent
+outputs:
+- name: agent definitions
+  holds: what states each agent
+  to:
+  - agent

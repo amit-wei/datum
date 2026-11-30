@@ -1,0 +1,25 @@
+id: FUN-F49T
+status: draft
+name: Rate a disruption by the operator's rules
+definition: Says whether a disruption counts as a delay, a short cancellation or a cancellation under
+  the rules that apply to that operator and kind of service.
+parent: FUN-Y65W
+inputs:
+- name: operator rules
+  holds: what counts as late or cancelled
+  from: operator
+- name: delay of a trip
+  from: FUN-4Y4M
+- name: affected trips
+  from: FUN-XZMX
+outputs:
+- name: operator disruption rating
+  to:
+  - dispatcher
+- name: rated disruption
+  to:
+  - FUN-35K3
+  - FUN-6XE4
+- name: cancelled trips
+  to:
+  - FUN-EN2Y

@@ -1,0 +1,9 @@
+id: LOS-Y241
+status: draft
+statement: An act that contacts a third party, commits funds or opens access to an outside service is
+  done without the user's yes.
+to:
+- builder
+- third party
+from:
+- ELI-FB84#7

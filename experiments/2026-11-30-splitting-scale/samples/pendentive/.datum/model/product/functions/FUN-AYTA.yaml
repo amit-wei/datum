@@ -1,0 +1,24 @@
+id: FUN-AYTA
+status: draft
+name: Hold actions for the user's yes
+definition: Stops a declared class of action until the user gives an affirmative answer.
+serves:
+- SCN-NA76#2
+- SCN-NA76#3
+- SCN-TJXV#2
+inputs:
+- name: proposed action
+  holds: an action an agent wants done
+  from: FUN-F5JY
+- name: answer of the user
+  holds: the user's yes or no, as received
+  from: FUN-09GB
+outputs:
+- name: request for the user's answer
+  holds: the action that waits
+  to:
+  - FUN-09GB
+- name: action the user allowed
+  holds: the action with the user's yes
+  to:
+  - FUN-KDVF

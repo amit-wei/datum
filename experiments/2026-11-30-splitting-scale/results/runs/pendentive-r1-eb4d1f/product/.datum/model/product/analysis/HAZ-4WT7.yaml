@@ -1,0 +1,10 @@
+id: HAZ-4WT7
+status: draft
+statement: An agent reaches an outside service by a path that skips the check for the user's yes and the
+  record.
+losses:
+- LOS-Y241
+- LOS-SEZD
+arises_from:
+- FUN-KDVF
+- FUN-F5JY

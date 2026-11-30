@@ -1,0 +1,21 @@
+id: SCN-13F5
+status: draft
+name: The platform contacts the user on its own
+kind: main
+trigger: A condition the user declared is met.
+steps:
+- n: 1
+  by: product
+  what: Evaluates the declared conditions over time and over life state.
+- n: 2
+  by: product
+  what: Starts work for the agent that declared the condition.
+- n: 3
+  by: agent
+  what: Does the work and decides what to tell the user.
+- n: 4
+  by: product
+  what: Sends the user the message, with the condition and the values that met it.
+outcome: The user is told without having asked.
+needs:
+- ELI-FB84#6

@@ -1,0 +1,23 @@
+id: FUN-597C
+status: draft
+name: Send an instruction to a driver
+definition: Sends a driver the instruction meant for them, and waits for their acknowledgement.
+parent: FUN-64K8
+serves:
+- SCN-N8CM#4
+- SCN-N8CM#5
+inputs:
+- name: work changed
+  from: FUN-HPV5
+- name: hold instruction
+  from: FUN-56JD
+- name: new assignment to tell
+  from: FUN-9FJ1
+outputs:
+- name: instruction
+  to:
+  - driver
+- name: instruction sent
+  to:
+  - FUN-V257
+  - FUN-5ZYB

@@ -1,0 +1,8 @@
+id: LOS-W1AF
+status: draft
+statement: A rider's payment details or travel history reach someone with no reason to see them.
+to:
+- user
+- builder
+from:
+- ELI-FB84#6

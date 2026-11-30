@@ -1,0 +1,16 @@
+id: FUN-6TMP
+status: draft
+name: Onboard an operator
+definition: Registers an operator, its vehicles and staff roles so its service can run on the platform.
+serves:
+- SCN-3YQT#1
+inputs:
+- name: operator details
+  from: authority staff
+outputs:
+- name: operator to include
+  to:
+  - FUN-M29G
+- name: operator staff roles
+  to:
+  - FUN-4WT7

@@ -1,0 +1,19 @@
+id: FUN-2Y0T
+status: draft
+name: Approve a record correction
+definition: Lets authority staff accept or refuse a correction that an operator's own staff proposed.
+parent: FUN-9KNG
+inputs:
+- name: proposed correction
+  from: FUN-4TDJ
+- name: approval or refusal
+  from: authority staff
+outputs:
+- name: approved correction
+  to:
+  - FUN-VV60
+- name: correction decision
+  to:
+  - FUN-5ZYB
+  - control room staff
+rationale: The record affects the proposing operator's pay (ELI-XFYC#11, ELI-3KBT#6).

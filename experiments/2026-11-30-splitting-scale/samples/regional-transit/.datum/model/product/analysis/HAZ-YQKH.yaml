@@ -1,0 +1,9 @@
+id: HAZ-YQKH
+status: draft
+statement: A boarding is recorded twice or not at all.
+losses:
+- LOS-GTTY
+- LOS-09GB
+arises_from:
+- FUN-NMVW
+- FUN-5YMM

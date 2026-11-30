@@ -1,0 +1,33 @@
+id: FUN-HPV5
+status: draft
+name: Apply a change to the day's service
+definition: Records a cancellation, short turn, diversion, hold or added trip for the live day so every
+  view agrees.
+parent: FUN-64K8
+serves:
+- SCN-N8CM#3
+- SCN-GM00#2
+- SCN-HJEJ#3
+inputs:
+- name: dispatcher decision
+  from: dispatcher
+- name: chosen action
+  from: FUN-35K3
+- name: restore order
+  from: FUN-59TR
+- name: who may decide
+  from: FUN-TFVM
+outputs:
+- name: hold order
+  to:
+  - FUN-56JD
+- name: service change
+  to:
+  - FUN-EN2Y
+  - FUN-5ZYB
+- name: work changed
+  to:
+  - FUN-597C
+- name: trip cancelled or changed
+  to:
+  - FUN-VV60
