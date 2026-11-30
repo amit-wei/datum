@@ -71,9 +71,14 @@ No units, interfaces, requirements or stack choices: those come after, in their 
    - **It holds its own model and vocabulary.** Name a word that means one thing inside
      the child and something else, or nothing, outside it.
 
-   Whether a decision is likely to change is often the builder's knowledge (their
-   plans, what they expect to swap). Ask with `grilling` when the model does not say.
-   Drop a candidate that passes neither test, with its reason; it goes in the
+   Whether a decision is likely to change comes from two places. The builder knows
+   their plans and what they expect to swap: ask with `grilling` when the model does
+   not say. Design knowledge says the rest: an interface to hardware, an outside
+   service, an AI model, and anything bought are likely to change unless the builder
+   says they will not. When the reason is design knowledge and not the builder, the
+   decision says so. An answer that leaves the choice to you ("no preference, you
+   decide") is not evidence either way: decide from design knowledge and say that you
+   did. Drop a candidate that passes neither test, with its reason; it goes in the
    decision's alternatives.
 3. **Reject these cuts even when they look familiar:**
    - Along processing steps (read, check, save, show). Each step's child would change
@@ -158,7 +163,9 @@ is left to build apart, so it stops, and synthesis chooses the service.
   each blocking and should-fix finding, or reject it with a reason, and run it again
   until it is clean, or until each finding left is an upheld rejection or waits on the
   builder's answer. Those go to the builder in one batch.
-- The builder agrees the decision and the children's purposes.
+- The builder agrees the decision and the children's purposes. An answer that leaves
+  it to you is not agreement: the decision stays `proposed`, the entries `draft`, and
+  a Class I gap is not made; say what still waits for the builder's yes.
 
 The builder closes the step. On their word, set the decision and the entries to
 `agreed` and record in `.datum/model/<part>/steps.yaml`

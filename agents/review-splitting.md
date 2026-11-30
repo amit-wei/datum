@@ -36,8 +36,14 @@ author fixed or rejected and why.
      another child would change with it.
    - A model: find the word, and where it means something else, or nothing, outside
      the child.
-   - That a decision is likely to change rests on the model or on the builder's
-     answer. If neither shows it, list it for the builder.
+   - That a decision is likely to change rests on the model, the builder's answer, or
+     design knowledge (an interface to hardware, an outside service, an AI model,
+     anything bought), and the decision says which. Design knowledge the decision does
+     not mark as such is should fix. List for the builder every claim that rests on
+     design knowledge alone. An answer that leaves the choice to the agent ("no
+     preference, you decide") is not evidence that nothing will change.
+   - The decision is `agreed`, or an entry is, only on the builder's yes; an answer
+     that leaves it to the agent is not one. Otherwise it is blocking.
    - A child that is a unit (a database, a server, a UI layer, a process) or a
      processing step, or that is cut by team, is blocking.
    - A child that hides nothing the others do not is should fix: it adds an interface

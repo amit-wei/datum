@@ -167,6 +167,21 @@ at a time and keeps the upper part's requirements high level
   context). Different technologies or dependency rules come in as requirements.
   Risk reaches the split only as requirements from STPA and STRIDE (Risk in the engine),
   not as a criterion of its own. Team boundaries (Conway) add no cut for one builder.
+  - **Likely to change** (agreed 2026-11-30, #83) is the builder's knowledge or design
+    knowledge: an interface to hardware, an outside service, an AI model and anything
+    bought are likely to change unless the builder says otherwise, and the decision
+    says which source it used. An answer that leaves the choice to the agent ("no
+    preference, you decide") is neither evidence nor agreement: the decision stays
+    proposed. Why: in the #83 greenhouse run four such answers became "nothing will
+    change", and the product stopped with its sensors, motors and phone alerts in one
+    part; Parnas's own example of a decision likely to change is the hardware interface.
+  - **No trust-boundary criterion** (considered and kept 2026-11-30, #83). In the #83
+    Pendentive run the cut lost two of the boundaries Pendentive's audit called right
+    (the only route out; approving an act apart from doing it). Kept as above: trust is
+    enforced by requirements answering the hazards and by synthesis's risk pass, which
+    goes back to splitting when it needs a different cut. Known weakness: the risk pass
+    checks only interfaces that exist, so a boundary inside a part holds only through
+    its requirements. Reopen on evidence that a requirement did not hold it.
 - **Stop rule.** Stop when no choice remains that touches more than one piece, and the
   part can be built or bought as one thing. Ours: no source gives a stop rule
   (INFERRED); the rerun tests it, including that the recursion ends. The skills teach
