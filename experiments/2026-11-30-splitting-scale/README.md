@@ -75,7 +75,7 @@ Cost $6.20, 2 replies.
 life-state, agent-development, agent-runtime, work, acts, operation. 7 of Pendentive's 11
 systems come back nearly one to one, though the sample names none of them. Hosting was
 dropped, which is correct per the audit: it is a unit, not a part. Authorization and
-Actuation merged into `acts`, and External Access dissolved into `acts`.
+Actuation merged into `acts`, and External Access dissolved into source-intake, acts and operation.
 Those are two of the trust boundaries the audit called right. Decided
 2026-11-30: no trust-boundary split criterion; recorded in `docs/design-notes.md` (Parts,
 split criteria) with its known weakness. Cost $8.48, 4 replies.
