@@ -217,7 +217,9 @@ at a time and keeps the upper part's requirements high level
     proof covers one requirement (a row of NASA's verification matrix); a case may carry
     out the proofs of several requirements (the test plan), so the many-to-many lives
     on the case. Its level comes from where it sits in
-    the tree and gives its software name (unit, integration, system, acceptance).
+    the tree ~~and gives its software name (unit, integration, system, acceptance)~~.
+    (Removed 2026-11-30: datum's proofs and cases are for requirements at a part, so
+    test-level names add nothing, and "unit" names something that runs separately.)
   - *case*: an executable piece (test function, eval run, scan script, checklist)
     that names the proof it implements (the "tag").
   - *evidence*: the result of running a proof's cases at a commit.
@@ -550,7 +552,9 @@ step 3 and synthesis step 4.
   own (process, container, store; arc42 deployment node). Parts share a unit unless a
   requirement forces them apart; a part goes where its technology runs; each
   lowest-level part runs in one unit; an interface that crosses units gains a
-  transport, a format and failure modes.
+  transport, a format and failure modes. Units may nest (agreed 2026-11-30): a process
+  in a container on a machine in a region, as real deployments do; a lowest-level part
+  runs in one innermost unit. How nesting is stored is decided with synthesis (#44).
 - **File layout (agreed):** one file per artifact, in a folder per part per type, under
   one root, e.g. `.datum/model/product/agent-runtime/requirements/REQ-7K3Q.yaml`. Chosen over one YAML file per part per type
   on agent cost, merges and tool limits, with equal accuracy
