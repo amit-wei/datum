@@ -1,0 +1,31 @@
+id: FUN-WQZF
+status: draft
+name: Refund a payment
+definition: Gives the customer back the money paid for an order that was cancelled, or that was not confirmed
+  because its slot was full. If the refund fails, alerts the bakery to repay another way and tells the
+  customer it is delayed.
+serves:
+- SCN-8QDG#2
+- SCN-W6W1#1
+- SCN-B4GG#3
+inputs:
+- name: place refused
+  holds: what was paid
+  from: FUN-NK0B
+- name: cancelled order
+  holds: what was paid
+  from: FUN-549N
+- name: payment
+  holds: what was paid and how
+  from: FUN-0K98
+outputs:
+- name: refund
+  to:
+  - customer
+- name: refund failure
+  holds: which customer is still owed, and how much
+  to:
+  - bakery staff
+- name: refund delayed notice
+  to:
+  - customer

@@ -1,0 +1,21 @@
+id: FUN-GPQV
+status: draft
+name: Tell the caller the outcome
+definition: Tells the caller what was booked, moved or cancelled, or that it could not be done.
+serves:
+- SCN-XVFK#6
+- SCN-E5B3#5
+inputs:
+- name: booked appointment
+  from: FUN-7KK1
+- name: moved appointment
+  from: FUN-XF2P
+- name: cancelled appointment
+  from: FUN-AJJB
+outputs:
+- name: spoken outcome
+  to:
+  - caller
+- name: outcome told
+  to:
+  - FUN-YFF3

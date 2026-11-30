@@ -1,0 +1,22 @@
+id: FUN-ZS3A
+status: draft
+name: Correct an invoice with a credit note
+definition: Lets the freelancer cancel or reduce an invoice already sent by issuing a credit note against
+  it.
+serves:
+- SCN-YWE8#2
+inputs:
+- name: correction
+  holds: the invoice, what is wrong and the amount to take off
+  from: freelancer
+- name: invoice
+  from: FUN-E4YR
+outputs:
+- name: credit note document
+  to:
+  - client
+- name: credit note
+  to:
+  - FUN-RR8H
+  - FUN-DQRF
+  - FUN-1J1Y

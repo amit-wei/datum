@@ -1,0 +1,15 @@
+id: SCN-W6W1
+status: draft
+name: A refund fails
+kind: failure
+trigger: A refund to a customer does not go through.
+steps:
+- n: 1
+  by: product
+  what: Alerts the bakery that the refund failed, and tells the customer it is delayed.
+- n: 2
+  by: user
+  what: The bakery repays the customer another way.
+outcome: The bakery knows whom it still has to repay.
+needs:
+- ELI-0EJN#2

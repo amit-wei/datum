@@ -1,0 +1,36 @@
+id: FUN-0K98
+status: draft
+name: Pay for an order online
+definition: Takes the customer's payment for the total of the order and tells them whether it went through.
+serves:
+- SCN-GJ80#7
+- SCN-CK0Y#5
+- SCN-4Y8S#2
+inputs:
+- name: payment details
+  from: customer
+- name: order for pickup
+  holds: products, amounts, total, the day, name and mobile number
+  from: FUN-NR3Q
+- name: order for delivery with its slot
+  from: FUN-TXKZ
+outputs:
+- name: payment receipt
+  to:
+  - customer
+- name: payment failure
+  holds: what went wrong, so the customer can try again
+  to:
+  - customer
+- name: paid pickup order
+  holds: products, amounts, total, the day, name and mobile number
+  to:
+  - FUN-JHPR
+- name: paid delivery order
+  holds: products, amounts, total, the day, name, mobile number, address and the slot picked
+  to:
+  - FUN-7876
+- name: payment
+  holds: what was paid and how
+  to:
+  - FUN-WQZF

@@ -1,0 +1,18 @@
+id: FUN-TF4C
+status: draft
+name: Show the log
+definition: Shows the operator the contacts logged, newest first, and lets them be searched by call sign.
+serves:
+- SCN-QYPQ#2
+inputs:
+- name: search
+  holds: a call sign or part of one
+  from: operator
+- name: logged contacts
+  from: FUN-K1WW
+- name: corrected log
+  from: FUN-1APT
+outputs:
+- name: log view
+  to:
+  - operator

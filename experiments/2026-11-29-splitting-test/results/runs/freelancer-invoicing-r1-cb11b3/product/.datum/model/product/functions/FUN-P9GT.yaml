@@ -1,0 +1,17 @@
+id: FUN-P9GT
+status: draft
+name: Send an invoice to the client
+definition: Produces the invoice as a document the client can read and sends it to the client.
+serves:
+- SCN-NWGF#3
+inputs:
+- name: invoice
+  from: FUN-E4YR
+outputs:
+- name: invoice document
+  to:
+  - client
+- name: invoice sent
+  to:
+  - FUN-1J1Y
+  - FUN-RR8H

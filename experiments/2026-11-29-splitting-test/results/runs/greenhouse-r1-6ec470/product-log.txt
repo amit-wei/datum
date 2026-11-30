@@ -1,0 +1,39 @@
+ea59526 2026-11-30 17:52:34 +0100 close functional analysis
+
+ .datum/model/product/steps.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+e19e0a7 2026-11-30 17:52:34 +0100 functional analysis of the product
+
+ .datum/model/product/analysis/ELI-TAJR.yaml  | 54 ++++++++++++++++++++++++++++
+ .datum/model/product/analysis/HAZ-3JRN.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-DDPQ.yaml  | 13 +++++++
+ .datum/model/product/analysis/HAZ-QEYB.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-RPCC.yaml  |  8 +++++
+ .datum/model/product/analysis/LOS-5D43.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-5T3P.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-S7DX.yaml  |  7 ++++
+ .datum/model/product/analysis/SCN-ANN8.yaml  | 28 +++++++++++++++
+ .datum/model/product/analysis/SCN-CYZS.yaml  | 15 ++++++++
+ .datum/model/product/analysis/SCN-FN4J.yaml  | 18 ++++++++++
+ .datum/model/product/analysis/SCN-HCZZ.yaml  | 25 +++++++++++++
+ .datum/model/product/analysis/SCN-HTBZ.yaml  | 18 ++++++++++
+ .datum/model/product/analysis/SCN-KZ0M.yaml  | 15 ++++++++
+ .datum/model/product/analysis/SCN-TT2W.yaml  | 21 +++++++++++
+ .datum/model/product/functions/FUN-05B8.yaml | 23 ++++++++++++
+ .datum/model/product/functions/FUN-0T69.yaml | 15 ++++++++
+ .datum/model/product/functions/FUN-24PJ.yaml | 23 ++++++++++++
+ .datum/model/product/functions/FUN-3K2D.yaml | 23 ++++++++++++
+ .datum/model/product/functions/FUN-563X.yaml | 15 ++++++++
+ .datum/model/product/functions/FUN-68TR.yaml | 14 ++++++++
+ .datum/model/product/functions/FUN-6K9W.yaml | 22 ++++++++++++
+ .datum/model/product/functions/FUN-744S.yaml | 24 +++++++++++++
+ .datum/model/product/functions/FUN-A2FC.yaml | 23 ++++++++++++
+ .datum/model/product/functions/FUN-B59M.yaml | 21 +++++++++++
+ .datum/model/product/functions/FUN-F1TK.yaml | 18 ++++++++++
+ .datum/model/product/functions/FUN-F3XK.yaml | 19 ++++++++++
+ .datum/model/product/functions/FUN-MYGC.yaml | 21 +++++++++++
+ .datum/model/product/functions/FUN-PCYS.yaml | 16 +++++++++
+ .datum/model/product/functions/FUN-X02B.yaml | 14 ++++++++
+ .datum/model/product/steps.yaml              |  2 ++
+ CLAUDE.md                                    |  1 +
+ 32 files changed, 548 insertions(+)

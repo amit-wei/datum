@@ -1,0 +1,22 @@
+id: FUN-0DPJ
+status: draft
+name: Read the radio's frequency and mode
+definition: Asks the radio what frequency and mode it is on and gives the answer, and tells when the radio
+  does not answer.
+serves:
+- SCN-CAFX#5
+- SCN-VC2R#3
+- SCN-2D30#1
+inputs:
+- name: radio's answer
+  holds: frequency and mode
+  from: radio
+outputs:
+- name: radio fault
+  holds: the radio did not answer
+  to:
+  - operator
+- name: frequency and mode
+  to:
+  - FUN-K1WW
+  - FUN-W891

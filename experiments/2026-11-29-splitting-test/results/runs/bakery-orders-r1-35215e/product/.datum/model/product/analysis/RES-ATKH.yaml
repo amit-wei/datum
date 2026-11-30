@@ -1,0 +1,181 @@
+id: RES-ATKH
+date: 2026-11-29
+question: How do known products or systems that do these functions divide them, and is any function, or the whole system, usually bought or reused as one thing?
+narrowed: |
+  A small sample, not a market survey: three shop platforms (Square Online, Shopify, WooCommerce),
+  two bakery or food pre-order products (Hotplate, Slerp), one modular commerce framework (Medusa)
+  and one hosted payment service (Stripe Checkout). Stacks, libraries and pricing left out.
+method: |
+  Raw curl fetches of these hosts were refused by the sandbox ("user denied"), so pages were read
+  with WebFetch. Stripe's .md pages came back as page text (VERIFIED). For the other pages WebFetch
+  returned an extract written by a small model; their quotes could not be checked against the raw
+  page, so they are labelled VERIFIED-secondary.
+findings:
+  - n: 1
+    claim: Medusa divides commerce into separate modules, among them Product, Cart, Order, Payment, Fulfillment, Inventory and Customer. The listing seen gave names, not what each one covers.
+    label: VERIFIED-secondary
+    source: {title: "Medusa docs, Commerce Modules", ref: "https://docs.medusajs.com/resources/commerce-modules"}
+    where: module list
+    read: model extract of the page
+    quote: "A Commerce Module provides features for a commerce domain within its service."
+  - n: 2
+    claim: Medusa's modules do not know each other's data; associations between them are made by links from outside, and a module can be replaced with a custom one.
+    label: VERIFIED-secondary
+    source: {title: "Medusa docs, Module Isolation", ref: "https://docs.medusajs.com/learn/fundamentals/modules/isolation"}
+    where: page body
+    read: model extract of the page
+    quote: "A module is unaware of any resources other than its own, such as services or data models."
+  - n: 3
+    claim: In Medusa the outside payment service sits behind a "Payment Module Provider" (Stripe and Adyen are named); the provider linked to a payment does its capture and refund. So taking and returning money are on one side of one boundary.
+    label: VERIFIED-secondary
+    source: {title: "Medusa docs, Payment Module Provider", ref: "https://docs.medusajs.com/resources/commerce-modules/payment/payment-provider"}
+    where: page body
+    read: model extract of the page
+    quote: "handles its payment processing, such as to capture or refund payment."
+  - n: 4
+    claim: Stripe's hosted Checkout is a payment page the provider runs. It collects and validates the card and has PCI compliance built in. The shop's application still creates the session with the order lines or amounts and is told the result by an event, on which it fulfils the order.
+    label: VERIFIED
+    source: {title: "Stripe docs, How Checkout works (hosted page)", ref: "https://docs.stripe.com/payments/checkout/how-checkout-works.md?payment-ui=stripe-hosted"}
+    where: Checkout lifecycle; Features table
+    read: full page
+    quote: '"The `Checkout Session` provides a URL that redirects customers to a Stripe-hosted payment page." / "Checkout displays a payment form to collect customer payment information, validates cards, handles errors, and so on."'
+  - n: 5
+    claim: Turning a payment into an accepted order stays the shop's job. It cannot rest on the customer coming back to the shop's page; Stripe requires webhooks for reliable confirmation (for automatic fulfilment), and the fulfilment step must cope with repeated or concurrent calls and act once. Manual fulfilment from the dashboard is offered for low volume.
+    label: VERIFIED
+    source: {title: "Stripe docs, Fulfill orders", ref: "https://docs.stripe.com/checkout/fulfillment.md?ui=full-page"}
+    where: Webhooks are required; Create a fulfillment function
+    read: full page
+    quote: '"You can''t rely on triggering fulfillment only from your Checkout landing page, because your customers aren''t guaranteed to visit that page." / "Perform fulfillment only once per payment."'
+  - n: 6
+    claim: A Stripe Checkout Session lasts 24 hours by default (settable from 30 minutes to 24 hours), and an expiry event is offered for releasing what was held when the customer does not pay.
+    label: VERIFIED
+    source: {title: "Stripe docs, How Checkout works (hosted page)", ref: "https://docs.stripe.com/payments/checkout/how-checkout-works.md?payment-ui=stripe-hosted"}
+    where: Expiration; Complete a transaction
+    read: full page
+    quote: "Process the checkout.session.expired event to return items to your inventory or send users a cart abandonment email"
+  - n: 7
+    claim: With Stripe a refund can be made by API or by hand in the provider's dashboard, goes only to the original payment method, can wait for balance or fail (the shop must then repay another way), and the shop must build its own notices about refund state. Stripe emails the customer about a refund only under stated conditions.
+    label: VERIFIED
+    source: {title: "Stripe docs, Refund and cancel payments", ref: "https://docs.stripe.com/refunds.md"}
+    where: Issue refunds; Refund destinations; Handle failed refunds; Refund events
+    read: full page
+    quote: '"Refunds can only be sent back to the original payment method used in a charge." / "You must also build internal logic for notifying customers or your team about the state of the refund process."'
+  - n: 8
+    claim: Square Online sets pickup and delivery timing as part of its own online ordering. It offers scheduling days ahead, a cap on orders per 15-minute window for pickup and for delivery, and delivery by the seller's own couriers. The pages seen showed no owner-defined slots of other lengths.
+    label: VERIFIED-secondary
+    source: {title: "Square help, Set up delivery options / pickup options for your online ordering profile", ref: "https://squareup.com/help/us/en/article/8609-set-up-delivery-options-for-your-online-ordering-profile (and .../8608-set-up-pickup-options-for-your-online-ordering-profile)"}
+    where: delivery timing and fulfilment method; pickup timing
+    read: model extracts of both pages
+    quote: '"the number of orders that can be picked up for delivery in a 15-minute window" / "use your own couriers or staff"'
+  - n: 9
+    claim: A community search summary says Square has no way for the seller to offer own fixed slots (for example 10:00 to 13:00) with a cap; a workaround is to sell slots as items. These are old forum posts, not Square documentation.
+    label: VERIFIED-secondary
+    source: {title: "Square Community threads on delivery slots", ref: "https://community.squareup.com/t5/Payments-Troubleshooting/Delivery-slots/m-p/212242"}
+    where: replies
+    read: search summary only
+    quote: "this will allow you to control how many orders you will deliver in a time window"
+  - n: 10
+    claim: In Square, marking an item sold out is part of the item catalogue; it hides the item from checkout, can reset itself at a set time, and the item stays orderable for later pickup or delivery dates.
+    label: VERIFIED-secondary
+    source: {title: "Square help, Mark items and modifiers as sold out", ref: "https://squareup.com/help/us/en/article/8430-mark-items-and-modifiers-as-sold-out"}
+    where: page body
+    read: model extract of the page
+    quote: "remains orderable for future pickup or delivery dates on your ordering profile."
+  - n: 11
+    claim: Square sends the customer an email and a text when an online order is marked ready, as settings of the same product.
+    label: VERIFIED-secondary
+    source: {title: "Square help, customer email and text alerts", ref: "https://squareup.com/help/us/en/article/6889-customize-store-emails-with-square-online-store"}
+    where: email and text settings
+    read: model extract of the page
+    quote: "Email customer when their order is ready or shipped."
+  - n: 12
+    claim: In Square, cancellation and refund are done by the seller in order management, with the refund offered after cancelling; the extract described no customer self-cancellation.
+    label: VERIFIED-secondary
+    source: {title: "Square help, Cancel and refund orders", ref: "https://squareup.com/help/us/en/article/8323-cancel-and-refund-orders-with-square"}
+    where: page body
+    read: model extract of the page
+    quote: "cancel and refund an order if the item(s) are not in stock."
+  - n: 13
+    claim: Shopify lets customers ask, from their side, to cancel items not yet shipped, if the merchant turns it on. It is a request; per the search summary of Shopify's help, the merchant reviews it. When the merchant cancels, a full refund to the original method is the default, and it can be put off.
+    label: VERIFIED-secondary
+    source: {title: "Shopify Help, Canceling orders", ref: "https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders"}
+    where: self-serve cancellation; refund options
+    read: model extract of the page, and a search summary
+    quote: "To let customers request to cancel unfulfilled items themselves before an order ships."
+  - n: 14
+    claim: In Shopify, marking an order ready for pickup sends the customer a ready email. The pickup page extract showed a processing time, not customer-chosen slots.
+    label: VERIFIED-secondary
+    source: {title: "Shopify Help, Pickup in store", ref: "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/pickup-in-store"}
+    where: ready for pickup; expected pickup date
+    read: model extract of the page
+    quote: "When you mark an order as ready for pickup, a Ready for pickup notification email is sent to your customer."
+  - n: 15
+    claim: Shopify's local delivery page extract showed delivery zones and instructions but no time slots or per-slot capacity. Search results show third-party apps adding them. This is not proof that core Shopify lacks them.
+    label: VERIFIED-secondary
+    source: {title: "Shopify Help, Local delivery; third-party app help (Onfleet Shopify Order Timeslot)", ref: "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/local-delivery ; https://support.onfleet.com/hc/en-us/articles/41358877668116-Shopify-Order-Timeslot"}
+    where: local delivery page; app setup article
+    read: model extract; search summary for the app
+    quote: "within a set distance from your location, or for certain postal codes."
+  - n: 16
+    claim: For WooCommerce, delivery and pickup dates, time frames and a maximum number of orders per frame come as a separate extension added to the checkout. The extract did not say whether cancelling an order frees its place.
+    label: VERIFIED-secondary
+    source: {title: "WooCommerce docs, Order Delivery for WooCommerce", ref: "https://woocommerce.com/document/woocommerce-order-delivery/"}
+    where: overview; time frames
+    read: model extract of the page
+    quote: "Set a maximum number of orders allowed for the time frame. Once the limit is reached, the time frame will no longer be available."
+  - n: 17
+    claim: WooCommerce's order statuses, as extracted, include Cancelled and Refunded but no "ready" status; a manual refund can mark an order Refunded without money being returned.
+    label: VERIFIED-secondary
+    source: {title: "WooCommerce docs, Order statuses", ref: "https://woocommerce.com/document/managing-orders/order-statuses/"}
+    where: status list
+    read: model extract of the page
+    quote: "The order was cancelled by an admin or the customer."
+  - n: 18
+    claim: Hotplate is a whole pre-order product for food sellers, with a storefront, stock limits with sold-out waitlist, pickup windows, card and other payments, texts to customers and generated prep lists. The product page extract mentioned pickup only, and neither delivery nor refunds.
+    label: VERIFIED-secondary
+    source: {title: "Hotplate, product page", ref: "https://hotplate.com/product"}
+    where: feature sections and FAQ
+    read: model extract of the page
+    quote: '"Choose when orders open, set pickup windows, control inventory." / "Auto generated prep lists and order tickets for every drop."'
+  - n: 19
+    claim: Slerp is a vendor-sold ordering product aimed at bakeries, with pre-orders, same-day orders, click and collect, delivery and production sheets. The extract showed no slot capacity or allergen feature.
+    label: VERIFIED-secondary
+    source: {title: "Slerp, Bakery online ordering system", ref: "https://www.slerp.com/sectors/bakery-ordering-system/"}
+    where: features and FAQ
+    read: model extract of the vendor's page
+    quote: "Production sheets, packing slips and labels, generated automatically for online and wholesale orders."
+  - n: 20
+    claim: Across this sample, whole products carry catalogue, ordering, order handling and ready notices together; card entry and money movement can be handed to a payment service; slots with a capacity are where the products differ most (built in with a fixed window, an add-on, or pickup only). A customer cancelling until the order is ready, with the slot freed and the refund following, was not shown by any source read as one ready-made behaviour; third-party WooCommerce cancel extensions with automatic refund appear in search results, but their cut-off and slot release were not checked.
+    label: INFERRED
+    source: {title: "Reasoning over findings 1-19", ref: "this record"}
+    where: findings 1-19
+    read: not applicable
+    quote: ""
+  - n: 21
+    claim: To keep a change of payment provider local, the provider-specific parts (starting a payment, learning its result, refunding, handling failure) would sit behind one boundary, and the order would keep which provider took each payment, since a Stripe refund goes back through the original charge and old orders may need the old provider.
+    label: INFERRED
+    source: {title: "Reasoning over findings 3, 4, 5, 7", ref: "this record"}
+    where: findings 3, 4, 5, 7
+    read: not applicable
+    quote: ""
+not_found: |
+  - Allergens: no source read showed how any product handles them (one bakery search returned nothing).
+  - Customer data not shared with others: no platform's data terms were read; this is open for any bought whole product.
+  - Phone and older customers, including orders entered by staff: not researched (not among the functions listed).
+  - Adding coffee and drinks later: not researched.
+  - https://woocommerce.com/products/woocommerce-delivery-slots/ and
+    https://woocommerce.com/document/woocommerce-payment-gateway-api/ returned 404.
+  - Square article 7228 (limit online orders), as fetched, described no per-window cap; finding 8 rests on 8608 and 8609.
+conclusion: |
+  Division: a modular framework separates Product, Cart, Order, Payment, Fulfilment (and others),
+  with payment providers behind the Payment part (1-3). Shop platforms and pre-order products offer
+  most of the listed functions as one whole (8-14, 18, 19).
+  Reused as one thing: card payment can be a hosted service that also moves refunds; the shop still
+  starts the payment, confirms the order from the provider's event, decides on cancellation and
+  refund, and handles failed refunds and notices (4-7). The whole system can be bought, but slots
+  with capacity vary (8, 9, 15, 16, 18) and the cancel-until-ready chain was not shown ready-made
+  (20, INFERRED). Fit to this bakery's rules is not verified for any product, and most platform
+  findings are VERIFIED-secondary.
+  Left open for the builder: buy a whole shop or pre-order product (and accept its slot,
+  cancellation and data rules, after checking them), or build the ordering and use a hosted payment
+  service; the sources do not choose.

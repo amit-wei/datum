@@ -1,0 +1,26 @@
+id: ELI-VBJZ
+date: '2026-11-29'
+entries:
+- n: 1
+  question: What would selling coffee and drinks involve?
+  answer: 'No preference, you decide. (Agent''s choice, an assumption: drinks are ordered like any other
+    product. If they need choices per order, such as size or milk, the basket and orders change too.)'
+- n: 2
+  question: How should customers hear that an order is confirmed or ready, and might that change?
+  answer: 'No preference, you decide. (Agent''s choice: no change of method is planned for, so messages stay
+    with orders. The method itself is left to synthesis.)'
+- n: 3
+  question: Besides days, times and number of deliveries, might the rules for what fits in a slot change?
+  answer: 'No preference, you decide. (Agent''s choice: each slot takes a number of deliveries, as FUN-NK0B
+    says. No other rule is planned for.)'
+- n: 4
+  question: Keep open buying one ready-made shop for everything? Is there a service you want to keep?
+  answer: 'No preference, you decide. (Agent''s choice: split the product. A service may still be bought for
+    a child. No existing service was named.)'
+- n: 5
+  question: Should every order take a name and mobile number?
+  answer: 'No preference, you decide. (Agent''s choice: yes, for pickup and delivery. FUN-NR3Q.)'
+- n: 6
+  question: Should a delivery slot be held only for a time while the customer pays?
+  answer: 'No preference, you decide. (Agent''s choice: yes, freed if the order is not paid in time. FUN-TXKZ,
+    FUN-NK0B, SCN-4Y8S. The time limit is TBD, for the requirements step.)'

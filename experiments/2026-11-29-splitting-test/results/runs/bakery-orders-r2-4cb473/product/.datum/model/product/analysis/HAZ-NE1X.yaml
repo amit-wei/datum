@@ -1,0 +1,11 @@
+id: HAZ-NE1X
+status: draft
+statement: The part has accepted more deliveries for a slot than it takes.
+losses:
+- LOS-6N98
+arises_from:
+- FUN-TXKZ
+- FUN-JR2A
+- FUN-0K98
+- FUN-JHPR
+- FUN-NK0B

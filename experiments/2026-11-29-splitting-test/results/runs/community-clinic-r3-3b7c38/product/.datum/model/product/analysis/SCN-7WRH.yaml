@@ -1,0 +1,18 @@
+id: SCN-7WRH
+status: draft
+name: A caller asks the opening hours
+kind: variation
+trigger: A caller wants to know when the clinic is open.
+steps:
+- n: 1
+  by: product
+  what: Works out the question.
+- n: 2
+  by: product
+  what: Tells the caller the opening hours.
+- n: 3
+  by: product
+  what: Keeps a record.
+outcome: The caller knows the hours.
+needs:
+- ELI-10G8#3

@@ -1,0 +1,29 @@
+id: FUN-NK0B
+status: draft
+name: Set the delivery slots
+definition: Lets the bakery say on which days and at which times deliveries can be made and how many each
+  slot takes.
+serves:
+- SCN-0XF1#4
+inputs:
+- name: slots offered
+  holds: days, times and how many deliveries each takes
+  from: bakery staff
+- name: slot held
+  from: FUN-TXKZ
+- name: slot taken
+  from: FUN-7876
+- name: slot freed
+  from: FUN-549N
+- name: unpaid slot freed
+  from: FUN-M6B6
+outputs:
+- name: standing holds
+  holds: which orders still hold a place in which slot
+  to:
+  - FUN-7876
+- name: free slots
+  holds: the slots with room, where a held or taken place is not room
+  to:
+  - FUN-TXKZ
+  - FUN-7876

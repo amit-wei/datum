@@ -1,0 +1,18 @@
+id: SCN-2D30
+status: draft
+name: The radio does not answer
+kind: failure
+trigger: The radio gives no answer to the logger.
+steps:
+- n: 1
+  by: product
+  what: Tells the operator the radio did not answer.
+- n: 2
+  by: user
+  what: Types the frequency by hand and carries on logging.
+- n: 3
+  by: product
+  what: Records the contact.
+outcome: Logging carries on.
+needs:
+- ELI-SQZB#9

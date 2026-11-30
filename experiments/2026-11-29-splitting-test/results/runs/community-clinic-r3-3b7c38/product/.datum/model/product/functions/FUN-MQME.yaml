@@ -1,0 +1,18 @@
+id: FUN-MQME
+status: draft
+name: Answer an opening-hours question
+definition: Tells the caller when the clinic is open.
+serves:
+- SCN-7WRH#2
+inputs:
+- name: opening hours
+  from: FUN-SV7W
+- name: caller wants the hours
+  from: FUN-KD8M
+outputs:
+- name: opening hours answer
+  to:
+  - caller
+- name: hours answered
+  to:
+  - FUN-YFF3

@@ -1,0 +1,9 @@
+{
+  "run": "community-clinic-r3-3b7c38",
+  "status": "failed: You've hit your 5-hour limit \u00b7 resets 11:20pm (Europe/Berlin) \u00b7 out of usage credits",
+  "replies": 0,
+  "session": "cfaf073f-3398-4cf6-a90e-bb1009564a62",
+  "cost_usd": 0.0,
+  "seconds": 3,
+  "date": "2026-11-29"
+}

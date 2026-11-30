@@ -1,0 +1,34 @@
+id: ELI-W9ZB
+date: '2026-11-30'
+entries:
+- n: 1
+  question: Do you expect to replace or add kinds of sensors or equipment, such as a heater, another
+    vent opener or a separate watering unit, or to add beds or pumps? (Proposed - no new kinds, no
+    planned additions.)
+  answer: No preference, you decide.
+- n: 2
+  question: Do you expect the way alerts reach your phone to change, and do you care which way it is?
+    (Proposed - you only care that they arrive, and do not plan to change it.)
+  answer: No preference, you decide.
+- n: 3
+  question: Do you expect to want more than simple rules and timed watering later? (Proposed - no.)
+  answer: No preference, you decide.
+- n: 4
+  question: Do you expect what is kept, or how you view it, to change much? (Proposed - no.)
+  answer: No preference, you decide.
+- n: 5
+  question: Is the picture of the product right, including that it shows current conditions?
+  answer: >-
+    The builder replied with this restatement, with no separate yes to the agent's picture. "Your
+    picture: One computer in the greenhouse reads temperature, humidity and soil moisture and drives
+    the vent motors and water pumps (ELI-TAJR#2). I set the rules and schedules myself (ELI-TAJR#3),
+    and it must carry on with the rules when the network is gone (ELI-TAJR#9). I want to look at
+    temperature, humidity and soil moisture over the past weeks, and when the vents and pumps acted
+    (ELI-TAJR#7). My phone should be alerted when a reading is too high or too low, using limits I
+    set, and when a sensor goes quiet (ELI-TAJR#8, ELI-TAJR#6). Only I use it, and my partner when
+    I'm away (ELI-TAJR#4). I'll set it up once and don't want to touch it afterwards apart from
+    rules and schedules (ELI-TAJR#11). On showing current conditions: No preference, you decide."
+- n: 6
+  question: How should the two gaps (alerts without wifi, conflicting pump commands) be handled,
+    including taking them to the requirements step?
+  answer: Not now.

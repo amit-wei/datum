@@ -1,0 +1,13 @@
+id: FUN-K0WA
+status: draft
+name: Tell the customer the order is ready
+definition: Tells the customer that their order is ready for collection or is out for delivery.
+serves:
+- SCN-8GJ8#4
+inputs:
+- name: order marked ready
+  from: FUN-Q5GE
+outputs:
+- name: ready notice
+  to:
+  - customer

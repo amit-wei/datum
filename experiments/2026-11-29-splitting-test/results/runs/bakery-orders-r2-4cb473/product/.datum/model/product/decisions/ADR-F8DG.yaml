@@ -1,0 +1,55 @@
+id: ADR-F8DG
+status: proposed
+decision: >-
+  The product splits into four children: catalogue (PRT-FWR5), orders (PRT-Q54K), delivery slots
+  (PRT-JVGX) and payments (PRT-EK4B).
+reason: >-
+  Payments passes the change test: the builder may switch payment provider (ELI-ABJA#12), which touches
+  paying and refunding (FUN-0K98, FUN-WQZF). Orders shares FUN-0K98: it supplies what is to be paid and turns the
+  result into a paid order, so that synthesis can keep the provider inside payments. Delivery slots passes the model test: held, free and taken describe a slot's capacity and
+  mean nothing in the rest of the product, where an order only has a slot. Orders passes the model test:
+  confirmed and ready are states of an order; payments' concern is only the money
+  to take or return.
+  Catalogue passes the model test: withdrawn and sold out today describe an offer; a basket only holds
+  chosen products, amounts and a total. The builder left the cut to us (ELI-FDC6#1-4), so no future change
+  is assumed beyond those stated in ELI-ABJA#12. How drinks would be sold is not known. If they need
+  choices such as size or milk, orders may have to change along with the catalogue, so the catalogue is
+  not claimed to contain that change. Splitting does not settle build or buy. Vendor documents suggest
+  shop platforms cover much of this flow (RES-ZV0T, partly inferred); synthesis decides, and if one
+  product is chosen for several children this cut is to be looked at again. RES-ZV0T also infers that
+  separate slot, payment and order parts put both must-never losses (LOS-RND9, LOS-6N98) on the joins
+  between them. This cut accepts that, and synthesis has to specify those joins. The slot hold (ELI-FDC6#4) is such a join: slots must learn from
+  payment that one is under way or failed, and payment must learn that a hold has ended (FUN-JR2A,
+  FUN-0K98). Open (TBD, no issue raised yet), for the requirements step: the time limits for a slot hold
+  and an unfinished payment; what happens when the payment service gives no result and the payment's true
+  state cannot be learned (until then it must not be assumed failed); what happens when expiry and the
+  customer's payment happen at the same moment (untested, RES-RMF4); and a slot capacity lowered below
+  the deliveries already accepted or held (HAZ-NE1X). Ending an unfinished payment and asking for its
+  state are documented for Stripe Checkout, not confirmed for every provider (RES-RMF4), so this limits
+  which provider can be chosen.
+alternatives:
+- option: Stop, and build or buy the product as one thing
+  why_not: >-
+    Candidates pass the tests, so the stop rule is not met. Buying stays open to synthesis (RES-ZV0T).
+- option: One child for orders, delivery slots and payments, with the catalogue apart
+  why_not: >-
+    It keeps the joins inside one part, but spreads the payment provider decision into it and mixes slot
+    capacity with order states.
+- option: A child for messages to the customer
+  why_not: >-
+    No change in how customers are told is known (ELI-FDC6#3), and the functions show no model of its own
+    for messages. FUN-K0WA stays with orders.
+- option: A child for the basket and checkout
+  why_not: >-
+    A step in the processing of an order. No open choice or separate vocabulary tells it apart.
+- option: Separate customer and bakery sides
+  why_not: A cut by user; both sides work on the same catalogue, orders and slots.
+- option: A child for customers' names, addresses and phone numbers
+  why_not: >-
+    No likely change or separate vocabulary. Keeping them private (HAZ-3FQ2) calls for requirements.
+- option: Website, server and database
+  why_not: A cut by technology; units are for synthesis.
+drivers: [FUN-QXVN, FUN-BN3K, FUN-2XJK, FUN-NR3Q, FUN-TXKZ, FUN-NK0B, FUN-JR2A, FUN-0K98, FUN-JHPR,
+  FUN-Q5GE, FUN-PEWC, FUN-B74H, FUN-549N, FUN-K0WA, FUN-WQZF, ELI-ABJA#5, ELI-ABJA#12, ELI-FDC6#1, ELI-FDC6#2,
+  ELI-FDC6#3, ELI-FDC6#4]
+evidence: [RES-ZV0T, RES-RMF4]

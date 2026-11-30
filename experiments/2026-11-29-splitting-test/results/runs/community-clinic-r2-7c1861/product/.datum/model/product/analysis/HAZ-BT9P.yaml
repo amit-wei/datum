@@ -1,0 +1,8 @@
+id: HAZ-BT9P
+status: draft
+statement: The part keeps a caller with the assistant when a person is needed.
+losses:
+- LOS-DVBC
+arises_from:
+- FUN-XGTJ
+- FUN-KD8M

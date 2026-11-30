@@ -1,0 +1,31 @@
+id: FUN-AJJB
+status: draft
+name: Cancel an appointment
+definition: Cancels a patient's appointment and frees the time.
+serves:
+- SCN-E5B3#4
+- SCN-4CQ7#6
+inputs:
+- name: cancel request
+  holds: the appointment
+  from: front desk
+- name: booked appointment
+  from: FUN-7KK1
+- name: moved appointment
+  from: FUN-XF2P
+- name: reply meaning
+  holds: confirmed or cancelled
+  from: FUN-ZP3P
+- name: cancel request
+  from: FUN-0WMH
+outputs:
+- name: cancel confirmation
+  holds: the patient's name and the appointment; no other record details or notes
+  to:
+  - front desk
+- name: cancelled appointment
+  to:
+  - FUN-N4JA
+  - FUN-K055
+  - FUN-MCY3
+  - FUN-GPQV

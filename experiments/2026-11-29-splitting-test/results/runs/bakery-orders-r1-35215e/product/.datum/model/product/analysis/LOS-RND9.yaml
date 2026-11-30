@@ -1,0 +1,7 @@
+id: LOS-RND9
+status: draft
+statement: A customer pays for an order that never reaches the bakery.
+to:
+- user
+from:
+- ELI-ABJA#5

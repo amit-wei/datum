@@ -1,0 +1,9 @@
+id: HAZ-3JRN
+status: draft
+statement: The part leaves a pump running after it should stop.
+losses:
+- LOS-5T3P
+arises_from:
+- FUN-6K9W
+- FUN-0T69
+- FUN-744S

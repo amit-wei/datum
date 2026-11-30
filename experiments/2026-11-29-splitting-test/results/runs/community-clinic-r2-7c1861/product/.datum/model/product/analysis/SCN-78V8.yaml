@@ -1,0 +1,29 @@
+id: SCN-78V8
+status: draft
+name: Set the clinic's hours and review the work
+kind: main
+trigger: The clinic manager manages the clinic.
+steps:
+- n: 1
+  by: user
+  what: Gives clinicians' working hours.
+- n: 2
+  by: product
+  what: Takes them.
+- n: 3
+  by: user
+  what: Gives the opening hours.
+- n: 4
+  by: product
+  what: Takes them.
+- n: 5
+  by: product
+  what: Shows who opened a patient's record.
+- n: 6
+  by: product
+  what: Shows the calls and what happened.
+outcome: The clinic's hours are right and the manager can check on records and calls.
+needs:
+- ELI-10G8#5
+- ELI-10G8#11
+- ELI-PVHT#2

@@ -1,0 +1,11 @@
+id: ELI-0EJN
+date: '2026-11-29'
+entries:
+- n: 1
+  question: 'What if payment succeeds after the slot hold has run out? Proposed: confirm the order if the slot still has room; if it is full, refund the payment and tell the customer.'
+  answer: No preference, you decide.
+  need: true
+- n: 2
+  question: 'What if a refund fails? Proposed: alert the bakery so it can repay the customer another way, and tell the customer the refund is delayed.'
+  answer: No preference, you decide.
+  need: true

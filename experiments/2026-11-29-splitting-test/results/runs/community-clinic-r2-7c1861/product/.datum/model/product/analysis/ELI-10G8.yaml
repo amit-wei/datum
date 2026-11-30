@@ -1,0 +1,72 @@
+id: ELI-10G8
+date: "2026-11-29"
+entries:
+- n: 1
+  question: What is the clinic and what are you trying to improve?
+  answer: A small community clinic with a handful of clinicians. The front desk is swamped with calls,
+    patients miss appointments, and claims go out late and get lost.
+  need: true
+- n: 2
+  question: Who uses it?
+  answer: The front desk staff, the clinicians, me as clinic manager, and patients, who only meet it by
+    text and by phone. Many patients are older and some do not speak the local language well.
+  need: true
+  constraint: true
+- n: 3
+  question: What do you want to happen when a patient calls?
+  answer: An assistant answers, finds out who they are, and can book, move or cancel an appointment and
+    tell them our opening hours. If they ask for a person, or it cannot help, it hands them to the front
+    desk with a note of what they wanted.
+  need: true
+- n: 4
+  question: What is the worst thing the phone assistant could do?
+  answer: Tell someone else's details to a caller, or book the wrong person, or keep a patient from reaching
+    a human when they need one, for example in an emergency.
+  loss: true
+- n: 5
+  question: What must never happen with patient records?
+  answer: They must never be seen by someone with no reason, or lost. I want to be able to see who opened
+    a record.
+  loss: true
+- n: 6
+  question: How do you want reminders to work?
+  answer: A text before the appointment, and the patient can reply to confirm or cancel. A patient who
+    does not want texts must not get them.
+  need: true
+- n: 7
+  question: What about clinicians' notes?
+  answer: Written by the clinician after a visit. They must not be quietly altered; a correction is added,
+    the original stays.
+  need: true
+- n: 8
+  question: How do claims work today?
+  answer: We bill several insurers, and each claim comes from what was done at the visit. I want claims
+    prepared from the visit, sent when the front desk agrees, and a list of those rejected or waiting
+    too long.
+  need: true
+- n: 9
+  question: Where does it run, and who has what?
+  answer: The front desk and clinicians use the clinic's computers. The assistant takes calls on our existing
+    phone number.
+  constraint: true
+- n: 10
+  question: Which rules apply?
+  answer: Patient health data is covered by the national health privacy law, and the insurers have their
+    own claim rules. Patients' consent for texts is needed.
+  constraint: true
+- n: 11
+  question: Who sets it up and keeps it going?
+  answer: I will, with help from an outside IT firm for the first setup. After that I need to change hours
+    and clinician times myself.
+  constraint: true
+- n: 12
+  question: Will it stay the same?
+  answer: 'We may change which insurers we bill; two are renegotiating. And the phone assistant is a trial:
+    if patients dislike it, we may drop it and keep the rest.'
+  need: true
+  out_of_scope: A need to change parts later, with no user journey; the splitting decision acts on it.
+- n: 13
+  question: Do patients need to see their own records?
+  answer: Not now. If a patient asks, the front desk handles it by hand.
+  need: true
+  out_of_scope: Not now; the front desk handles such a request by hand.

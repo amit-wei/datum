@@ -1,0 +1,17 @@
+id: FUN-E7Z0
+status: draft
+name: Set a patient's reminder preferences
+definition: Lets the front desk or the patient say whether reminders are wanted and on which phone number.
+serves:
+- SCN-4CQ7#2
+inputs:
+- name: reminder preference
+  holds: wanted or not, and the number
+  from: front desk
+- name: reminder preference from the patient
+  holds: wanted or not, and the number
+  from: patient
+outputs:
+- name: reminder preference
+  to:
+  - FUN-MCY3

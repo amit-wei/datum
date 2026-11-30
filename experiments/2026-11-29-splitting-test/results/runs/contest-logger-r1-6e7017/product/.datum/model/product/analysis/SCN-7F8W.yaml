@@ -1,0 +1,15 @@
+id: SCN-7F8W
+status: draft
+name: Send in the log
+kind: main
+trigger: The contest is over.
+steps:
+- n: 1
+  by: product
+  what: Writes the log in the contest's format with the entry details.
+- n: 2
+  by: user
+  what: Sends the file to the organisers.
+outcome: The organisers receive a file they accept.
+needs:
+- ELI-SQZB#8

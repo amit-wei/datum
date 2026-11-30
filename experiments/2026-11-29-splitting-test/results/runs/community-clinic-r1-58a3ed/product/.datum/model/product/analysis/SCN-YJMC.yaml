@@ -1,0 +1,28 @@
+id: SCN-YJMC
+status: draft
+name: Register a patient and book at the desk
+kind: main
+trigger: A new patient comes to the front desk.
+steps:
+- n: 1
+  by: user
+  what: Gives their details.
+- n: 2
+  by: product
+  what: Opens the patient record.
+- n: 3
+  by: product
+  what: Offers free times.
+- n: 4
+  by: user
+  what: Chooses a time.
+- n: 5
+  by: product
+  what: Books the appointment.
+- n: 6
+  by: product
+  what: Shows the day's appointments to staff.
+outcome: The patient is registered and booked.
+needs:
+- ELI-10G8#1
+- ELI-10G8#2

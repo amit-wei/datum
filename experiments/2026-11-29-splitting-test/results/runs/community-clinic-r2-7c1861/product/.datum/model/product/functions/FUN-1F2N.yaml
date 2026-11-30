@@ -1,0 +1,14 @@
+id: FUN-1F2N
+status: draft
+name: Set the clinicians' working hours
+definition: Lets the clinic manager say when each clinician sees patients, including days off.
+serves:
+- SCN-78V8#2
+inputs:
+- name: working hours
+  holds: the clinician, the days and the times
+  from: clinic manager
+outputs:
+- name: working hours
+  to:
+  - FUN-N4JA

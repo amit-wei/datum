@@ -1,0 +1,14 @@
+id: FUN-RVW9
+status: draft
+name: Set a client's hourly rate
+definition: Lets the freelancer say what an hour of work costs for a client.
+serves:
+- SCN-CNXH#4
+inputs:
+- name: hourly rate
+  holds: the client and the rate
+  from: freelancer
+outputs:
+- name: hourly rate
+  to:
+  - FUN-E4YR

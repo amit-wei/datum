@@ -1,0 +1,17 @@
+id: FUN-010P
+status: draft
+name: Show the calls to the clinic manager
+definition: Shows the clinic manager the calls that were taken, what happened in each, and which went
+  to staff.
+serves:
+- SCN-78V8#6
+inputs:
+- name: period to look at
+  from: clinic manager
+- name: call record
+  from: FUN-YFF3
+outputs:
+- name: call review
+  holds: for each call the caller's name if identified, what was wanted and done and whether it went to staff; no other record details or notes
+  to:
+  - clinic manager

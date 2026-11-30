@@ -1,0 +1,22 @@
+id: FUN-V9GC
+status: draft
+name: Warn of a duplicate contact
+definition: Tells the operator, as the call sign is entered, when the same station was already worked
+  on the same band and mode in this contest.
+serves:
+- SCN-CR4P#2
+inputs:
+- name: call sign being entered
+  holds: what the operator has typed so far
+  from: operator
+- name: contest rules
+  from: FUN-H3FM
+- name: logged contacts
+  from: FUN-K1WW
+- name: corrected log
+  from: FUN-1APT
+outputs:
+- name: duplicate warning
+  holds: the earlier contact
+  to:
+  - operator

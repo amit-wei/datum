@@ -1,0 +1,14 @@
+id: FUN-DW24
+status: draft
+name: Set the radio's frequency
+definition: Sends the frequency the operator wants to the radio.
+serves:
+- SCN-VC2R#2
+inputs:
+- name: frequency wanted
+  holds: a frequency, and a mode if wished
+  from: operator
+outputs:
+- name: frequency command
+  to:
+  - radio

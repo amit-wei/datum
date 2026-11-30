@@ -1,0 +1,16 @@
+id: FUN-QXVN
+status: draft
+name: Maintain the catalogue
+definition: Lets the bakery add, change, price and withdraw the products it sells, with a description
+  and a picture, and mark what is sold out today.
+serves:
+- SCN-0XF1#2
+inputs:
+- name: change to the catalogue
+  holds: product, description, price, picture, availability
+  from: bakery staff
+outputs:
+- name: catalogue
+  to:
+  - FUN-BN3K
+  - FUN-2XJK

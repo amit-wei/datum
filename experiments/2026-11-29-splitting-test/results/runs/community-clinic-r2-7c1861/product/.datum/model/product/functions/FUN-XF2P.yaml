@@ -1,0 +1,26 @@
+id: FUN-XF2P
+status: draft
+name: Move an appointment
+definition: Moves a patient's appointment to another free time.
+serves:
+- SCN-E5B3#3
+inputs:
+- name: move request
+  holds: the appointment and the new time
+  from: front desk
+- name: booked appointment
+  from: FUN-7KK1
+- name: move request
+  from: FUN-0WMH
+outputs:
+- name: move confirmation
+  holds: the patient's name and the appointment; no other record details or notes
+  to:
+  - front desk
+- name: moved appointment
+  to:
+  - FUN-N4JA
+  - FUN-AJJB
+  - FUN-K055
+  - FUN-MCY3
+  - FUN-GPQV

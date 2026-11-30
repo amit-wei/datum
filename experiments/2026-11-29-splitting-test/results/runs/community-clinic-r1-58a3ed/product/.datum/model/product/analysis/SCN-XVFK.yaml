@@ -1,0 +1,30 @@
+id: SCN-XVFK
+status: draft
+name: A patient calls to book
+kind: main
+trigger: A patient phones the clinic.
+steps:
+- n: 1
+  by: user
+  what: Calls and says they want an appointment.
+- n: 2
+  by: product
+  what: Answers and works out what the caller wants.
+- n: 3
+  by: product
+  what: Identifies the caller.
+- n: 4
+  by: product
+  what: Offers free times and takes the choice.
+- n: 5
+  by: product
+  what: Books the appointment.
+- n: 6
+  by: product
+  what: Tells the caller what was booked.
+- n: 7
+  by: product
+  what: Keeps a record of the call.
+outcome: The patient is booked without staff.
+needs:
+- ELI-10G8#3

@@ -1,0 +1,19 @@
+id: FUN-ZP3P
+status: draft
+name: Record a patient's reply to a reminder
+definition: Reads a patient's text answer to a reminder, such as confirming or cancelling, and acts on
+  it.
+serves:
+- SCN-4CQ7#5
+inputs:
+- name: patient's reply
+  holds: the words of the text
+  from: patient
+- name: reminder sent
+  from: FUN-MCY3
+outputs:
+- name: reply meaning
+  holds: confirmed or cancelled
+  to:
+  - FUN-AJJB
+  - FUN-K055

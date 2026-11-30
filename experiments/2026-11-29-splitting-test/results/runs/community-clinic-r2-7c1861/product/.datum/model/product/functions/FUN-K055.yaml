@@ -1,0 +1,26 @@
+id: FUN-K055
+status: draft
+name: Show the day's appointments
+definition: Shows a clinician or the front desk who is booked for a day, with the patient and kind of
+  visit.
+serves:
+- SCN-YJMC#6
+- SCN-5E91#1
+inputs:
+- name: day wanted
+  from: front desk
+- name: booked appointment
+  from: FUN-7KK1
+- name: moved appointment
+  from: FUN-XF2P
+- name: cancelled appointment
+  from: FUN-AJJB
+- name: reply meaning
+  holds: confirmed or cancelled
+  from: FUN-ZP3P
+outputs:
+- name: day's appointments
+  holds: each appointment's time and kind of visit, the patient's name and any reply; no other record details or notes
+  to:
+  - front desk
+  - clinician

@@ -1,0 +1,183 @@
+id: RES-ZV0T
+date: '2026-11-29'
+question: >-
+  How do known products for order-ahead with pickup and own-van delivery for a small food shop
+  divide the product's functions, and is any function, or the whole, usually bought or reused as one?
+narrowed: >-
+  To the vendor documentation of two hosted shop platforms (Shopify, Square Online), one self-run
+  shop platform (WooCommerce) with slot add-ons, and one hosted payment service (Stripe). This is a
+  sample, not a market survey; prices, local availability and food-ordering specialists were not compared.
+method: >-
+  Raw curl fetches of help.shopify.com, squareup.com, docs.stripe.com, woocommerce.com and
+  tychesoftwares.com were refused by the sandbox proxy ("user denied") and not retried. Pages were read
+  with WebFetch. Where it returned a model's extract rather than page text, the finding is
+  VERIFIED-secondary; check the quote on the page before relying on its wording.
+findings:
+  - n: 1
+    claim: >-
+      Shopify's built-in local delivery covers the delivery area (radius or postal codes, zones, minimum
+      order and price rules). The article read describes no delivery dates, time slots or slot capacity.
+    label: VERIFIED-secondary
+    source: {title: "Shopify Help Center, local delivery", ref: "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/local-delivery"}
+    where: whole article
+    read: WebFetch extract
+    quote: "You can offer delivery within a set distance from your location, or for certain postal codes."
+  - n: 2
+    claim: >-
+      Shopify's built-in pickup sends a "ready for pickup" email when staff mark the order ready. The
+      merchant sets a processing time; the article describes no customer-chosen time slot.
+    label: VERIFIED-secondary
+    source: {title: "Shopify Help Center, pickup in store", ref: "https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/pickup-in-store"}
+    where: ready for pickup notification; expected pickup date
+    read: WebFetch extract
+    quote: "When you mark an order as ready for pickup, a Ready for pickup notification email is sent to your customer."
+  - n: 3
+    claim: >-
+      An add-on in Shopify's app store offers pickup and delivery date and time slots with per-slot order
+      limits. This is the vendor's own listing; it does not show that cancelling frees a slot.
+    label: VERIFIED-secondary
+    source: {title: "Shopify App Store listing, Pickeasy pickup and delivery date", ref: "https://apps.shopify.com/order-delivery-date-time"}
+    where: description and plan features
+    read: WebFetch extract
+    quote: "Limit orders per time slot to manage capacity."
+  - n: 4
+    claim: >-
+      Square Online has built-in delivery areas (postal code or radius), delivery hours, scheduling days
+      ahead, and a limit on orders per delivery window, described as a 15-minute window. Whether a window
+      of the bakery's own length, on set days, can be given a capacity was not shown.
+    label: VERIFIED-secondary
+    source: {title: "Square Help, set up delivery options for your online ordering profile", ref: "https://squareup.com/help/us/en/article/8609"}
+    where: Order preferences / Order time
+    read: WebFetch extract, US article (this concerns the ordering-profile product; menus differ by region and version)
+    quote: "Limit order per delivery window"
+  - n: 5
+    claim: >-
+      WooCommerce's Delivery Time Slots extension lets customers choose date and time slot, and the only
+      order cap its page lists is per delivery date.
+    label: VERIFIED-secondary
+    source: {title: "WooCommerce docs, Delivery Time Slots", ref: "https://woocommerce.com/document/delivery-time-slots/"}
+    where: feature list
+    read: WebFetch extract
+    quote: "Limit the number of orders allowed per delivery date."
+  - n: 6
+    claim: >-
+      A third-party WooCommerce plugin (Tyche, Order Delivery Date) caps orders per time slot, with a
+      different cap per slot, and disables a full slot at checkout.
+    label: VERIFIED-secondary
+    source: {title: "Tyche Softwares docs, maximum order deliveries per time slot", ref: "https://tychesoftwares.com/docs/woocommerce-order-delivery-date-pro/maximum-order-deliveries-per-time-slot"}
+    where: whole article
+    read: WebFetch extract
+    quote: "the time slot will be disabled on the checkout page for further deliveries"
+  - n: 7
+    claim: >-
+      The same vendor, in the docs of its sister plugin (Product Delivery Date), says cancelled, trashed,
+      refunded and failed orders free the date and time. That this holds for the plugin in finding 6 was
+      seen only in a search summary.
+    label: VERIFIED-secondary
+    source: {title: "Tyche Softwares docs, free up date and time for cancelled orders", ref: "https://www.tychesoftwares.com/docs/woocommerce-product-delivery-date-pro/canceltrash-orders-to-free-updates-andor-time-for-deliveries/"}
+    where: whole article
+    read: WebFetch extract
+    quote: "free up the delivery date and time for Cancelled, Trashed, Refunded, and Failed Orders"
+  - n: 8
+    claim: >-
+      WooCommerce's listed order statuses run from pending payment through processing to completed,
+      cancelled and refunded; the page mentions no "ready" status. A cancelled order may still need a refund.
+    label: VERIFIED-secondary
+    source: {title: "WooCommerce docs, order statuses", ref: "https://woocommerce.com/document/managing-orders/order-statuses/"}
+    where: status list
+    read: WebFetch extract
+    quote: "may need to be refunded"
+  - n: 9
+    claim: >-
+      A hosted payment page can take the card, but the order side must still receive the payment result
+      from the payment service by webhook. Relying on the customer returning to the site can lose a paid
+      order.
+    label: VERIFIED
+    source: {title: "Stripe docs, fulfill orders", ref: "https://docs.stripe.com/checkout/fulfillment.md?ui=full-page"}
+    where: Webhooks are required
+    read: full page (page markdown)
+    quote: "someone can pay successfully in Checkout and then lose their connection to the internet before your landing page loads."
+  - n: 10
+    claim: >-
+      The same hand-off can run more than once, even concurrently, for one payment, so the receiving side
+      must fulfil each payment only once. Stripe retries failed webhook deliveries.
+    label: VERIFIED
+    source: {title: "Stripe docs, fulfill orders", ref: "https://docs.stripe.com/checkout/fulfillment.md?ui=full-page"}
+    where: Create a fulfillment function; Webhooks are required
+    read: full page (page markdown)
+    quote: "your `fulfill_checkout` function might be called multiple times, possibly concurrently, for the same Checkout Session."
+  - n: 11
+    claim: >-
+      A payment service's hosted or low-risk integrations send card data straight to the service, not
+      through the shop's servers, which reduces the shop's PCI DSS obligations. The shop must still
+      comply and attest each year.
+    label: VERIFIED
+    source: {title: "Stripe docs, integration security guide", ref: "https://docs.stripe.com/security/guide.md"}
+    where: Validate your PCI compliance; Use low risk integrations
+    read: those sections (page markdown)
+    quote: "securely collect and transmit payment information directly to Stripe without it passing through your servers, reducing your PCI obligations."
+  - n: 12
+    claim: >-
+      Shopify lets the merchant activate or change the payment provider in its admin, but charges
+      third-party transaction fees on third-party gateways. There are country conditions.
+    label: VERIFIED-secondary
+    source: {title: "Shopify Help Center, third-party payment providers", ref: "https://help.shopify.com/en/manual/payments/third-party-providers"}
+    where: activating a provider; fees
+    read: WebFetch extract
+    quote: "Third-party transaction fees apply to all transactions processed through third-party and alternate payment gateways."
+  - n: 13
+    claim: >-
+      Square Online is set up with Square's own processor for cards; the options the page offers to add are
+      wallets, pay-later and gift cards. A search summary of a Square developer forum answer (date
+      unconfirmed) says other processors cannot be integrated; a search summary also mentions PayPal on
+      an upgraded plan.
+    label: VERIFIED-secondary
+    source: {title: "Square Help, accept payments on Square Online", ref: "https://squareup.com/help/us/en/article/7014-accept-payments"}
+    where: whole article; forum https://developer.squareup.com/forums/t/third-party-payment-processor/18197
+    read: WebFetch extract; forum as search summary only
+    quote: "automatically set up with Square's payment processor"
+  - n: 14
+    claim: >-
+      In the sample, catalogue, basket, checkout, order list, status and refunds belong to one shop
+      platform; the usual seams for reuse are the payment service (behind or beside the platform) and,
+      on Shopify and WooCommerce, a slot add-on inside checkout. No source showed a separately bought
+      product for only the catalogue, basket or staff order list. This rests on a small sample and on
+      platform features mostly not documented here one by one (catalogue editing, picture, allergen
+      text in the description, sold out, basket and order list were not checked).
+    label: INFERRED
+    source: {title: "Reasoning from findings 1-13", ref: "this record"}
+    where: findings 1-13
+    read: not applicable
+    quote: ""
+  - n: 15
+    claim: >-
+      Slot choice, capacity, payment and order creation meet at checkout, and cancel must refund and free
+      the slot. Splitting slots, payment and orders into separately obtained parts would put both
+      never-events (a paid order lost; a slot overbooked) on the joins between them. No source read says
+      how any product stops two customers who are checking out at once from both taking a slot's last
+      place, or what happens to a payment when the slot has filled.
+    label: INFERRED
+    source: {title: "Reasoning from findings 3, 6, 7, 9, 10", ref: "this record"}
+    where: findings 3, 6, 7, 9, 10
+    read: not applicable
+    quote: ""
+not_found:
+  - How any product read prevents two simultaneous checkouts from overbooking the last place in a slot (check by trial or ask the vendor).
+  - Own-van "out for delivery" notice and the customer's order-state view in any product (not searched in depth).
+  - How the platforms treat customer names, addresses and phone numbers (vendor data terms not read).
+  - Whether any of these products suits many older phone users (not researched).
+  - Fetches that failed - woocommerce.com/document/woocommerce-local-pickup-plus/ and one guessed Tyche cancellation URL returned 404; iconicwp.com docs redirected to another host and were not followed (its per-slot caps for delivery and pickup were seen only in a search summary).
+  - Open Food Network was seen only in a search summary and supports no finding.
+conclusion: |
+  The sources show the whole order-ahead flow being obtained as one shop platform, with card payment
+  taken by a payment service and, where the platform lacks slot capacity, a slot add-on at checkout.
+  They show no case for buying catalogue, basket or staff order list separately (inferred, small sample).
+  Slot support differs: Square Online documents a built-in per-window delivery limit (15 minutes);
+  the Shopify articles read show none, and an app offers it; WooCommerce's extension lists a per-day
+  cap, and a third-party plugin caps per slot. Payment choice differs too: Shopify allows other
+  providers for an extra fee; Square Online is tied to Square for cards. Even with a hosted payment
+  page, the order side must get the payment result server to server and handle repeats. Race-free slot
+  capacity was not shown for any product.
+  Left to the builder: one bought platform or something built, and which trade-off to accept on slot
+  fit, freedom to change payment provider, fees and add-on dependence. The sources do not settle
+  whether the product splits into child parts.

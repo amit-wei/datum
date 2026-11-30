@@ -1,0 +1,35 @@
+id: FUN-NK0B
+status: draft
+name: Manage the delivery slots
+definition: Lets the bakery say on which days and at which times deliveries can be made and how many each
+  slot takes, and keeps count of the places in each slot. A place is held while the customer pays, is taken
+  once the order is paid, and is free again if the hold runs out unpaid (which also covers a customer who gives up) or the order is cancelled.
+  A payment that arrives after the hold has run out takes a place only if the slot still has room.
+serves:
+- SCN-8QDG#1
+- SCN-8QDG#2
+- SCN-4Y8S#3
+- SCN-0XF1#4
+inputs:
+- name: slots offered
+  holds: days, times and how many deliveries each takes
+  from: bakery staff
+- name: slot held
+  from: FUN-TXKZ
+- name: paid order
+  from: FUN-0K98
+- name: slot freed
+  from: FUN-549N
+outputs:
+- name: place taken
+  holds: which paid order has its place
+  to:
+  - FUN-JHPR
+- name: place refused
+  holds: what was paid, when the hold has run out and the slot is full
+  to:
+  - FUN-WQZF
+  - customer
+- name: free slots
+  to:
+  - FUN-TXKZ

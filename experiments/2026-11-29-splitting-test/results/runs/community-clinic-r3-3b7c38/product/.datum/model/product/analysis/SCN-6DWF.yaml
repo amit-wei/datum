@@ -1,0 +1,27 @@
+id: SCN-6DWF
+status: draft
+name: Claim for a visit
+kind: main
+trigger: A visit has been done.
+steps:
+- n: 1
+  by: product
+  what: Prepares the claim.
+- n: 2
+  by: user
+  what: Front desk agrees to send it.
+- n: 3
+  by: product
+  what: Sends it to the insurer.
+- n: 4
+  by: user
+  what: Insurer answers.
+- n: 5
+  by: product
+  what: Records the insurer's answer.
+- n: 6
+  by: product
+  what: Shows the claims that need attention.
+outcome: The claim is paid or listed for attention.
+needs:
+- ELI-10G8#8

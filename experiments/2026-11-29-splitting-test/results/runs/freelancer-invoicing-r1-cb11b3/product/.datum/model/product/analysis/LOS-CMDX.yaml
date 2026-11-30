@@ -1,0 +1,7 @@
+id: LOS-CMDX
+status: draft
+statement: An invoice is issued with the wrong tax.
+to:
+- user
+from:
+- ELI-7VR3#5

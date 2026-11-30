@@ -1,0 +1,21 @@
+id: FUN-JHPR
+status: draft
+name: Confirm an order
+definition: Turns a paid order into a confirmed order for the bakery and tells the customer it is accepted.
+serves:
+- SCN-GJ80#8
+- SCN-CK0Y#8
+inputs:
+- name: paid order
+  from: FUN-0K98
+outputs:
+- name: order confirmation
+  to:
+  - customer
+- name: confirmed order
+  to:
+  - FUN-PEWC
+  - FUN-549N
+  - FUN-Q5GE
+  - FUN-B74H
+  - FUN-JR2A

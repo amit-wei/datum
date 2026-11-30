@@ -1,0 +1,100 @@
+id: RES-0PM7
+date: 2026-11-29
+question: >
+  How do known products that do these functions divide them into modules, and which function
+  groups (or the whole) are usually bought or reused as one thing?
+  Narrowed to: what a few products' own pages show as built in, as a separate component, or as
+  a connected outside service. "Usually" is not measured: this is a small sample, not a market survey.
+method: >
+  Every finding is VERIFIED-secondary. The pages are the vendors' or projects' own, but only
+  WebFetch's extraction was seen. curl was refused by the sandbox ("user denied") for
+  www.open-emr.org, raw.githubusercontent.com, bahmni.atlassian.net, profiles.ihe.net,
+  www.claim.md, www.stedi.com and help.cliniko.com, and was not retried. The quotes are as WebFetch
+  returned them and were not checked against raw page text.
+findings:
+  - n: 1
+    claim: OpenEMR lists patient demographics, scheduling (including appointment notices by email and SMS), medical records and medical billing as feature groups of one product. Billing goes out to external clearinghouses.
+    label: VERIFIED-secondary
+    source: {title: "OpenEMR Features (project wiki)", ref: "https://www.open-emr.org/wiki/index.php/OpenEMR_Features"}
+    where: sections Patient Scheduling, Medical Billing
+    read: WebFetch extraction
+    quote: "Support for electronic billing to clearinghouses such as Office Ally, ZirMED and ClaimRev using ANSI X12"
+  - n: 2
+    claim: Bahmni deploys the medical record (OpenMRS), the ERP (OpenERP/Odoo), the lab system, imaging and reports as separate components, with feed clients linking the ERP and lab. The page read does not say where billing sits. A separate repository holds the appointment scheduling backend, as an OpenMRS module.
+    label: VERIFIED-secondary
+    source: {title: "Bahmni Server Deployment Architecture; openmrs-module-appointments", ref: "https://bahmni.atlassian.net/wiki/spaces/BAH/pages/1310730/Bahmni+Server+Deployment+Architecture ; https://github.com/Bahmni/openmrs-module-appointments"}
+    where: component list; repository description
+    read: WebFetch extraction
+    quote: "Bahmni appointment scheduling module (backend)."
+  - n: 3
+    claim: Jane, a practice management product, sends claim batches to a separate clearinghouse (Claim.MD) through the clinic's Claim.MD account. Claims rejected by either the clearinghouse or the insurer are moved to a Rejected folder inside Jane.
+    label: VERIFIED-secondary
+    source: {title: "Integrated Claims with Claim.MD (Jane guide)", ref: "https://jane.app/guide/integrated-claims-with-claim-md"}
+    where: submission and rejection sections
+    read: WebFetch extraction
+    quote: "If a claim gets rejected by Claim.MD or the insurance company, Jane will automatically move it to the Rejected folder."
+  - n: 4
+    claim: A clearinghouse's API (Stedi) takes professional claims from another system, applies its own edits, receives claim acknowledgments, and keeps a claim ID across resubmissions. Rejected claims are not sent to the payer. This covers the US X12 837P format only.
+    label: VERIFIED-secondary
+    source: {title: "Stedi docs, Send claims", ref: "https://www.stedi.com/docs/healthcare/send-claims"}
+    where: submission and acknowledgment sections
+    read: WebFetch extraction
+    quote: "Stedi stores the claim with status `REJECTED` and never sends it to the payer"
+  - n: 5
+    claim: Cliniko has SMS reminders built in, tied to its business locations, appointment types, patient mobile numbers and per-patient communication preferences. The article does not cover patient replies or how consent is captured.
+    label: VERIFIED-secondary
+    source: {title: "Set up SMS appointment reminders (Cliniko help)", ref: "https://help.cliniko.com/en/articles/1023870-set-up-sms-appointment-reminders"}
+    where: conditions for sending
+    read: WebFetch extraction
+    quote: "a custom communication preference set up to specifically not receive SMS reminders."
+  - n: 6
+    claim: Reminders and confirmations are also sold as an add-on to a practice management system. Dental Intelligence writes a recognised confirmation back to it, but unrecognised replies and cancellations must be recorded by hand, and no reply changes nothing there.
+    label: VERIFIED-secondary
+    source: {title: "Appointment confirmation request touchpoints (Dental Intelligence help)", ref: "https://intercom.help/dental-intel/en/articles/7025849-appointment-confirmation-request-touchpoints"}
+    where: reply handling
+    read: WebFetch extraction
+    quote: "the software updates the appointment status to \"confirmed\" in the practice management software."
+  - n: 7
+    claim: An AI receptionist (Intavia) is offered as an app connected to Cliniko. It uses Cliniko's calendar, patient records and appointment types and books there, and it has its own dashboard of calls, bookings and outcomes. The page does not mention transfer to staff.
+    label: VERIFIED-secondary
+    source: {title: "Intavia AI Receptionist (Cliniko connected apps listing)", ref: "https://www.cliniko.com/connected-apps/intavia-ai-receptionist"}
+    where: listing description
+    read: WebFetch extraction
+    quote: "It syncs with your Cliniko calendar, patient records, and appointment types."
+  - n: 8
+    claim: Another AI receptionist (Zocdoc's Zo) integrates with the practice's EHR/PMS and phone system, books into the EHR, transfers calls to staff with caller authentication and a summary, and reports call metrics. The page does not say whether it is sold on its own.
+    label: VERIFIED-secondary
+    source: {title: "Zocdoc AI Medical Receptionist (vendor product page)", ref: "https://www.zocdoc.com/business/ai-phone-assistant/ai-medical-receptionist/"}
+    where: product page
+    read: WebFetch extraction
+    quote: "integrates directly with your EHR/PMS, contact center software, and phone system."
+  - n: 9
+    claim: The IHE audit trail profile (ATNA) defines the store of audit records as its own actor, which other systems send records to. This shows a standard seam for a central audit store. It does not show that small-practice products buy one separately, or cover showing a user who opened a record.
+    label: VERIFIED-secondary
+    source: {title: "IHE ITI Technical Framework Vol. 1, ATNA", ref: "https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html"}
+    where: section 9.1.1.3
+    read: WebFetch extraction
+    quote: "The Audit Record Repository receives event audit reports and stores them."
+  - n: 10
+    claim: Reading across findings 1 and 3-8. In this sample, patients and the calendar are the core that other services connect to. A practice management or EHR product can cover patients, calendar, records and billing as one thing. Clearinghouse transmission, reminder messaging and AI answering each appear as connectable outside services, although reminders (and in OpenEMR, billing screens) are also built in. For a droppable phone trial this suggests a boundary where the assistant uses the core's patient, free-time and booking functions, and keeps its call handling and call records on its own side. Where opening hours belong is not shown.
+    label: INFERRED
+    source: {title: "Reasoning from findings 1 and 3-8", ref: this record}
+    where: findings 1, 3-8
+    read: not applicable
+    quote: "none (inference)"
+not_found:
+  - Where any product puts clinicians' working hours, free-time calculation or clinic opening hours.
+  - Visit-note amendment with originals kept, and the user-facing view of who opened a record, as separate or built-in modules. The Cliniko features page did not mention note history or access logs; the OpenEMR features extraction showed no audit item. Neither shows the function is absent.
+failed_fetches:
+  - "https://support.hotdoc.com.au/hc/en-gb/articles/360018956551 (403): HotDoc's reply and write-back behaviour unread."
+  - "https://github.com/openmrs/openmrs-module-appointments (404): the Bahmni repository was read instead and gave no feature list."
+  - "https://jane.app/guide/claim-md-integration-overview (404): a guessed URL; the guide in finding 3 was read instead."
+conclusion: |
+  Small sample, all seen only through WebFetch extraction. Patients, scheduling, records and
+  billing come together in a practice management / EHR product (OpenEMR). Deployments can
+  also split them (Bahmni: record, ERP, lab as separate components). Claim transmission is
+  commonly delegable to a clearinghouse, with claim status shown back in the practice system.
+  Reminders are either built in or an add-on, and an add-on may not write every reply back.
+  AI receptionists connect to an existing calendar and patient records. Open choices: buy
+  the core as one product or not; reminders built in or an add-on; direct or clearinghouse
+  claims (availability for these insurers was not checked).

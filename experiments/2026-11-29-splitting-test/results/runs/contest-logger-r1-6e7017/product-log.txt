@@ -1,0 +1,37 @@
+5e04200 2026-11-29 19:04:49 +0100 close functional analysis
+
+ .datum/model/product/steps.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+5f2da5b 2026-11-29 19:04:49 +0100 functional analysis of the product
+
+ .datum/model/product/analysis/ELI-SQZB.yaml  | 58 ++++++++++++++++++++++++++++
+ .datum/model/product/analysis/HAZ-1YPS.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-E8GM.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-TKFA.yaml  |  9 +++++
+ .datum/model/product/analysis/LOS-J5XM.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-WFJZ.yaml  |  7 ++++
+ .datum/model/product/analysis/SCN-2D30.yaml  | 18 +++++++++
+ .datum/model/product/analysis/SCN-7F8W.yaml  | 15 +++++++
+ .datum/model/product/analysis/SCN-9Y6T.yaml  | 16 ++++++++
+ .datum/model/product/analysis/SCN-CAFX.yaml  | 38 ++++++++++++++++++
+ .datum/model/product/analysis/SCN-CR4P.yaml  | 18 +++++++++
+ .datum/model/product/analysis/SCN-FJCX.yaml  | 23 +++++++++++
+ .datum/model/product/analysis/SCN-QYPQ.yaml  | 15 +++++++
+ .datum/model/product/analysis/SCN-VC2R.yaml  | 21 ++++++++++
+ .datum/model/product/functions/FUN-0DPJ.yaml | 22 +++++++++++
+ .datum/model/product/functions/FUN-1APT.yaml | 19 +++++++++
+ .datum/model/product/functions/FUN-2KF1.yaml | 15 +++++++
+ .datum/model/product/functions/FUN-8VQA.yaml | 23 +++++++++++
+ .datum/model/product/functions/FUN-CP3A.yaml | 16 ++++++++
+ .datum/model/product/functions/FUN-DW24.yaml | 14 +++++++
+ .datum/model/product/functions/FUN-EBYV.yaml | 20 ++++++++++
+ .datum/model/product/functions/FUN-H3FM.yaml | 18 +++++++++
+ .datum/model/product/functions/FUN-K1WW.yaml | 26 +++++++++++++
+ .datum/model/product/functions/FUN-Q87X.yaml | 13 +++++++
+ .datum/model/product/functions/FUN-TF4C.yaml | 18 +++++++++
+ .datum/model/product/functions/FUN-V9GC.yaml | 22 +++++++++++
+ .datum/model/product/functions/FUN-W891.yaml | 13 +++++++
+ .datum/model/product/functions/FUN-ZZ5Q.yaml | 18 +++++++++
+ .datum/model/product/steps.yaml              |  2 +
+ CLAUDE.md                                    |  1 +
+ 30 files changed, 523 insertions(+)

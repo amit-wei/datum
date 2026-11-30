@@ -1,0 +1,18 @@
+id: ELI-HWTF
+date: '2026-11-29'
+entries:
+- n: 1
+  question: What if a payment succeeds after the slot hold has ended?
+  answer: 'No preference, you decide. (Agent''s choice: confirm the order if the slot still has room. If it
+    is full, do not confirm, refund the customer and tell them.)'
+- n: 2
+  question: Should the product control who can do what?
+  answer: 'No preference, you decide. (Agent''s choice: only signed-in bakery staff change products and slots,
+    see the day''s orders and mark them ready (FUN-QXVN, FUN-NK0B, FUN-PEWC, FUN-Q5GE). Only the customer who
+    placed an order sees or cancels it (FUN-B74H, FUN-549N), through a private link and without an account.
+    The limits are for requirements on those functions; the private link is a premise for synthesis.)'
+  constraint: true
+- n: 3
+  question: Do you approve the four parts and their purposes?
+  answer: 'No preference, you decide. (Agent''s choice: approve them if they pass review after these changes.
+    This does not close a step.)'

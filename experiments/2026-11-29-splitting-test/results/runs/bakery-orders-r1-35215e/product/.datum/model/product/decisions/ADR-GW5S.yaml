@@ -1,0 +1,51 @@
+id: ADR-GW5S
+status: proposed
+decision: The product splits into ordering, catalogue, delivery slots and payments.
+reason: >-
+  Payments passes the change test: the builder may switch payment provider, which touches taking and
+  refunding money. RES-ATKH also found a boundary of this kind in one commerce framework, and infers
+  that provider-specific steps belong behind it. Catalogue, delivery slots and ordering pass the model
+  test: "sold out" and "withdrawn" are states of a product offered; "slot", "full" and "held" belong to
+  van capacity; "confirmed" and "ready" belong to an order. The builder left drinks to us. This cut
+  assumes drinks are more products in the catalogue. It stops holding if they bring choices such as size
+  or milk, are made on arrival or are pickup only; then building an order, choosing how to receive it and
+  the day's orders change too, and the cut is looked at again. The builder also left the ready notice to
+  us, and no change of how it is sent is assumed.
+  Other constraints: card payment online only (ELI-ABJA#4) keeps all money handling in payments. Sold
+  out (ELI-ABJA#8) and allergens written in descriptions (ELI-ABJA#9) sit in the catalogue's model. The
+  owner changing products and slots unaided (ELI-ABJA#11) falls to catalogue and delivery slots. Not
+  sharing customer data (ELI-ABJA#10) moves no boundary; it must hold in every child that gets such
+  data, and for any bought product or service. How long a slot is held must not rest on one provider's
+  time limit, or changing provider would reach into delivery slots.
+alternatives:
+- option: Stop, and build or buy the whole product as one thing, such as a shop or pre-order product.
+  why_not: >-
+    A candidate child (payments) passes, so the stop condition is not met. Also, in the small sample of
+    RES-ATKH, slot capacity differed most between products, and cancel-until-ready with slot release and
+    refund was not shown ready-made (inferred). No product's fit or data terms were checked.
+- option: Fulfilment as its own part (the day's orders, marking ready, the ready notice), as in RES-ATKH.
+  why_not: >-
+    It fails the model test, because "ready" is a state of the order, which also decides whether it can be
+    cancelled and what the customer is shown. No likely change to how the bakery handles orders is stated.
+    The framework's Fulfillment module was seen by name only.
+- option: Inventory as its own part, as in RES-ATKH.
+  why_not: >-
+    No function counts stock. Marking sold out is availability in the catalogue, and places in a slot
+    belong to delivery slots.
+- option: Customer record as its own part (RES-ATKH lists a Customer module).
+  why_not: >-
+    Covered with customer data below; no function maintains customers apart from their orders.
+- option: Notifications as its own part.
+  why_not: No change of channel is stated or planned, and it has no vocabulary apart from the order it reports on.
+- option: Basket (building an order and choosing how to receive it) apart from ordering.
+  why_not: No stated likely change and no separate vocabulary; a basket is an order not yet paid.
+- option: Customer data as its own part.
+  why_not: No stated likely change or separate vocabulary. The data hazard stays to be handled by requirements and synthesis.
+- option: Customer side and bakery side.
+  why_not: A cut by user; both would change with the same order model.
+- option: Frontend, backend and database.
+  why_not: A cut by layer; these are units, for synthesis.
+- option: One part per processing step (browse, order, pay, fulfil).
+  why_not: A cut along processing steps; a change to the order data would change every part.
+drivers: [FUN-0K98, FUN-2XJK, FUN-549N, FUN-B74H, FUN-BN3K, FUN-JHPR, FUN-K0WA, FUN-NK0B, FUN-NR3Q, FUN-PEWC, FUN-Q5GE, FUN-QXVN, FUN-TXKZ, FUN-WQZF, ELI-ABJA#12, ELI-ABJA#9, ELI-ABJA#5, ELI-BS85#3, ELI-ABJA#4, ELI-ABJA#8, ELI-ABJA#10, ELI-ABJA#11, ELI-BS85#1, ELI-BS85#2, ELI-0EJN#1, ELI-0EJN#2]
+evidence: [RES-ATKH]

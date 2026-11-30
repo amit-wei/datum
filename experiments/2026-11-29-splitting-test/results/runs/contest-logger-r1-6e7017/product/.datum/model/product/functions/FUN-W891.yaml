@@ -1,0 +1,13 @@
+id: FUN-W891
+status: draft
+name: Show the radio's frequency
+definition: Shows the operator the frequency and mode the radio is on.
+serves:
+- SCN-VC2R#4
+inputs:
+- name: frequency and mode
+  from: FUN-0DPJ
+outputs:
+- name: frequency display
+  to:
+  - operator

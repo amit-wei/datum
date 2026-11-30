@@ -1,0 +1,11 @@
+id: HAZ-MZK5
+status: draft
+statement: The part offers a delivery slot that is already full.
+losses:
+- LOS-6N98
+arises_from:
+- FUN-TXKZ
+- FUN-NK0B
+- FUN-549N
+- FUN-7876
+- FUN-M6B6

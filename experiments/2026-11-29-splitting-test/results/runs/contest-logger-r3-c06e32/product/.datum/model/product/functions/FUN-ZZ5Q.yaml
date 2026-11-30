@@ -1,0 +1,18 @@
+id: FUN-ZZ5Q
+status: draft
+name: Score the contest
+definition: Works out the points, the multipliers and the total from the logged contacts by the contest's
+  rules.
+serves:
+- SCN-CAFX#8
+inputs:
+- name: contest rules
+  from: FUN-H3FM
+- name: logged contacts
+  from: FUN-K1WW
+- name: corrected log
+  from: FUN-1APT
+outputs:
+- name: score
+  to:
+  - FUN-Q87X

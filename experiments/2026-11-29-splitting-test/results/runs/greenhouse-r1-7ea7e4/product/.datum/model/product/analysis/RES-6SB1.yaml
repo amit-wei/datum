@@ -1,0 +1,180 @@
+id: RES-6SB1
+date: 2026-11-30
+question: >
+  How do known products and systems that do these functions divide them into logical parts,
+  and is any function, or the whole product, usually bought or reused as one thing?
+narrowed: >
+  Documented divisions in Mycodo, Home Assistant, openHAB and OpenSprinkler, plus a short
+  search for commercial hobby greenhouse products. This is not a market survey.
+  Hardware, language, library and pricing are left out.
+access_note: >
+  All findings are VERIFIED-secondary at most. Pages were seen only through WebFetch (a small
+  model's rendering of the page) or WebSearch summaries. Quotes are as those tools returned them
+  and were NOT checked against raw page text, because the sandbox refused curl ("user denied").
+findings:
+  - n: 1
+    claim: >
+      Mycodo has two processes: a backend daemon that acquires measurements and acts, and a
+      web frontend for viewing and configuration.
+    label: VERIFIED-secondary
+    source: {title: "Mycodo documentation, About", ref: "https://kizniche.github.io/Mycodo/About/"}
+    where: About
+    read: WebFetch extract
+    quote: "The system consists of two parts, a backend (daemon) and a frontend (web server)."
+  - n: 2
+    claim: >
+      Mycodo divides its logic into Input controllers (acquire and store measurements), Output
+      controllers (drive actuators) and Function controllers (combine the two).
+    label: VERIFIED-secondary
+    source: {title: "Mycodo documentation, About", ref: "https://kizniche.github.io/Mycodo/About/"}
+    where: About
+    read: WebFetch extract
+    quote: "Input controllers acquire measurements and store them in the InfluxDB time series database. ... When Inputs and Outputs are combined, Function controllers may be used to create feedback loops"
+  - n: 3
+    claim: >
+      In Mycodo, condition rules and time-of-day triggers are both Functions, and their
+      actions can drive Outputs.
+    label: VERIFIED-secondary
+    source: {title: "Mycodo documentation, Functions", ref: "https://kizniche.github.io/Mycodo/Functions/"}
+    where: Conditional; Trigger
+    read: WebFetch extract
+    quote: "Actions typically affect Mycodo, such as actuating an Output or pausing a PID controller. ... Run a timer that triggers Conditional Actions at a specific time every day."
+  - n: 4
+    claim: >
+      A Mycodo condition can limit the age of the reading it accepts (Max Age); an older
+      reading is returned as None. So the freshness check sits where the reading is used.
+      A built-in pH/EC regulation function can email when no recent enough measurement exists.
+    label: VERIFIED-secondary
+    source: {title: "Mycodo documentation, Functions and Supported Functions", ref: "https://kizniche.github.io/Mycodo/Functions/"}
+    where: Conditional (Max Age); Supported-Functions, from a search summary
+    read: WebFetch extract; the pH/EC point is a search summary only
+    quote: "Set Max Age (seconds) to restrict how long to accept values."
+  - n: 5
+    claim: >
+      Mycodo builds email notification into the system itself (several places, SMTP settings),
+      with custom code for other methods. The Alerts page does not describe stale readings or delivery.
+    label: VERIFIED-secondary
+    source: {title: "Mycodo documentation, Alerts", ref: "https://kizniche.github.io/Mycodo/Alerts/"}
+    where: Alerts
+    read: WebFetch extract
+    quote: "E-Mail notifications are built-in to Mycodo in a number of places."
+  - n: 6
+    claim: >
+      Home Assistant's core separates an event bus, a state machine holding current state and
+      an action registry. Integrations connect devices and services to the core.
+    label: VERIFIED-secondary
+    source: {title: "Home Assistant contributor docs, Core architecture", ref: "https://contributors.home-assistant.io/architecture/core/"}
+    where: table of core parts; integrations
+    read: WebFetch extract
+    quote: "Holds the current state of every entity"
+  - n: 7
+    claim: >
+      In Home Assistant, history is stored by a separate Recorder integration, which the
+      history views and graphs read.
+    label: VERIFIED-secondary
+    source: {title: "Home Assistant Recorder integration", ref: "https://www.home-assistant.io/integrations/recorder/"}
+    where: introduction
+    read: WebFetch extract
+    quote: "The History and Activity panels, the graphs shown on dashboard cards, and long-term statistics all read from the database."
+  - n: 8
+    claim: >
+      Home Assistant's phone app push relies on an outside service (Google Firebase). The page
+      says opting out stops notifications. It did not describe local delivery.
+    label: VERIFIED-secondary
+    source: {title: "Home Assistant Companion docs, notification details", ref: "https://companion.home-assistant.io/docs/notifications/notification-details/"}
+    where: push service
+    read: WebFetch extract
+    quote: "To provide the notification service, the app uses Google's Firebase cloud messaging service."
+  - n: 9
+    claim: >
+      openHAB separates device adapters (Bindings) from the capabilities (Items) that user
+      interfaces and automation logic use.
+    label: VERIFIED-secondary
+    source: {title: "openHAB Concepts", ref: "https://www.openhab.org/docs/concepts/"}
+    where: Concepts (Rules and Persistence are not defined on this page)
+    read: WebFetch extract
+    quote: "Bindings can be thought of as software adapters ... Items represent capabilities that can be used by applications, either in user interfaces or in automation logic."
+  - n: 10
+    claim: openHAB provides history (persistence) through add-ons.
+    label: VERIFIED-secondary
+    source: {title: "openHAB Persistence", ref: "https://www.openhab.org/docs/configuration/persistence.html"}
+    where: introduction
+    read: WebFetch extract
+    quote: "You may have more than one persistence add-on loaded, and each of these may be configured independently."
+  - n: 11
+    claim: >
+      openHAB sends phone push through a separate cloud connector add-on to Firebase. The page
+      does not say what happens when a device is unreachable.
+    label: VERIFIED-secondary
+    source: {title: "openHAB Cloud Connector", ref: "https://www.openhab.org/addons/integrations/openhabcloud/"}
+    where: notifications
+    read: WebFetch extract
+    quote: "It serves as a connector to Firebase Cloud Messaging (FCM) for pushing notifications to mobile phone apps."
+  - n: 12
+    claim: >
+      OpenSprinkler is a reusable watering-only unit: scheduled programs, station run times,
+      rain or soil-moisture stop, its own logs, MQTT/Email/IFTTT notification, web access and
+      an optional cloud token for remote access. The extract showed no vent control, and did not
+      state how it behaves without internet.
+    label: VERIFIED-secondary
+    source: {title: "OpenSprinkler firmware 2.2.1 user manual", ref: "https://opensprinkler.github.io/OpenSprinkler-Firmware/2.2.1/221_5_manual/"}
+    where: Programs; Built-in Sensors; Logs; Integration
+    read: WebFetch extract
+    quote: "Automatically stop zone runs when rain or high soil moisture is detected."
+  - n: 13
+    claim: >
+      A hobby greenhouse unit (Harvst) is reported to run its automation offline and to keep
+      watering events and warnings on the unit, with settings changed through a web app or the
+      unit's panel. This search did not establish that it drives vent motors.
+    label: VERIFIED-secondary
+    source: {title: "WebSearch summary of Harvst material (guide page not opened; search listed e.g. the Two Wests blog)", ref: "https://www.twowests.co.uk/blogs/two-wests-blogs/the-harvst-sprout-mini-greenhouses"}
+    where: search summary; the summary does not tie each statement to a listed page
+    read: summary only
+    quote: "In offline mode, all automation functions are operational."
+  - n: 14
+    claim: >
+      Hobby greenhouses can use unpowered wax or liquid-expansion vent openers, so venting can
+      be bought as a self-contained device outside any controller. The Harvst mini greenhouse
+      one is reported as a wax cylinder with springs.
+    label: VERIFIED-secondary
+    source: {title: "WebSearch summaries (retailer, blog and review pages)", ref: "https://www.farmstandapp.com/60226/7-best-small-scale-greenhouse-automation-options/"}
+    where: search summaries
+    read: summary only; low-quality sources
+    quote: "need no electricity"
+  - n: 15
+    claim: >
+      Two short searches for a commercial hobby product found none clearly covering sensors,
+      motor vents, soil-moisture watering and phone alerts together. Those found cover subsets;
+      the closest fuller match is aimed at commercial growers. This does not show none exists.
+    label: VERIFIED-secondary
+    source: {title: "WebSearch summaries, mostly vendor and affiliate-review pages", ref: "https://www.smarthomeexplorer.com/guides/best-smart-greenhouse-climate-controllers-2026"}
+    where: search summaries
+    read: summary only
+    quote: "(no source passage; this is the result of the searches)"
+  - n: 16
+    claim: >
+      Whole product: Mycodo does sensing, rules, timed actions, outputs, a web view and email
+      alerts in one system (findings 1-5), so it is a candidate to reuse whole. Home Assistant
+      and openHAB are general platforms that could host the same functions. Fit to this product
+      (silent sensors, vent motors, safe state after a power cut, alerts when wifi is down) was
+      not checked.
+    label: INFERRED
+    source: {title: "Reasoning from findings 1-11", ref: "this record"}
+    where: n/a
+    read: n/a
+    quote: "n/a"
+conclusion: |
+  Candidate cuts seen in these systems:
+  A. Two parts: an unattended control backend, and a frontend for viewing and configuration (1).
+  B. By role: sensor input | decision logic (condition rules and time triggers together in
+     Mycodo) | actuator output (2, 3). openHAB also separates device adapters from the logic (9).
+  C. History as its own part: a separate integration or add-on in Home Assistant and openHAB
+     (7, 10). Mycodo has inputs write to a time-series database (2).
+  D. By domain: watering as a self-contained unit (12), venting as an unpowered device (14).
+  E. Phone push delivery reused from outside: HA and openHAB rely on Firebase (8, 11); Mycodo
+     uses email, with SMTP settings (5). Deciding when to alert is a different matter from delivery.
+  Whole product: general or grow-control software that could be reused exists (16, inferred,
+  fit unchecked). No hobby appliance covering everything was found (15, weak evidence).
+  Not settled: where silent-sensor detection usually lives. The only evidence is Mycodo's age
+  limit where a reading is used (4). No source gave a rule for splitting this product or stopping.
+  All evidence is secondary-grade (see access_note).

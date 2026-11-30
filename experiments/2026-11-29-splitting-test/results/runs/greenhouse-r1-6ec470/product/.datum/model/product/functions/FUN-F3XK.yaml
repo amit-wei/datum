@@ -1,0 +1,19 @@
+id: FUN-F3XK
+status: draft
+name: Open and close the vents
+definition: Moves each vent as it is told and reports where it stands.
+serves:
+- SCN-HCZZ#3
+- SCN-FN4J#2
+inputs:
+- name: vent commands
+  from: FUN-744S
+outputs:
+- name: vent movement
+  holds: the vent opening or closing
+  to:
+  - greenhouse
+- name: vent state
+  to:
+  - FUN-24PJ
+  - FUN-MYGC

@@ -11,8 +11,7 @@ without a proven or novel label? Issue #83.
 is read, not scored against an answer. Three runs a sample find whether the cut varies;
 they cannot show a rate.
 
-**State (2026-11-29):** rig built and piloted on `pilot-chore-rota` (see Pilot). The
-seven samples are being written; the owner checks them before any run.
+**State (2026-11-30):** run on three of the seven samples; see Result.
 
 ## The samples
 
@@ -158,4 +157,49 @@ judge read both children as grounded and not a wrong kind of cut.
 
 ## Result
 
-Not run yet.
+Run 2026-11-29 and 2026-11-30. Numbers: `results/table.md`; the runs' decisions and the
+judge's readings: `results/summaries/`. Read by hand (lesson 13).
+
+**What was run.** Only 3 of the 7 samples (bakery-orders three times, greenhouse,
+community-clinic), agreed with the project owner to save usage. The other runs failed on
+the usage limit and are not measured (`failed` in `results/table.md`). Reproducibility is
+answered for one sample only.
+
+**First round** (skill at `543d7b2` or earlier).
+
+- **bakery-orders, 3 runs:** all split the same way: catalogue, orders, delivery slots,
+  payments. Pair agreement 0.99. Reproducible.
+- **greenhouse-r1-7ea7e4 stopped.** Four answers of "No preference, you decide" about
+  what will change were read as "nothing will change", so sensors, motors and phone
+  alerts stayed in one part. A fault in the skill.
+- **community-clinic-r2-7c1861:** split in five (patient-records, scheduling, reminders,
+  phone-assistant, claims), judged sensible. But it recorded the decision `agreed` on a
+  "no preference" answer, and made Class I gaps (11 functions changed) without a real yes.
+
+**Fixes** (`6d31eac`; the judge prompt changed the same way).
+
+- "Likely to change" also comes from design knowledge: hardware interfaces, outside
+  services, AI models and bought pieces count unless the builder says otherwise, and the
+  decision says which source it used.
+- "No preference" is neither evidence nor agreement.
+
+**Rerun on the fixed skill.**
+
+- **greenhouse-r1-6ec470:** splits into sensing, equipment, control and alerting. Judge:
+  broadly sensible; weak placement of the views and the alert limits.
+- **community-clinic-r1-58a3ed:** the same five-way cut (pair agreement 0.97 with r2);
+  decision `proposed`, entries `draft`, 1 function changed instead of 11.
+
+**Cost** per run: bakery $2.74, $3.86 and $10.84; clinic $6.52 before the fix and $3.86
+after; greenhouse $1.80 (the stop) and $5.38 (the split).
+
+**Other findings.**
+
+- Splitting adding functions is agreed behaviour (gaps; design notes, "Going back"). The
+  fault was doing Class I gaps without a yes.
+- Decisions are long (10 to 11 rejected alternatives): issue #84, parked.
+- The judge could not see records a run added, so it marked some citations as absent. Fixed
+  in the `2026-11-30-splitting-scale` rig, not in this one.
+
+**Limits.** Three of seven samples, one to three runs each. The runs before and after the
+fix are different runs, not a paired comparison. No rate is measured.

@@ -1,0 +1,14 @@
+id: FUN-K9NP
+status: draft
+name: Record time worked
+definition: Lets the freelancer record time spent for a client, with the date and what was done.
+serves:
+- SCN-2KKV#2
+inputs:
+- name: time entry
+  holds: client, date, hours and description
+  from: freelancer
+outputs:
+- name: recorded time
+  to:
+  - FUN-E4YR

@@ -1,0 +1,155 @@
+id: RES-29FW
+date: 2026-11-29
+question: |
+  How do known products divide these functions into logical modules, and is any function,
+  or the whole product, usually bought or reused as one thing?
+  Narrowed to: one modular commerce platform's published module split; and what the vendor
+  documentation of a hosted shop (Square Online), Shopify, Stripe Checkout and a bakers'
+  pre-order service (Hotplate) shows they cover. Not a market survey. No price or
+  data-protection comparison.
+  Reading note: raw curl to docs.medusajs.com, apps.shopify.com, docs.stripe.com,
+  help.shopify.com and docs.commercetools.com was refused by the sandbox network rule.
+  Pages were read through WebFetch, which returns text via a small model, so quotes are
+  as that tool returned them and have not been checked against raw HTML.
+findings:
+  - n: 1
+    claim: >-
+      Medusa divides commerce into modules by domain. Its list includes separate Product,
+      Pricing, Inventory, Cart, Order, Payment, Fulfillment, Customer, User and Auth
+      modules (23 listed; no slot or notification module is among the names returned).
+    label: VERIFIED
+    source: {title: "Medusa docs, Commerce Modules", ref: "https://docs.medusajs.com/resources/commerce-modules"}
+    where: introduction and module list
+    read: the page, through WebFetch
+    quote: "A Commerce Module provides features for a commerce domain within its service."
+  - n: 2
+    claim: Medusa keeps the payment domain apart from the outside payment service, which plugs in as a replaceable provider.
+    label: VERIFIED
+    source: {title: "Medusa docs, Payment Module Provider", ref: "https://docs.medusajs.com/resources/commerce-modules/payment/payment-provider"}
+    where: introduction
+    read: the page, through WebFetch
+    quote: "The Payment Module Provider handles payment processing in the Medusa application."
+  - n: 3
+    claim: >-
+      Medusa's fulfillment shipping options are limited by place (service zones). The page
+      read mentions no time slots. This does not show that no Medusa module or add-on has them.
+    label: VERIFIED
+    source: {title: "Medusa docs, Shipping Option", ref: "https://docs.medusajs.com/resources/commerce-modules/fulfillment/shipping-option"}
+    where: Service zone
+    read: the page, through WebFetch
+    quote: "A shipping option is restricted by a service zone, which limits the locations where the shipping option can be used."
+  - n: 4
+    claim: Stripe Checkout is bought as a ready payment page, which can be hosted by Stripe.
+    label: VERIFIED
+    source: {title: "Stripe docs, Checkout", ref: "https://docs.stripe.com/payments/checkout"}
+    where: Stripe Checkout
+    read: the page, through WebFetch
+    quote: "Customers enter their payment details in a fully-featured payment page, either embedded on your site or via a redirect to a Stripe-hosted page."
+  - n: 5
+    claim: Square Online offers in-house delivery by the seller's own staff.
+    label: VERIFIED
+    source: {title: "Square help, Set up delivery options", ref: "https://squareup.com/help/us/en/article/8609-set-up-delivery-options-for-your-online-ordering-profile"}
+    where: in-house delivery
+    read: the page, through WebFetch
+    quote: "Set up in-house delivery to use your own couriers or staff, giving you full control over the delivery experience."
+  - n: 6
+    claim: >-
+      Square Online caps orders per window, for pickup and for delivery, in 15-minute windows.
+      The pages read show no capacity set per owner-defined slot. A community thread
+      (search summary only) says some limits did not apply to scheduled orders.
+    label: VERIFIED
+    source: {title: "Square help, Set up pickup options (delivery: article 8609)", ref: "https://squareup.com/help/us/en/article/8608-set-up-pickup-options-for-your-online-ordering-profile"}
+    where: order limits
+    read: the page, through WebFetch; the community thread as a summary only
+    quote: "Turn Limit order per pickup window on to set the number of orders that can be picked up in a 15-minute window."
+  - n: 7
+    claim: Square Online sends pickup customers a text when the order is received and when it is ready. Nothing read says the same for delivery orders.
+    label: VERIFIED
+    source: {title: "Square help, customer email and text alerts", ref: "https://squareup.com/help/us/en/article/6889-customize-store-emails-with-square-online-store"}
+    where: text alerts
+    read: the page, through WebFetch
+    quote: "If you offer pickup, customers can receive a text message when you’ve received their order and when it’s ready for pickup."
+  - n: 8
+    claim: Square supports cancel with refund before an order is fulfilled. The article is about orders in general. Whether cancelling frees a slot was not found.
+    label: VERIFIED
+    source: {title: "Square help, Cancel and refund orders", ref: "https://squareup.com/help/us/en/article/8323-cancel-and-refund-orders-with-square"}
+    where: cancelling orders
+    read: the page, through WebFetch
+    quote: "You can cancel orders before the order is fulfilled."
+  - n: 9
+    claim: Square lets staff mark an item sold out with a timed reset; it stays orderable for later dates.
+    label: VERIFIED
+    source: {title: "Square help, Mark items and modifiers as sold out", ref: "https://squareup.com/help/us/en/article/8430-mark-items-and-modifiers-as-sold-out"}
+    where: sold out and reset time
+    read: the page, through WebFetch
+    quote: "the item remains orderable for future pickup or delivery dates on your ordering profile and Neighborhoods on Cash App."
+  - n: 10
+    claim: Square Online food items can show dietary preferences and allergens to buyers.
+    label: VERIFIED-secondary
+    source: {title: "Square help, Sell Food and Drinks with Square Online", ref: "https://squareup.com/help/us/en/article/6882-sell-food-and-drinks-in-square-online-store"}
+    where: item setup
+    read: search summary only; WebFetch returned only the help-centre landing page
+    quote: "you can create an item that displays extra information for buyers, such as dietary preferences and allergens"
+  - n: 11
+    claim: >-
+      A Square Online site is set up with Square's own card processing. A developer-forum
+      answer says other processors are not supported; community posts mention PayPal.
+      No official page read settles whether the processor can be swapped.
+    label: VERIFIED-secondary
+    source: {title: "Square help, Manage payment options for your website; Square developer forum", ref: "https://squareup.com/help/gb/en/article/7014-accept-payments ; https://developer.squareup.com/forums/t/third-party-payment-processor/18197"}
+    where: card payments; forum answer
+    read: help page through WebFetch (one fragment); forum as a search summary only
+    quote: "automatically set up with Square's payment processor to accept card payments"
+  - n: 12
+    claim: >-
+      Shopify lets the store owner change the card payment provider, one active at a time.
+      A search summary of Shopify help says third-party providers carry an extra Shopify transaction fee.
+    label: VERIFIED
+    source: {title: "Shopify help, Configuring third-party providers", ref: "https://help.shopify.com/en/manual/payments/third-party-providers/configuring-providers"}
+    where: activating or changing a provider (the fee is from the third-party transaction fees page, summary only)
+    read: the page, through WebFetch
+    quote: "You can have only one credit card payment provider activated at a time."
+  - n: 13
+    claim: >-
+      Per-slot pickup and delivery limits on Shopify are sold as third-party add-on apps
+      (e.g. Zapiet, Pickeasy, Buunto). Shopify's local delivery page read says nothing about
+      slots or capacity, and no official statement that it lacks them was found.
+    label: VERIFIED-secondary
+    source: {title: "App listings and help pages found by search", ref: "https://apps.shopify.com/order-delivery-date-time ; https://buunto.helpscoutdocs.com/article/29-how-to-use-order-limits"}
+    where: listings
+    read: search summary only
+    quote: "per-slot limits disable a slot once it fills (search summary wording, not the page's text)"
+  - n: 14
+    claim: >-
+      Hotplate sells food pre-ordering as one service built around timed drops with limited
+      supply, seller-set open and close times, inventory and pickup windows. The article read
+      does not cover delivery, allergens, payments, ready notices or refunds.
+    label: VERIFIED
+    source: {title: "Hotplate help, How Hotplate works", ref: "https://help.hotplate.com/en/articles/13730387-how-hotplate-works"}
+    where: drops
+    read: the article, through WebFetch
+    quote: "A drop is when a limited supply of product becomes available for purchase all at once."
+  - n: 15
+    claim: >-
+      Candidate cuts. (a) Stop: the whole product is bought as one hosted shop. Findings
+      5-10 show Square Online covering much of it, but per-slot van capacity (6), ready notice
+      for delivery (7), slot release on cancel (8) and payment swap (11) are not shown.
+      (b) Hosted shop platform plus a slot add-on (12, 13), which allows a provider change.
+      (c) Split by domain: catalogue; ordering (basket, order and its states, cancel,
+      staff day list); fulfilment slots and capacity; payment and refund behind a replaceable
+      provider; customer notification. Medusa (1-3) supports catalogue, cart, order, payment
+      and fulfilment as separate domains; slots and notification as their own parts are not
+      shown by any source read. Under every cut the card payment itself is bought (4).
+      Nothing read addresses the rule on customer names and addresses, or later coffee sales.
+    label: INFERRED
+    source: {title: "Reasoning from findings 1-14", ref: "this record"}
+    where: findings 1-14
+    read: not applicable
+    quote: "not applicable"
+conclusion: |
+  Payment is the part clearly bought from outside, and modular platforms keep it behind a
+  replaceable provider. Hosted shops sell most of the other functions as one thing, but the
+  sources read do not show any single product meeting every function as stated. The gaps to
+  check by trial are van capacity per set slot, ready notice for delivery orders, slot release
+  on cancel, allergen display, and changing payment provider. Whether to stop (buy) or split
+  is the builder's choice; this is not a full survey.

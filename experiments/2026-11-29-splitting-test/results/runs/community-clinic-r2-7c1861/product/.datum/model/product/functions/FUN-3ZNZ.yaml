@@ -1,0 +1,20 @@
+id: FUN-3ZNZ
+status: draft
+name: Correct a patient's details
+definition: Lets the front desk change a patient's details, such as a new phone number or a new insurer.
+serves:
+- SCN-2FVB#2
+inputs:
+- name: correction to details
+  holds: the patient and what changes
+  from: front desk
+- name: patient record
+  holds: details and insurance
+  from: FUN-42SH
+outputs:
+- name: corrected patient record
+  to:
+  - FUN-WYM3
+  - FUN-MCY3
+  - FUN-GH35
+  - FUN-WP98

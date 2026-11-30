@@ -1,0 +1,38 @@
+31f255a 2026-11-29 19:04:49 +0100 close functional analysis
+
+ .datum/model/product/steps.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+904a499 2026-11-29 19:04:49 +0100 functional analysis of the product
+
+ .datum/model/product/analysis/ELI-7VR3.yaml  | 55 ++++++++++++++++++++++++++++
+ .datum/model/product/analysis/HAZ-95GC.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-AJQD.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-C9HK.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-T0K2.yaml  |  8 ++++
+ .datum/model/product/analysis/LOS-28QZ.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-2T2X.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-CMDX.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-T9QA.yaml  |  7 ++++
+ .datum/model/product/analysis/SCN-2KKV.yaml  | 18 +++++++++
+ .datum/model/product/analysis/SCN-AV1N.yaml  | 18 +++++++++
+ .datum/model/product/analysis/SCN-CNXH.yaml  | 28 ++++++++++++++
+ .datum/model/product/analysis/SCN-J3BD.yaml  | 18 +++++++++
+ .datum/model/product/analysis/SCN-K01W.yaml  | 15 ++++++++
+ .datum/model/product/analysis/SCN-NWGF.yaml  | 24 ++++++++++++
+ .datum/model/product/analysis/SCN-YWE8.yaml  | 18 +++++++++
+ .datum/model/product/functions/FUN-1J1Y.yaml | 22 +++++++++++
+ .datum/model/product/functions/FUN-2HJS.yaml | 15 ++++++++
+ .datum/model/product/functions/FUN-5C3B.yaml | 16 ++++++++
+ .datum/model/product/functions/FUN-DQRF.yaml | 23 ++++++++++++
+ .datum/model/product/functions/FUN-E4YR.yaml | 31 ++++++++++++++++
+ .datum/model/product/functions/FUN-EYA6.yaml | 18 +++++++++
+ .datum/model/product/functions/FUN-K9NP.yaml | 14 +++++++
+ .datum/model/product/functions/FUN-P9GT.yaml | 17 +++++++++
+ .datum/model/product/functions/FUN-RR8H.yaml | 23 ++++++++++++
+ .datum/model/product/functions/FUN-RVW9.yaml | 14 +++++++
+ .datum/model/product/functions/FUN-T4EN.yaml | 16 ++++++++
+ .datum/model/product/functions/FUN-VGKE.yaml | 15 ++++++++
+ .datum/model/product/functions/FUN-ZS3A.yaml | 22 +++++++++++
+ .datum/model/product/steps.yaml              |  2 +
+ CLAUDE.md                                    |  1 +
+ 31 files changed, 506 insertions(+)

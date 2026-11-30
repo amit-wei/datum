@@ -1,0 +1,15 @@
+id: SCN-4NWX
+status: draft
+name: The caller cannot be identified
+kind: failure
+trigger: The assistant cannot match the caller to a patient.
+steps:
+- n: 1
+  by: product
+  what: Tries to identify the caller.
+- n: 2
+  by: product
+  what: Gives no patient information and hands the call to staff.
+outcome: Nothing about any patient is given out.
+needs:
+- ELI-10G8#4

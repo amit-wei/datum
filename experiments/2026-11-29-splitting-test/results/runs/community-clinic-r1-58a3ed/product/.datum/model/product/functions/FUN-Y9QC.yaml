@@ -1,0 +1,16 @@
+id: FUN-Y9QC
+status: draft
+name: Write a visit note
+definition: Lets a clinician write what was found and done at a visit, against the patient's record.
+serves:
+- SCN-5E91#5
+inputs:
+- name: note
+  holds: what was found, assessed and done
+  from: clinician
+outputs:
+- name: visit note
+  to:
+  - FUN-ADZQ
+  - FUN-1AFX
+  - FUN-GH35

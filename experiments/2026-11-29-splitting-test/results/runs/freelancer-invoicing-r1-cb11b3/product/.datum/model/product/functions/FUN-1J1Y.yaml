@@ -1,0 +1,22 @@
+id: FUN-1J1Y
+status: draft
+name: Find the overdue invoices
+definition: Each day, lists the invoices sent whose due date has passed and that are not fully paid.
+serves:
+- SCN-AV1N#1
+inputs:
+- name: today's date
+  from: clock
+- name: invoice
+  from: FUN-E4YR
+- name: invoice sent
+  from: FUN-P9GT
+- name: payment
+  from: FUN-EYA6
+- name: credit note
+  from: FUN-ZS3A
+outputs:
+- name: overdue invoices
+  to:
+  - FUN-T4EN
+  - FUN-RR8H

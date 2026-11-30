@@ -1,0 +1,24 @@
+id: FUN-A2FC
+status: draft
+name: Read the humidity
+definition: Takes the air humidity in the greenhouse from its sensor at times, and tells when the sensor
+  gives nothing.
+serves:
+- SCN-HCZZ#1
+- SCN-CYZS#1
+- SCN-FN4J#1
+inputs:
+- name: air humidity
+  holds: what the humidity sensor measures
+  from: humidity sensor
+outputs:
+- name: humidity reading
+  to:
+  - FUN-744S
+  - FUN-24PJ
+  - FUN-MYGC
+  - FUN-B59M
+- name: sensor fault
+  to:
+  - FUN-F1TK
+  - FUN-744S

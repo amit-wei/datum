@@ -1,0 +1,19 @@
+id: FUN-2XJK
+status: draft
+name: Build an order
+definition: Lets a customer choose products and amounts and see the total, before choosing how to receive
+  them.
+serves:
+- SCN-GJ80#3
+- SCN-CK0Y#2
+inputs:
+- name: chosen products
+  holds: products and amounts
+  from: customer
+- name: catalogue
+  from: FUN-QXVN
+outputs:
+- name: basket
+  holds: products, amounts and total
+  to:
+  - FUN-NR3Q

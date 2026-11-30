@@ -1,0 +1,28 @@
+id: SCN-CNXH
+status: draft
+name: Set up a client
+kind: main
+trigger: The freelancer takes on a client.
+steps:
+- n: 1
+  by: user
+  what: Gives the client's name, address, country and currency.
+- n: 2
+  by: product
+  what: Keeps the client details.
+- n: 3
+  by: user
+  what: Gives the hourly rate.
+- n: 4
+  by: product
+  what: Keeps the rate.
+- n: 5
+  by: user
+  what: Gives the country's tax and wording.
+- n: 6
+  by: product
+  what: Keeps the tax rules.
+outcome: The client can be billed correctly.
+needs:
+- ELI-7VR3#3
+- ELI-7VR3#4

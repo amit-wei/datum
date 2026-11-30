@@ -1,0 +1,18 @@
+id: SCN-YWE8
+status: draft
+name: Correct a sent invoice
+kind: failure
+trigger: An invoice already sent turns out wrong.
+steps:
+- n: 1
+  by: user
+  what: Says what is wrong and the amount to take off.
+- n: 2
+  by: product
+  what: Issues a credit note against the invoice.
+- n: 3
+  by: product
+  what: Leaves the original as it was sent.
+outcome: The record shows the original and its correction.
+needs:
+- ELI-7VR3#7

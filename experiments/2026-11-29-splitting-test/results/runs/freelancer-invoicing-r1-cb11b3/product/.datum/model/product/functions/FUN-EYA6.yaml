@@ -1,0 +1,18 @@
+id: FUN-EYA6
+status: draft
+name: Record a payment
+definition: Lets the freelancer record that a client has paid an invoice, in full or in part, and when.
+serves:
+- SCN-J3BD#2
+inputs:
+- name: payment received
+  holds: invoice, amount and date
+  from: freelancer
+- name: invoice
+  from: FUN-E4YR
+outputs:
+- name: payment
+  to:
+  - FUN-1J1Y
+  - FUN-RR8H
+  - FUN-DQRF

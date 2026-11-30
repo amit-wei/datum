@@ -1,0 +1,21 @@
+id: SCN-VC2R
+status: draft
+name: Move the radio
+kind: variation
+trigger: The operator wants another frequency.
+steps:
+- n: 1
+  by: user
+  what: Types the frequency wanted.
+- n: 2
+  by: product
+  what: Sends it to the radio.
+- n: 3
+  by: product
+  what: Reads back the radio's frequency and mode.
+- n: 4
+  by: product
+  what: Shows it to the operator.
+outcome: The radio is on the new frequency and the display agrees.
+needs:
+- ELI-SQZB#3

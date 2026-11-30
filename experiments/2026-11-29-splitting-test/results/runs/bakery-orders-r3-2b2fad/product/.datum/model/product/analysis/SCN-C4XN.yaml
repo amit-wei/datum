@@ -1,0 +1,12 @@
+id: SCN-C4XN
+status: draft
+name: A held delivery order is not paid in time
+kind: failure
+trigger: The time a slot is held for an unpaid order runs out, whether payment failed or the customer left.
+steps:
+- n: 1
+  by: product
+  what: Frees the held place in the slot.
+outcome: The place can be picked again.
+needs:
+- ELI-ABJA#5

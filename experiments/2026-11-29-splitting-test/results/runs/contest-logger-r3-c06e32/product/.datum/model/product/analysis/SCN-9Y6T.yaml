@@ -1,0 +1,16 @@
+id: SCN-9Y6T
+status: draft
+name: Correct a contact
+kind: variation
+trigger: The operator finds a mistake in a logged contact.
+steps:
+- n: 1
+  by: user
+  what: Changes the contact or deletes it.
+- n: 2
+  by: product
+  what: Takes the correction and updates the log and score.
+outcome: The log is right.
+needs:
+- ELI-SQZB#1
+- ELI-SQZB#5

@@ -1,0 +1,17 @@
+id: FUN-M6B6
+status: draft
+name: Free an unpaid slot hold
+definition: Ends the hold on a slot when its time runs out with no place taken for a paid order, so the place
+  can be picked again.
+serves:
+- SCN-C4XN#1
+inputs:
+- name: slot held
+  from: FUN-TXKZ
+- name: slot taken
+  from: FUN-7876
+outputs:
+- name: unpaid slot freed
+  holds: which order's place in which slot
+  to:
+  - FUN-NK0B

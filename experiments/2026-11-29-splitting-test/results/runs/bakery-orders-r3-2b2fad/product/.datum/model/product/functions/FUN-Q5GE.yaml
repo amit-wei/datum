@@ -1,0 +1,21 @@
+id: FUN-Q5GE
+status: draft
+name: Mark an order ready
+definition: Lets the bakery staff say that an order has been baked and packed and is ready to be collected
+  or sent out.
+serves:
+- SCN-8GJ8#3
+inputs:
+- name: ready mark
+  holds: which order
+  from: bakery staff
+- name: confirmed order
+  from: FUN-JHPR
+outputs:
+- name: order marked ready
+  holds: products, amounts, total, the day, name, mobile number, pickup or delivery, and for a delivery the address and slot
+  to:
+  - FUN-PEWC
+  - FUN-K0WA
+  - FUN-549N
+  - FUN-B74H

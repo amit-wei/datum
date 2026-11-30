@@ -1,0 +1,19 @@
+id: FUN-1APT
+status: draft
+name: Correct or delete a contact
+definition: Lets the operator change the details of a logged contact or take it out of the log.
+serves:
+- SCN-9Y6T#2
+inputs:
+- name: correction
+  holds: the contact and what to change, or to delete
+  from: operator
+- name: logged contacts
+  from: FUN-K1WW
+outputs:
+- name: corrected log
+  to:
+  - FUN-ZZ5Q
+  - FUN-TF4C
+  - FUN-8VQA
+  - FUN-V9GC

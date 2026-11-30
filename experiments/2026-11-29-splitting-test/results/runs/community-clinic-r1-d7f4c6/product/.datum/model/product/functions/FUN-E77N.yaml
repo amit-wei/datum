@@ -1,0 +1,15 @@
+id: FUN-E77N
+status: draft
+name: Record the services of a visit
+definition: Lets a clinician or the front desk record which services were given at a visit, so they can
+  be billed.
+serves:
+- SCN-5E91#6
+inputs:
+- name: services given
+  holds: the visit and each service
+  from: clinician
+outputs:
+- name: services of a visit
+  to:
+  - FUN-GH35

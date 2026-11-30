@@ -1,0 +1,7 @@
+id: LOS-6N98
+status: draft
+statement: The bakery takes more deliveries for a slot than it can make.
+to:
+- builder
+from:
+- ELI-ABJA#5

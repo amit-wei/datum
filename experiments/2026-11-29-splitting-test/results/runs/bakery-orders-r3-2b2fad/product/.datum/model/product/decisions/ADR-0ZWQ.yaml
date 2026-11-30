@@ -1,0 +1,83 @@
+id: ADR-0ZWQ
+status: proposed
+decision: The product splits into catalogue (PRT-1ND1), orders (PRT-YAX4), delivery slots (PRT-6XM9) and
+  payments (PRT-MBHD).
+reason: >-
+  Payments passes the change test: the provider may change (ELI-ABJA#12), which touches FUN-0K98 and
+  FUN-WQZF; the others should see only paid, failed and refunded. Catalogue passes the model test: there a
+  "product" is an entry with description (showing allergens, ELI-ABJA#9) and picture that can be "withdrawn" (FUN-QXVN); in an
+  order it is something chosen, with an amount, counted in the total, and "withdrawn" is not a state of
+  an order. The basket (FUN-2XJK) only uses the catalogue. No change to how products are described is
+  claimed: drinks may be added (ELI-ABJA#12), and it is only assumed that they are ordered like any other
+  product (ELI-VBJZ#1); if they need choices per order, orders change and the cut must be looked at again.
+  Delivery slots passes the model
+  test: "free" means a slot has room, and "held" and "taken" count against its capacity ("held": ELI-VBJZ#6); outside it an order
+  only has a slot. Orders passes the model test: "confirmed", "ready", "cancelled" and "turned down" are states of an
+  order's life, and "ready" has no meaning for a product, slot or payment.
+  Constraints: card payment online (ELI-ABJA#4) falls in payments. The owner changes products and slots
+  alone (ELI-ABJA#11), which catalogue and delivery slots must each allow, as must any bought service.
+  Customer data goes to no one else (ELI-ABJA#10); it passes through orders, slots and payments, and limits
+  what any bought service may get. The lost paid order and the overfull slot (ELI-ABJA#5) span orders,
+  slots and payments, so requirements and interfaces must cover those handovers. A late payment is confirmed
+  or turned down by whether the slot has room (ELI-HWTF#1), in delivery slots and orders. Access limits
+  (ELI-HWTF#2) span catalogue, delivery slots and orders; each, and any bought service, must allow them.
+alternatives:
+- option: Stop, and buy or build the product as one thing, such as a hosted shop.
+  why_not: Candidates pass the tests, so the stop condition is not met. RES-29FW, not a full survey, showed no
+    single product meeting every function as stated. A service can still be bought for a child. The builder
+    left this choice to the agent (ELI-VBJZ#4).
+- option: A hosted shop platform with a slot add-on (RES-29FW#15, cut b), which could allow changing provider.
+  why_not: It is a way to buy, not a different cut, and the candidates that pass still pass. RES-29FW#13 saw
+    slot add-ons only in search summaries. A platform can still be chosen for children in synthesis.
+- option: A separate pricing part (RES-29FW#1).
+  why_not: The functions have only a product's price and a total; no pricing rule or separate vocabulary.
+- option: A separate inventory part (RES-29FW#1).
+  why_not: No function counts stock. "Sold out today" is a mark staff set on a catalogue product (FUN-QXVN).
+- option: A separate customer messages part (FUN-K0WA and confirmations).
+  why_not: No change of message method is planned for (ELI-VBJZ#2), and it has no vocabulary of its own
+    beyond the order's states.
+- option: A separate basket or storefront part (FUN-2XJK, FUN-NR3Q).
+  why_not: The basket is the order before payment. No decision or separate vocabulary tells them apart.
+- option: Customer side and staff side.
+  why_not: A cut by who uses it; both work on the same orders, products and slots.
+- option: Frontend, backend and database.
+  why_not: A cut by layer, with nothing forcing it. Units are for synthesis.
+- option: One part per processing step (choose, pay, confirm, fulfil).
+  why_not: Each would change with every change to the order's data.
+- option: A separate users and sign-in part (RES-29FW#1, User and Auth).
+  why_not: ELI-HWTF#2 limits who may use other parts' functions. No function holds a user model of its own,
+    and no change to how people are identified is planned.
+- option: A customer data part (HAZ-3FQ2).
+  why_not: No decision likely to change or separate vocabulary was found; it would only add an interface.
+drivers:
+- ELI-ABJA#4
+- ELI-ABJA#5
+- ELI-ABJA#9
+- ELI-ABJA#10
+- ELI-ABJA#11
+- ELI-ABJA#12
+- ELI-VBJZ#1
+- ELI-VBJZ#2
+- ELI-VBJZ#3
+- ELI-VBJZ#4
+- ELI-VBJZ#6
+- ELI-HWTF#1
+- ELI-HWTF#2
+- FUN-QXVN
+- FUN-BN3K
+- FUN-2XJK
+- FUN-NR3Q
+- FUN-TXKZ
+- FUN-NK0B
+- FUN-0K98
+- FUN-JHPR
+- FUN-PEWC
+- FUN-Q5GE
+- FUN-K0WA
+- FUN-549N
+- FUN-WQZF
+- FUN-B74H
+- FUN-7876
+- FUN-M6B6
+evidence:
+- RES-29FW

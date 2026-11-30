@@ -1,0 +1,22 @@
+id: SCN-4Y8S
+status: draft
+name: Payment does not go through
+kind: failure
+trigger: A customer's payment fails.
+steps:
+- n: 1
+  by: user
+  what: Pays.
+- n: 2
+  by: product
+  what: Tells the customer the payment failed and holds no confirmed order.
+- n: 3
+  by: product
+  what: For a delivery order, holds the slot while the customer can still try again, and frees it if the
+    hold runs out unpaid.
+outcome: No order is taken without payment, the customer can try again, and an unpaid order does not keep
+  a delivery slot.
+needs:
+- ELI-BS85#3
+- ELI-ABJA#4
+- ELI-ABJA#5

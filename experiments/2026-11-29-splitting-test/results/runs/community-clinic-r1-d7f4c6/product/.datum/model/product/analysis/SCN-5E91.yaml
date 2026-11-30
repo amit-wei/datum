@@ -1,0 +1,27 @@
+id: SCN-5E91
+status: draft
+name: See a patient and write the note
+kind: main
+trigger: A clinician sees a patient.
+steps:
+- n: 1
+  by: product
+  what: Shows the clinician the day's appointments.
+- n: 2
+  by: product
+  what: Finds the patient.
+- n: 3
+  by: product
+  what: Shows the notes of earlier visits.
+- n: 4
+  by: user
+  what: Sees the patient.
+- n: 5
+  by: product
+  what: Takes the visit note.
+- n: 6
+  by: product
+  what: Records the services given.
+outcome: The visit is on record.
+needs:
+- ELI-10G8#7

@@ -1,0 +1,7 @@
+id: LOS-5D43
+status: draft
+statement: A failed sensor goes unnoticed.
+to:
+- builder
+from:
+- ELI-TAJR#6

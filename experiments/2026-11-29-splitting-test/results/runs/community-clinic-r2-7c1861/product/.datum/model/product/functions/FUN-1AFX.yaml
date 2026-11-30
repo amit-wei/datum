@@ -1,0 +1,17 @@
+id: FUN-1AFX
+status: draft
+name: Amend a visit note
+definition: Lets a clinician add a correction to a note already written, leaving the original readable.
+serves:
+- SCN-08AC#2
+inputs:
+- name: amendment
+  holds: the note and the correction
+  from: clinician
+- name: visit note
+  from: FUN-Y9QC
+outputs:
+- name: amended note
+  to:
+  - FUN-ADZQ
+  - FUN-GH35

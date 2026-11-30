@@ -1,0 +1,23 @@
+id: FUN-8VQA
+status: draft
+name: Export the log for submission
+definition: Writes the log in the format the contest asks for, with the entry details, to send to the
+  organisers.
+serves:
+- SCN-7F8W#1
+inputs:
+- name: station details
+  from: FUN-CP3A
+- name: submission format
+  from: FUN-2KF1
+- name: logged contacts
+  from: FUN-K1WW
+- name: corrected log
+  from: FUN-1APT
+- name: contest in use
+  from: FUN-EBYV
+outputs:
+- name: submission file
+  to:
+  - operator
+  - contest organisers

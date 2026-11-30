@@ -1,0 +1,20 @@
+id: FUN-WQZF
+status: draft
+name: Refund an order that will not be filled
+definition: Gives the customer back the money paid for an order that was cancelled or turned down.
+serves:
+- SCN-B4GG#3
+- SCN-6V9N#2
+inputs:
+- name: cancelled order
+  holds: what was paid
+  from: FUN-549N
+- name: payment
+  holds: what was paid and how
+  from: FUN-0K98
+- name: paid order turned down
+  from: FUN-7876
+outputs:
+- name: refund
+  to:
+  - customer

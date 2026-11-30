@@ -1,0 +1,24 @@
+id: FUN-1G4R
+status: draft
+name: Show who has opened a patient's record
+definition: Shows the clinic manager who looked at a patient's record and when.
+serves:
+- SCN-78V8#5
+inputs:
+- name: patient to check
+  from: clinic manager
+- name: record opened
+  from: FUN-WYM3
+- name: record opened
+  from: FUN-ADZQ
+- name: record opened
+  from: FUN-5M04
+outputs:
+- name: access history
+  to:
+  - clinic manager
+rationale: >-
+  A record is opened when a person at the clinic is shown a patient's notes, or record details beyond
+  the name. A name on the day's list, a handover, the call review or a confirmation does not count, as
+  routine entries would bury the openings the manager looks for, nor does automatic use such as
+  identifying a caller. The designer's choice, left to it by the builder (ELI-CQBP#1).

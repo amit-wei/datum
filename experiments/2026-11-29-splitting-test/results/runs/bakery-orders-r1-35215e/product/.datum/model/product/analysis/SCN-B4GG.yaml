@@ -1,0 +1,21 @@
+id: SCN-B4GG
+status: draft
+name: A customer cancels
+kind: variation
+trigger: A customer no longer wants an order that is not ready.
+steps:
+- n: 1
+  by: user
+  what: Asks to cancel.
+- n: 2
+  by: product
+  what: Cancels the order and frees its delivery slot.
+- n: 3
+  by: product
+  what: Gives the money back.
+- n: 4
+  by: product
+  what: Shows the order as cancelled.
+outcome: The order is cancelled and refunded.
+needs:
+- ELI-ABJA#7

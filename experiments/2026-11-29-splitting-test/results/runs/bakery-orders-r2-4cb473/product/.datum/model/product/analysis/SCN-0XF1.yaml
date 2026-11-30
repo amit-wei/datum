@@ -1,0 +1,22 @@
+id: SCN-0XF1
+status: draft
+name: The bakery changes what it offers
+kind: variation
+trigger: The bakery changes products or delivery times.
+steps:
+- n: 1
+  by: user
+  what: Adds, changes or withdraws a product, or marks it sold out.
+- n: 2
+  by: product
+  what: Takes the change to the catalogue.
+- n: 3
+  by: user
+  what: States days and times for deliveries.
+- n: 4
+  by: product
+  what: Takes the slots offered.
+outcome: Customers see the new catalogue and slots.
+needs:
+- ELI-ABJA#8
+- ELI-ABJA#11

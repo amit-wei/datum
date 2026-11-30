@@ -1,0 +1,15 @@
+id: FUN-VGKE
+status: draft
+name: Record an item to bill
+definition: Lets the freelancer record something other than time to bill a client for, such as a licence
+  or travel, with its price.
+serves:
+- SCN-2KKV#3
+inputs:
+- name: item
+  holds: client, description and price
+  from: freelancer
+outputs:
+- name: recorded item
+  to:
+  - FUN-E4YR

@@ -1,0 +1,78 @@
+id: ADR-QG37
+status: proposed
+decision: The product splits into five children - patient-records, appointments, reminders, phone-assistant
+  and claims.
+reason: >-
+  phone-assistant passes the change test on the builder's word: it is a trial that may be dropped while
+  the rest is kept (ELI-10G8#12). It holds the call functions, the manager's call review and the opening
+  hours, whose only user in the functions is FUN-MQME. Placing the opening hours there assumes they have
+  no use without the assistant.
+  claims passes the change test on the builder's word: the insurers billed may change (ELI-10G8#12) and
+  have their own rules (ELI-10G8#10). It also has its own vocabulary (claim, service, rejected). FUN-E77N
+  is there because services are recorded to be billed and only FUN-GH35 uses them. This assumes that what
+  is recorded as a service follows billing needs; it would not hold if services served clinical use too.
+  reminders passes the change test on design knowledge, not the builder's word. The decision is how a
+  patient is reached by reminder: the outside text service, and what a patient permits on it. The service
+  touches FUN-MCY3 (sending) and FUN-ZP3P (replies). A change of how patients are reached, such as another
+  channel, would also change FUN-E7Z0, which holds whether reminders are wanted and on which number.
+  Nothing from the builder says the service, the channel or consent handling will change.
+  patient-records passes the model test: here the "record" is the patient's, with an "amendment" added
+  beside an original note (FUN-1AFX, ELI-10G8#7) and a "record opened" event that makes up the access
+  history (FUN-WYM3, FUN-ADZQ, FUN-1G4R). Outside, "record" in "call record" (FUN-YFF3) is a log of a
+  call, and "amendment" has no meaning: a claim is fixed by a correction and prepared again (FUN-GH35).
+  Claims reads the amended note but neither makes amendments nor keeps the original.
+  appointments passes the model test: "working hours" are the times a clinician sees patients, set in
+  FUN-1F2N and used only by FUN-N4JA to work out free times against bookings. The term appears in no
+  function outside this child; the clinic's "opening hours" (FUN-SV7W) are a different thing.
+  On 2026-11-30 the builder was asked about clinic closures, what counts as opening a record, the use of
+  services, expected changes to reminders, and agreement to this split. Each answer was "No preference,
+  you decide". That is evidence for neither side and is not agreement. The following are decided from
+  design knowledge. Services stay in claims, taken to be recorded for billing, since what was done for
+  care is written in the visit note (FUN-Y9QC); this stops holding if clinical work uses the service
+  list. reminders stays a child, since an outside text service is likely to change; nothing is known
+  about changes to consent handling. The placement of opening hours and of the access history follows
+  the functions as they stand.
+  Asked later the same day about logging every time staff see notes or personal details, the builder
+  answered by quoting ELI-10G8#5. The quote restates the need without saying what counts as opening a
+  record, so it is not taken as approval and no logging is added. To "you decide", given again for the
+  split and for closures limiting bookings, the same applies as above: the split is not agreed and
+  that change is not made.
+alternatives:
+- option: Stop, and buy or build the whole product as one practice management system
+  why_not: Several candidates pass the tests, among them two changes the builder expects (dropping the
+    assistant, changing insurers). Vendors do bundle much of this core (RES-JD6K), and that research did
+    not check whether any product covers every function. Buying remains open to each child.
+- option: One core child holding patient records and appointments
+  why_not: Each passes the model test with its own terms (amendment and record opened; working hours), so
+    one child would hold two models. The sources seen bundle them (RES-JD6K), which bears on what to buy,
+    not on these tests. No change the builder expects separates them.
+- option: Visit notes as a child apart from the patient register
+  why_not: By judgement, they are one model. A note is written against the patient's record (FUN-Y9QC),
+    and opening the details or the notes is the same "record opened" event (FUN-WYM3, FUN-ADZQ,
+    FUN-1G4R). A cut would spread that record and its access history over two children. "Amendment"
+    is one rule within this record, and no open choice found separates notes from it.
+- option: The access history as its own child
+  why_not: In the functions as they stand it is made only from openings of the patient record
+    (FUN-WYM3, FUN-ADZQ), and no open choice or separate vocabulary sets it apart. Whether these also
+    count as opening a record under ELI-10G8#5 is open - changing details or amending a note (FUN-3ZNZ,
+    FUN-1AFX), and seeing patient information in the day list (FUN-K055), claims (FUN-GH35, FUN-5M04), a
+    handed-over call (FUN-XGTJ) or caller matching (FUN-WP98). Revisit if any outside patient-records does.
+- option: The insurer connection (sending and answers) apart from claim preparation
+  why_not: By design knowledge, not the builder's word, a change of insurer can change both what a claim
+    holds and how it is sent, so FUN-GH35, FUN-E3GM and FUN-C58C would change together. A clearinghouse,
+    if one is used (RES-JD6K), could by design knowledge be swapped alone, touching FUN-E3GM and FUN-C58C.
+    Nothing yet says one is used here. It is a cut inside claims, for that part's own splitting step.
+- option: Opening hours (FUN-SV7W) in appointments, or otherwise outside the removable assistant
+  why_not: In the functions as agreed only FUN-MQME uses them, and FUN-N4JA works out free times without
+    them. This does not hold if the builder wants clinic closures to limit bookings or wants the hours
+    kept without the assistant (ELI-10G8#11 has them changing hours themselves). That question is open. Having closures limit bookings would
+    add scope. It is recommended, and is not made without the builder's yes.
+- option: The call record and its review apart from the phone assistant
+  why_not: They exist only for calls the assistant takes, and would be dropped or changed with it.
+- option: Front end, back end and database, or one child per kind of user
+  why_not: Cuts by technology or by who uses it, which hide no decision. Where things run is for synthesis.
+drivers: [ELI-10G8#3, ELI-10G8#5, ELI-10G8#6, ELI-10G8#7, ELI-10G8#8, ELI-10G8#10, ELI-10G8#11,
+  ELI-10G8#12, FUN-1F2N, FUN-N4JA, FUN-SV7W, FUN-MQME, FUN-E7Z0, FUN-MCY3, FUN-ZP3P, FUN-WYM3, FUN-Y9QC,
+  FUN-1AFX, FUN-ADZQ, FUN-1G4R, FUN-3ZNZ, FUN-K055, FUN-5M04, FUN-XGTJ,
+  FUN-WP98, FUN-YFF3, FUN-E77N, FUN-GH35, FUN-E3GM, FUN-C58C]
+evidence: [RES-JD6K]

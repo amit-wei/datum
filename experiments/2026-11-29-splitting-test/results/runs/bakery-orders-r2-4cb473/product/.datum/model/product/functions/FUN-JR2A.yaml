@@ -1,0 +1,24 @@
+id: FUN-JR2A
+status: draft
+name: Free an unpaid delivery slot
+definition: Frees a held delivery slot when its order is not paid for in time, so that it can be offered
+  again. A hold does not end while a payment is under way. The slot of a confirmed order stays taken.
+serves:
+- SCN-H894#1
+inputs:
+- name: slot held
+  holds: which slot, for which order
+  from: FUN-TXKZ
+- name: confirmed order
+  from: FUN-JHPR
+- name: payment progress
+  holds: that a payment for the order has started or failed
+  from: FUN-0K98
+outputs:
+- name: unpaid slot freed
+  to:
+  - FUN-NK0B
+- name: hold ended
+  holds: for which order
+  to:
+  - FUN-0K98

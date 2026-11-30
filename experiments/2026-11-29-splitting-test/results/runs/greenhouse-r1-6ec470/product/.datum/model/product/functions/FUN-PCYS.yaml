@@ -1,0 +1,16 @@
+id: FUN-PCYS
+status: draft
+name: Show the history
+definition: Shows the grower the readings and actions over a period they choose, as a list or a plot.
+serves:
+- SCN-HTBZ#3
+inputs:
+- name: period to look at
+  holds: the start and end
+  from: grower
+- name: history
+  from: FUN-24PJ
+outputs:
+- name: history view
+  to:
+  - grower

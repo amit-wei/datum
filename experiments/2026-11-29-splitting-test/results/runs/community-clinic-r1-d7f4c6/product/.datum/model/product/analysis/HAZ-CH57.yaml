@@ -1,0 +1,9 @@
+id: HAZ-CH57
+status: draft
+statement: The part shows a patient's record to someone without a reason.
+losses:
+- LOS-9FJ0
+arises_from:
+- FUN-WYM3
+- FUN-ADZQ
+- FUN-1G4R

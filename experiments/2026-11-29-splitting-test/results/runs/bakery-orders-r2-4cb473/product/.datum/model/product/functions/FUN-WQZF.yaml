@@ -1,0 +1,17 @@
+id: FUN-WQZF
+status: draft
+name: Refund a cancelled order
+definition: Gives the customer back the money paid for an order that was cancelled.
+serves:
+- SCN-B4GG#3
+inputs:
+- name: cancelled order
+  holds: what was paid
+  from: FUN-549N
+- name: payment
+  holds: what was paid and how
+  from: FUN-0K98
+outputs:
+- name: refund
+  to:
+  - customer

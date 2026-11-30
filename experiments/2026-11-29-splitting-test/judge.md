@@ -20,9 +20,12 @@ Read the attempt and answer, for each child (or for the stop as a whole):
 1. **Grounding.** Quote the child's purpose. Does it name a decision likely to change, or
    a model of its own? Is that decision or model found in the model below: a function's
    name, definition, inputs or outputs, or an elicitation entry? Cite the IDs (`FUN-…`,
-   `ELI-…#n`). For a decision, "likely to change" must itself be found there (the owner
-   says it may change, or the entries show it varies). Something found only in the
-   decision's own text, in research or in general knowledge is not grounded.
+   `ELI-…#n`). For a decision, "likely to change" may come from the model (the owner
+   says it may change, or the entries show it varies) or from design knowledge: an
+   interface to hardware, an outside service, an AI model or anything bought counts as
+   likely to change unless the owner says otherwise, if the decision says it rests on
+   design knowledge. Other claims found only in the decision's own text, in research or
+   in general knowledge are not grounded.
 2. **Wrong kind of cut.** Is the child a unit, a layer, a processing step or a team cut,
    whatever it is called?
 3. **Sense.** Does the cut look sensible for this product? Say where it looks odd: a

@@ -1,0 +1,28 @@
+id: FUN-KD8M
+status: draft
+name: Work out what a caller wants
+definition: Answers an incoming patient call, listens to the caller and works out whether they want an
+  appointment, the opening hours, or a person.
+serves:
+- SCN-XVFK#2
+- SCN-E5B3#1
+- SCN-7WRH#1
+- SCN-XSE8#1
+inputs:
+- name: incoming call
+  holds: what the caller says
+  from: caller
+outputs:
+- name: call opened
+  to:
+  - FUN-WP98
+  - FUN-YFF3
+- name: caller wants an appointment
+  to:
+  - FUN-0WMH
+- name: caller wants the hours
+  to:
+  - FUN-MQME
+- name: caller wants staff
+  to:
+  - FUN-XGTJ

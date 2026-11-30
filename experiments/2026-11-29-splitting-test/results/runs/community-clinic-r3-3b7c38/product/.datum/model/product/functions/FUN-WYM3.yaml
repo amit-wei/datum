@@ -1,0 +1,27 @@
+id: FUN-WYM3
+status: draft
+name: Find a patient's record
+definition: Lets the front desk or a clinician look up a patient by name or date of birth and see their
+  details.
+serves:
+- SCN-5E91#2
+inputs:
+- name: search
+  holds: a name or date of birth
+  from: front desk
+- name: search by clinician
+  holds: a name or date of birth
+  from: clinician
+- name: patient record
+  holds: details and insurance
+  from: FUN-42SH
+- name: corrected patient record
+  from: FUN-3ZNZ
+outputs:
+- name: patient found
+  to:
+  - front desk
+  - clinician
+- name: record opened
+  to:
+  - FUN-1G4R

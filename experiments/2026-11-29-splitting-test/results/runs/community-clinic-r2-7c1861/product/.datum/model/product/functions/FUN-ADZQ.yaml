@@ -1,0 +1,22 @@
+id: FUN-ADZQ
+status: draft
+name: Show a patient's notes
+definition: Shows a clinician the notes of a patient's earlier visits, with any amendments.
+serves:
+- SCN-5E91#3
+inputs:
+- name: patient wanted
+  from: clinician
+- name: visit note
+  from: FUN-Y9QC
+- name: amended note
+  from: FUN-1AFX
+outputs:
+- name: patient's notes
+  holds: the notes and amendments of earlier visits
+  to:
+  - clinician
+- name: record opened
+  holds: who looked, at whose record and when
+  to:
+  - FUN-1G4R

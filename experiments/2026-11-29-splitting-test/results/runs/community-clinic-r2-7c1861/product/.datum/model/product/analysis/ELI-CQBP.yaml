@@ -1,0 +1,30 @@
+id: ELI-CQBP
+date: "2026-11-30"
+entries:
+- n: 1
+  question: What counts as opening a record? Proposed - any time staff are shown a patient's details or
+    notes, including on claim screens; automatic use, such as identifying a caller, does not count.
+  answer: No preference, you decide.
+- n: 2
+  question: Without the phone assistant nothing reads or shows the opening hours. Proposed - add nothing
+    now.
+  answer: No preference, you decide.
+- n: 3
+  question: Does your opening-hours answer put setting the opening hours in scheduling?
+  answer: "What I've said is that after the first setup I need to change hours and clinician times myself
+    (ELI-10G8#11), and that the phone assistant should be able to tell patients our opening hours (ELI-10G8#3).
+    On whether that puts setting hours in Scheduling: No preference, you decide."
+- n: 4
+  question: Assumption - nothing requires old call records to be kept or viewed once the assistant is
+    dropped.
+  answer: No preference, you decide.
+- n: 5
+  question: Assumption - services given are recorded only for billing.
+  answer: No preference, you decide.
+- n: 6
+  question: Do you expect to change the texting service?
+  answer: No preference, you decide.
+- n: 7
+  question: Do you agree the five parts and their purposes, and closing both steps, including the changed
+    functional analysis, and committing?
+  answer: No preference, you decide.

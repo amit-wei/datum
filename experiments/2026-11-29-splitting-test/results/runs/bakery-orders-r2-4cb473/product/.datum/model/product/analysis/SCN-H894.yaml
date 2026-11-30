@@ -1,0 +1,19 @@
+id: SCN-H894
+status: draft
+name: A delivery order is not paid in time
+kind: failure
+trigger: The time to pay for a held delivery slot runs out with no payment made or under way.
+steps:
+- n: 1
+  by: product
+  what: Frees the slot held for the order.
+- n: 2
+  by: user
+  what: Tries to pay.
+- n: 3
+  by: product
+  what: Takes no money and tells the customer to choose a slot again.
+outcome: No unpaid order keeps a delivery slot, and no payment is taken for a slot no longer held.
+needs:
+- ELI-ABJA#5
+- ELI-FDC6#4

@@ -1,0 +1,80 @@
+id: ADR-VN80
+status: proposed
+decision: The product splits into sensing, equipment, control and alerting.
+reason: >-
+  Sensing passes the change test: which sensor devices are used and how each is read affects
+  FUN-3K2D, FUN-A2FC and FUN-05B8. Equipment passes it too: which motors and pumps are used and how
+  they are driven affects FUN-F3XK and FUN-6K9W. Both rest on design knowledge alone (an interface
+  to hardware, ELI-TAJR#2); the builder left this to the designer (ELI-TAJR#12), which is not
+  evidence either way. No upkeep by the builder (ELI-TAJR#11) does not say that devices or outside
+  services will stay the same. Control passes the model test: a rule
+  (FUN-563X) and a schedule (FUN-X02B) are what FUN-744S and FUN-0T69 act on; outside control no
+  function uses either, and the grower's other conditions, the alert limits (FUN-68TR), move no
+  equipment. Alerting passes the change test: the way a message reaches the grower's phone, the
+  output of FUN-B59M and FUN-F1TK, is taken to rely on an outside service. That is design knowledge,
+  the builder having left it to the designer (ELI-TAJR#12), supported by secondary and inferred findings (RES-MWRZ findings 5, 7
+  and 10; Home Assistant's local push is a partial exception). FUN-68TR sits with them because the
+  limits are used only by FUN-B59M. Keeping control on its own, apart from alerting, lets the
+  rules carry no dependence on the outside service when the network is gone (ELI-TAJR#9); whether
+  they run through network loss and power cuts is for requirements and synthesis. FUN-24PJ and FUN-PCYS go
+  to control because the history is there to judge the rules (ELI-TAJR#7). FUN-MYGC goes with them as
+  a design judgement of its own: it shows the same readings, vent states and pump runs that the
+  history keeps, a separate child for these views fails both tests, and dividing it between sensing
+  and equipment would split one view. The
+  placement of all three is a design judgement, not something either test shows: it widens control beyond its
+  rule and schedule model, and control's own splitting tests it again. A new kind of measurement
+  (left to the designer, ELI-TAJR#12; none is in the functions) would change sensing and also
+  control and alerting; this cut does not hide that.
+alternatives:
+- option: Stop, and build or buy the whole product as one thing (for example Mycodo or Home Assistant)
+  why_not: >-
+    Candidate children pass the tests, so the stop rule does not hold. RES-MWRZ only infers that such
+    a platform covers most functions; fit was not checked for vent motors, offline running, the two
+    users (ELI-TAJR#4) or no upkeep (ELI-TAJR#11). The builder left reuse to the designer (ELI-TAJR#14).
+    Whether a platform is reused to build the children is left to synthesis.
+- option: Frontend, backend and database
+  why_not: A cut by technology layer; units are chosen in synthesis.
+- option: Read, decide, act and report as stages of one pipeline
+  why_not: >-
+    A cut by processing step. Sensing and equipment are kept only for the hardware decision each
+    hides, not for their place in the flow.
+- option: One local control child for sensing, rules, schedules and driving (RES-MWRZ finding 9)
+  why_not: >-
+    Running locally (ELI-TAJR#9) is about where parts run, which synthesis decides, and does not need
+    one logical part. As one child it would mix the grower's rules and schedules with the sensor and
+    motor hardware, which can be replaced without changing what a rule means.
+- option: One hardware child for sensors, vents and pumps
+  why_not: >-
+    The two sides share no inputs or outputs. Sensing gives readings and faults to control and
+    alerting; equipment takes commands from control and reports what moved or ran. Replacing a
+    sensor device leaves that second interface and its functions unchanged.
+- option: A child for each sensor type, or vents apart from pumps
+  why_not: >-
+    Vent motors and pumps can also be replaced separately, but both take commands from control and
+    report actions back to it, so at this level separating them only repeats those interfaces.
+    Each sensor type likewise has the same consumers. Whether equipment or sensing divides further is
+    tested at that child's own splitting.
+- option: Rules apart from schedules
+  why_not: >-
+    Both command the same pumps (FUN-6K9W takes both), so what happens when they disagree would be
+    spread over two children. Neither hides a decision from the other that the model shows.
+- option: One user interface child for all settings and views
+  why_not: >-
+    A layer. Each new kind of rule, schedule or limit would change it together with the child that
+    gives that setting its meaning.
+- option: A monitoring child for current conditions and history (FUN-MYGC, FUN-24PJ, FUN-PCYS)
+  why_not: >-
+    It fails both tests. The builder does not expect to touch anything but rules and schedules
+    (ELI-TAJR#13, ELI-TAJR#11), and design knowledge gives no other reason to expect what is kept or
+    shown to change. Reading, vent state and pump run mean the same inside it as outside.
+- option: History storage apart from history display (as in Home Assistant, RES-MWRZ finding 4)
+  why_not: No expected change or separate model tells them apart; where history is stored is a question of units.
+- option: Spread current conditions and history over sensing and equipment, or put them with alerting
+  why_not: >-
+    Spreading them would divide one history and one view between two hardware children. Alerting's
+    limits and alerts make no use of the history.
+drivers: [FUN-3K2D, FUN-A2FC, FUN-05B8, FUN-F3XK, FUN-6K9W, FUN-563X, FUN-744S, FUN-X02B,
+  FUN-0T69, FUN-68TR, FUN-B59M, FUN-F1TK, FUN-MYGC, FUN-24PJ, FUN-PCYS, ELI-TAJR#2,
+  ELI-TAJR#4, ELI-TAJR#7,
+  ELI-TAJR#9, ELI-TAJR#11, ELI-TAJR#12, ELI-TAJR#13, ELI-TAJR#14]
+evidence: [RES-MWRZ]

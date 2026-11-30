@@ -1,0 +1,15 @@
+id: SCN-KZ0M
+status: draft
+name: A reading is out of range
+kind: failure
+trigger: A reading goes outside the alert limits.
+steps:
+- n: 1
+  by: product
+  what: Sends a message to the grower's phone.
+- n: 2
+  by: user
+  what: Reads it and goes to the greenhouse or changes a rule.
+outcome: The grower knows about the problem.
+needs:
+- ELI-TAJR#8

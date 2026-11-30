@@ -1,0 +1,35 @@
+id: SCN-CK0Y
+status: draft
+name: Order for delivery
+kind: main
+trigger: A customer wants an order brought to their door.
+steps:
+- n: 1
+  by: user
+  what: Chooses products and says delivery with an address and day.
+- n: 2
+  by: product
+  what: Totals the basket and takes the receiving choice.
+- n: 3
+  by: product
+  what: Shows the free delivery slots for that day.
+- n: 4
+  by: user
+  what: Picks a slot.
+- n: 5
+  by: product
+  what: Holds the picked slot while the customer pays.
+- n: 6
+  by: user
+  what: Pays.
+- n: 7
+  by: product
+  what: Takes the payment.
+- n: 8
+  by: product
+  what: Confirms the order.
+outcome: A paid delivery order holds a slot.
+needs:
+- ELI-ABJA#1
+- ELI-ABJA#3
+- ELI-ABJA#4

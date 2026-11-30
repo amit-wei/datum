@@ -1,0 +1,21 @@
+id: ELI-PVHT
+date: "2026-11-30"
+entries:
+- n: 1
+  question: Do you expect to change reminders separately from the appointment diary? Proposed - make
+    reminders their own part (low to medium confidence).
+  answer: No preference, you decide.
+- n: 2
+  question: If you drop the phone assistant, do you still need to set the opening hours? Proposed - yes,
+    so setting them goes in scheduling.
+  answer: I want to be able to change hours and clinician times myself after setup (ELI-10G8#11), and
+    the phone assistant is a trial that we may drop while keeping the rest (ELI-10G8#12, ELI-10G8#3).
+  need: true
+- n: 3
+  question: If you drop the phone assistant, do you still need to keep or view old call records? Proposed
+    - they go with the assistant (low confidence).
+  answer: No preference, you decide.
+- n: 4
+  question: FUN-E77N says a clinician or the front desk records the services of a visit, but lists input
+    only from the clinician. Proposed - add the front desk as an input.
+  answer: No preference, you decide.

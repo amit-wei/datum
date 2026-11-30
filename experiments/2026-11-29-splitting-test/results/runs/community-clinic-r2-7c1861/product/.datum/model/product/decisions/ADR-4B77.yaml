@@ -1,0 +1,49 @@
+id: ADR-4B77
+status: agreed
+decision: The product splits into five children - patient-records, scheduling, reminders, phone-assistant
+  and claims.
+reason: >-
+  Change test: phone-assistant hides whether there is a phone assistant at all (ELI-10G8#12). It holds
+  every function that exists only for calls, including call records and their review; the builder left
+  old call records to the designer (ELI-PVHT#3), and they go with the assistant, on the assumption that nothing
+  requires them to be kept or viewed once it is dropped. If something does, FUN-YFF3 and FUN-010P need
+  placing again. Setting opening hours is in scheduling although only FUN-MQME reads them. This is the designer's choice, left to it by the builder (ELI-CQBP#3): the builder needs to change hours (ELI-10G8#11), read here as including opening hours, and may drop the assistant, so setting them does not leave with it. If opening hours are wanted only so the assistant can tell them (ELI-10G8#3), FUN-SV7W belongs in phone-assistant. Nothing else is added to read them (ELI-CQBP#2).
+  On ELI-10G8#9, the assistant takes calls on the existing number, which stays within phone-assistant; running on the clinic's computers concerns units and does not move the cut.
+  claims hides which insurers are billed and their rules (ELI-10G8#8, ELI-10G8#10, ELI-10G8#12); it
+  also passes the model test, as claim, submission and claim outcome mean something else or nothing elsewhere (the outcome told to a caller in FUN-GPQV is what happened to an appointment). FUN-E77N is
+  in claims because services are recorded so they can be billed; if services are also needed for something
+  other than billing, its place is open again.
+  Model test: patient-records, where a record is the patient's confidential record, whose openings are
+  traced (ELI-10G8#5; a call record is another thing), and notes in it are only added to (ELI-10G8#7).
+  scheduling, where working hours (FUN-1F2N, FUN-N4JA) are when a clinician sees patients and free times
+  are worked out from them; opening hours, which callers are told, play no part in this. FUN-SV7W is there not by this test but by the choice above. reminders, where a reminder preference (FUN-E7Z0, FUN-MCY3) is whether a patient wants texts
+  and on which number, under their consent (ELI-10G8#6, ELI-10G8#10); the word and the rule that no text
+  goes to a patient who does not want one mean nothing to the diary. Scheduling receives only what a
+  reply meant. No separate change to reminders is expected, so it rests on this test alone, the weakest
+  of the five, and the builder left the choice to the designer (ELI-PVHT#1).
+alternatives:
+- option: Reminders inside scheduling, as some products do (RES-BF66)
+  why_not: Reminder preference and the consent behind it are about whether and where a patient may be texted, not about the diary. This is a close call; no expected change separates them.
+- option: Visit notes as a child apart from the patient register
+  why_not: Amendment names one rule for entries in the patient's record, not a second model. A note is written against that record (FUN-Y9QC), patient and record mean the same for details and notes, and both are traced in one history of openings (FUN-1G4R). Unlike a reminder preference, which says nothing about an appointment, a note and its amendments are content of the record itself. No known change tells them apart.
+- option: Sending texts as a child behind reminders, so the texting service can be replaced (RES-BF66)
+  why_not: No function is only sending (FUN-MCY3 decides and sends, FUN-ZP3P reads replies), and nothing
+    in the model or the builder's answers shows the service is likely to change. How texts are sent is
+    left to reminders' own split and synthesis.
+- option: The patient register as a child of its own
+  why_not: No expected change or separate vocabulary sets it apart from the rest of the patient's record.
+- option: The access history as a child of its own
+  why_not: It passes neither test; it shows openings of the record reported by FUN-WYM3, FUN-ADZQ and, from claims, FUN-5M04. What counts as an opening is set in FUN-1G4R. The history is part of what makes the patient record confidential, and no known change or separate word sets it apart.
+- option: The insurer connection (submission and answers) apart from claim preparation
+  why_not: A change of insurer can change a claim's rules as well as how it is sent and answered, so
+    the cut would not keep that change in one child.
+- option: Frontend, backend and database
+  why_not: A cut by layer; units belong to synthesis.
+- option: Stop, and build or buy the product as one thing, as an integrated clinic system (RES-BF66)
+  why_not: Candidate children pass the tests, among them the phone assistant the builder may drop and
+    claims facing insurer changes. Whether anything is bought is decided later.
+drivers: [ELI-10G8#3, ELI-10G8#5, ELI-10G8#6, ELI-10G8#7, ELI-10G8#9, ELI-10G8#8, ELI-10G8#10, ELI-10G8#11, ELI-10G8#12, ELI-PVHT#1, ELI-PVHT#2, ELI-PVHT#3, ELI-CQBP#1, ELI-CQBP#2, ELI-CQBP#3, ELI-CQBP#4, ELI-CQBP#5, ELI-CQBP#6,
+  FUN-42SH, FUN-3ZNZ, FUN-WYM3, FUN-Y9QC, FUN-1AFX, FUN-ADZQ, FUN-1G4R, FUN-1F2N, FUN-SV7W, FUN-N4JA,
+  FUN-7KK1, FUN-XF2P, FUN-AJJB, FUN-K055, FUN-E7Z0, FUN-MCY3, FUN-ZP3P, FUN-KD8M, FUN-WP98, FUN-0WMH,
+  FUN-MQME, FUN-GPQV, FUN-XGTJ, FUN-YFF3, FUN-010P, FUN-E77N, FUN-GH35, FUN-E3GM, FUN-C58C, FUN-5M04]
+evidence: [RES-BF66]

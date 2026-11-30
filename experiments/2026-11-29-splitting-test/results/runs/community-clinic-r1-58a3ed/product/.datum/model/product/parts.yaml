@@ -1,0 +1,32 @@
+parts:
+- id: PRT-Y54E
+  status: draft
+  folder: patient-records
+  purpose: Holds the model of the patient record - who the patient is and what clinicians wrote. A note
+    gets an "amendment" beside the original (ELI-10G8#7), and each "record opened" is kept for the
+    manager's access history (ELI-10G8#5).
+  contributes_to: [FUN-42SH, FUN-3ZNZ, FUN-WYM3, FUN-Y9QC, FUN-1AFX, FUN-ADZQ, FUN-1G4R]
+- id: PRT-5B7V
+  status: draft
+  folder: appointments
+  purpose: Holds the model of the diary - working hours, free times, and booked, moved and cancelled
+    appointments. "Working hours" here means when a clinician sees patients, not when the clinic is open.
+  contributes_to: [FUN-1F2N, FUN-N4JA, FUN-7KK1, FUN-XF2P, FUN-AJJB, FUN-K055]
+- id: PRT-6J86
+  status: draft
+  folder: reminders
+  purpose: Hides how a patient is reached by reminder - the outside text service, and what the patient
+    permits and replies on it (ELI-10G8#6, ELI-10G8#10).
+  contributes_to: [FUN-E7Z0, FUN-MCY3, FUN-ZP3P]
+- id: PRT-9R1D
+  status: draft
+  folder: phone-assistant
+  purpose: Hides the decision to have an assistant answer the phone, which is a trial that may be dropped
+    while the rest is kept (ELI-10G8#12), and how it understands and talks to callers.
+  contributes_to: [FUN-KD8M, FUN-WP98, FUN-0WMH, FUN-MQME, FUN-SV7W, FUN-GPQV, FUN-XGTJ, FUN-YFF3, FUN-010P]
+- id: PRT-D3Y4
+  status: draft
+  folder: claims
+  purpose: Hides which insurers are billed, their claim rules and how claims reach them (ELI-10G8#10,
+    ELI-10G8#12). "Service" and "claim" with its outcome are its own vocabulary.
+  contributes_to: [FUN-E77N, FUN-GH35, FUN-E3GM, FUN-C58C, FUN-5M04]

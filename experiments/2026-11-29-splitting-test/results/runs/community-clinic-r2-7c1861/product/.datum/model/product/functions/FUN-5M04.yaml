@@ -1,0 +1,24 @@
+id: FUN-5M04
+status: draft
+name: Show the claims needing attention
+definition: Shows the front desk the claims that are not yet sent, were rejected or have had no answer
+  for long.
+serves:
+- SCN-6DWF#6
+- SCN-T1TF#2
+inputs:
+- name: claim
+  from: FUN-GH35
+- name: submitted claim
+  from: FUN-E3GM
+- name: claim outcome
+  from: FUN-C58C
+outputs:
+- name: claims needing attention
+  holds: each claim with its state, the patient's name and insurance details, and what it takes from the visit note
+  to:
+  - front desk
+- name: record opened
+  holds: who looked, at whose record and when
+  to:
+  - FUN-1G4R

@@ -1,0 +1,150 @@
+id: RES-RMF4
+date: '2026-11-29'
+question: >-
+  Can hosted online card payment services end a payment the customer left unfinished, so that it can no
+  longer succeed? How can the shop's system find out the payment's true state if no result arrives?
+narrowed: >-
+  Hosted payment pages or sessions of Stripe (Checkout) and Adyen, with a short look at Mollie, from
+  their own documentation. Prices and tech stack left out. Serves FUN-0K98 and FUN-JR2A.
+method: >-
+  Raw curl fetches of docs.stripe.com and docs.adyen.com were refused by the sandbox proxy ("user
+  denied") and not retried. Pages were read with WebFetch. Stripe pages came back as page markdown.
+  Adyen and Mollie pages came back as a model's extract or search summary, so those findings are
+  VERIFIED-secondary; check the wording on the page before relying on it.
+findings:
+  - n: 1
+    claim: The shop can expire a Stripe Checkout Session while it is open; the customer then cannot complete it.
+    label: VERIFIED
+    source: {title: "Stripe API, expire a Checkout Session", ref: "https://docs.stripe.com/api/checkout/sessions/expire.md"}
+    where: description; Returns
+    read: full page (page markdown)
+    quote: "After it expires, a customer can’t complete a Checkout Session"
+  - n: 2
+    claim: The expire call returns an error if the session has already expired or cannot be expired.
+    label: VERIFIED
+    source: {title: "Stripe API, expire a Checkout Session", ref: "https://docs.stripe.com/api/checkout/sessions/expire.md"}
+    where: Returns
+    read: full page (page markdown)
+    quote: "Returns an error if the Checkout Session has already expired or isn’t in an expireable state."
+  - n: 3
+    claim: A Checkout Session also expires by itself, at a time set from 30 minutes to 24 hours after creation (default 24 hours).
+    label: VERIFIED
+    source: {title: "Stripe API, create a Checkout Session", ref: "https://docs.stripe.com/api/checkout/sessions/create.md?query=expires_at"}
+    where: expires_at
+    read: that parameter (page markdown)
+    quote: "It can be anywhere from 30 minutes to 24 hours after Checkout Session creation."
+  - n: 4
+    claim: >-
+      A session's status is open, complete or expired; complete may still have payment processing going.
+      payment_status (paid, unpaid, no_payment_required) says whether funds are available.
+    label: VERIFIED
+    source: {title: "Stripe API, Checkout Session object", ref: "https://docs.stripe.com/api/checkout/sessions/object.md"}
+    where: status; payment_status
+    read: those attributes (page markdown)
+    quote: "The checkout session is complete. Payment processing may still be in progress"
+  - n: 5
+    claim: The shop's server can retrieve a session by its ID at any time it chooses to call, and check payment_status.
+    label: VERIFIED
+    source: {title: "Stripe docs, fulfill orders; API, retrieve a Checkout Session", ref: "https://docs.stripe.com/checkout/fulfillment.md?ui=full-page"}
+    where: Create a fulfillment function, steps 3-4; https://docs.stripe.com/api/checkout/sessions/retrieve.md
+    read: both pages (page markdown); "at any time" is my reading, as neither states a limit
+    quote: "Retrieve the Checkout Session from the API"
+  - n: 6
+    claim: >-
+      Without Checkout, a PaymentIntent can be cancelled in several unfinished statuses, and in processing only
+      in rare cases; afterwards it makes no more charges. A Checkout Session's PaymentIntent is ended by
+      expiring the session (except in requires_capture).
+    label: VERIFIED
+    source: {title: "Stripe API, cancel a PaymentIntent", ref: "https://docs.stripe.com/api/payment_intents/cancel.md"}
+    where: description
+    read: full page (page markdown)
+    quote: "After it’s canceled, no additional charges are made by the PaymentIntent and any operations on the PaymentIntent fail with an error."
+  - n: 7
+    claim: >-
+      Adyen's PATCH on a payment link (Pay by Link) forces it to expire. The extracts did not say what happens
+      to a payment already under way on the link.
+    label: VERIFIED-secondary
+    source: {title: "Adyen API, update the status of a payment link (v71)", ref: "https://docs.adyen.com/api-explorer/Checkout/71/patch/paymentLinks/(linkId)"}
+    where: description
+    read: WebFetch extract, page cut at 100000 characters
+    quote: "Use this endpoint to force the expiry of a payment link."
+  - n: 8
+    claim: >-
+      Adyen's session result call needs both the session ID and a sessionResult value that comes from the
+      front-end component. So on this page, a server that got no result from the front end lacks an input.
+    label: VERIFIED-secondary
+    source: {title: "Adyen API, get the result of a payment session (v71)", ref: "https://docs.adyen.com/api-explorer/Checkout/71/get/sessions/_sessionId_"}
+    where: parameters (the consequence is my reasoning)
+    read: WebFetch extract
+    quote: "The sessionResult value from the Drop-in or Component."
+  - n: 9
+    claim: >-
+      An Adyen session can be expired, completed, paymentPending, canceled or refused; once expired the
+      shopper cannot complete it. A search summary gives a default expiry of one hour. No call by which the
+      shop forces a session to expire was found.
+    label: VERIFIED-secondary
+    source: {title: "Adyen API, get the result of a payment session (v71)", ref: "https://docs.adyen.com/api-explorer/Checkout/71/get/sessions/_sessionId_"}
+    where: response, status
+    read: WebFetch extract of the end of the page; default expiry from search summary only
+    quote: "the session expired. The shopper can no longer complete the payment with this session."
+  - n: 10
+    claim: >-
+      A search summary of Adyen's docs says the session result is not updated and should not be re-requested
+      for status changes; the outcome comes by AUTHORISATION webhook or the Customer Area transactions list.
+    label: VERIFIED-secondary
+    source: {title: "Adyen docs, sessions flow integration guide", ref: "https://docs.adyen.com/online-payments/build-your-integration/sessions-flow"}
+    where: not pinned down; the raw guide fetch was refused and WebFetch truncated it
+    read: search summary only
+    quote: "Do not make the request again to check for payment status updates."
+  - n: 11
+    claim: >-
+      With only the shop's own payment reference, Adyen can be asked to cancel an authorised, uncaptured
+      payment, up to 24 hours after authorisation; the result comes later by TECHNICAL_CANCEL webhook. This
+      undoes an authorisation; the page extract does not say it stops an unfinished one from succeeding later.
+    label: VERIFIED-secondary
+    source: {title: "Adyen docs, cancel", ref: "https://docs.adyen.com/online-payments/cancel"}
+    where: cancel using your reference
+    read: WebFetch extract
+    quote: "Canceling a payment using your reference is possible up to 24 hours after authorization."
+  - n: 12
+    claim: >-
+      Mollie payments expire by method (credit card 15 minutes); expired, canceled, failed and paid are final.
+      Mollie advises not to predict expiry but to fetch the status when the webhook is called.
+    label: VERIFIED-secondary
+    source: {title: "Mollie docs, handling payment status", ref: "https://docs.mollie.com/docs/handling-payment-status"}
+    where: status list; expiry table
+    read: WebFetch extract
+    quote: "Best wait until your webhook is called and fetch the status as usual."
+  - n: 13
+    claim: >-
+      Mollie lets the shop cancel only some payments, depending on method; the payment's isCancelable says
+      whether. Whether an open card payment can be cancelled was not shown. A get-payment call returns a payment by ID.
+    label: VERIFIED-secondary
+    source: {title: "Mollie API, cancel payment; get payment", ref: "https://docs.mollie.com/reference/cancel-payment"}
+    where: description; https://docs.mollie.com/reference/get-payment
+    read: WebFetch extracts, both pages cut at 100000 characters
+    quote: "The `isCancelable` property on the Payment object will indicate if the payment can be canceled."
+  - n: 14
+    claim: >-
+      With Stripe, FUN-0K98's rule can be met: ask to expire the session; if that errors, retrieve it and act on
+      status and payment_status. The slot should be freed only once the state read back is expired. A
+      session that is complete and unpaid is still unsettled.
+    label: INFERRED
+    source: {title: "Reasoning from findings 1, 2, 4, 5", ref: "this record"}
+    where: findings 1, 2, 4, 5
+    read: not applicable
+    quote: ""
+not_found:
+  - What Stripe or Adyen does if expiry coincides with the customer submitting payment (for example during 3-D Secure). No race guarantee was read; test it.
+  - An Adyen server-only call that gives a session's current state without a front-end value, or that ends a session early. Not found in a few attempts, which does not show there is none.
+  - Mollie's status-change page (guessed URL) returned 404.
+  - Raw fetches refused (see method); the Adyen sessions guide was truncated by WebFetch, so its wording was not read.
+conclusion: |
+  Stripe Checkout meets both needs in its documentation: the shop can expire an open session, after which
+  the customer cannot complete it, and can retrieve the session to read status and payment_status.
+  Its automatic expiry cannot be set under 30 minutes, but the expire call is separate.
+  Adyen (weaker reading): a payment link can be forced to expire; for sessions no forced expiry was found,
+  and the result call needs a value from the customer's front end, so lost results rely on webhooks or the
+  Customer Area. Mollie: card payments expire after 15 minutes and can be fetched by ID; forced cancel of an
+  open card payment was not shown. So the ability differs between providers and must be a selection criterion.
+  The behaviour when expiry and payment submission coincide was not established for any provider.

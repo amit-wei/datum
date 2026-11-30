@@ -1,0 +1,104 @@
+id: ADR-NP4N
+status: proposed
+decision: The product does not split. It stops as one part.
+reason: >-
+  No candidate child passes either test, on the working assumption that none of the changes asked
+  about in ELI-W9ZB#1 to #4 is expected. The builder left these to the agent (ELI-W9ZB#1-#4, "No preference,
+  you decide"), so the assumption is the agent's choice and not a stated plan of the builder; the
+  grower's wish not to touch the product after setup apart from rules and schedules (ELI-TAJR#11)
+  supports it but does not show that nothing will change. Changing the content of rules, schedules
+  and alert limits is ordinary use of the functions, not a change of design. Readings, vents and
+  pumps are used in the same sense across the functions. The product can be built as one thing, in
+  the agent's judgement from its functions - readings are taken, acted on by the grower's settings,
+  alerted on, kept and shown, and no function is known to need building or buying apart from the
+  others. Reusing a whole system is possible only by inference (Mycodo covers several of these
+  functions, fit unchecked, RES-6SB1#16); two short searches found no complete hobby appliance,
+  which is weak evidence (RES-6SB1#15).
+  Whether it is built or an existing system is reused is left to synthesis. Showing current
+  conditions (FUN-MYGC) stays as written (ELI-W9ZB#5). The decision stops holding if a different way of
+  reaching the phone, new kinds of sensors or equipment, control beyond rules and schedules, or
+  substantially different history views come to be expected.
+  On the model test, some words are used by only a few functions (rule, schedule, alert limits). The
+  agent reads the test as asking for a model of its own, not only a setting passed to the function
+  that applies it. This is a judgement; a reading that counts any such word would pass Control and
+  Alerting. The network drops and the rules must carry on without it (ELI-TAJR#9). That requires
+  local operation but names no child - it does not by itself separate a frontend, and it fixes no
+  way of reaching the phone. What happens to alerts while the network is gone is open (ELI-W9ZB#6);
+  if settling it brings a choice of how to reach the phone that is likely to change, Alerting must
+  be tested again. How conflicting pump commands are settled is also open (ELI-W9ZB#6) and touches
+  FUN-744S, FUN-0T69 and FUN-6K9W; the cut must be looked at again when it is settled.
+alternatives:
+- option: Alerting (FUN-68TR, FUN-B59M, FUN-F1TK), the closest candidate
+  why_not: >-
+    Change test - the way messages reach the phone would touch FUN-B59M and FUN-F1TK, and outside
+    push services are used by some known systems (RES-6SB1#8, #11), but no function or constraint
+    fixes a way of delivery (ELI-TAJR#9 only says the network drops) and no change to it is assumed
+    (ELI-W9ZB#2). If a swap is expected, this rejection no longer holds. Model test - "alert limits"
+    is used only by FUN-68TR and FUN-B59M. It is the grower's lowest and highest value for the shared
+    readings, set in one function and applied in the other, with no further concepts or rules of its
+    own; FUN-F1TK does not use it. The agent judges this a setting, not a model. This is the closest
+    call.
+- option: Control (FUN-563X, FUN-744S, FUN-X02B, FUN-0T69)
+  why_not: >-
+    Change test - control beyond rules and schedules is not assumed (ELI-W9ZB#3). Model test -
+    "rule" belongs to FUN-563X and FUN-744S, and "schedule" to FUN-X02B and FUN-0T69, each a setting
+    passed to the function that applies it, stated in the shared terms of readings, vents, pumps and
+    times. "Rule" is also the grower's word beyond setting and deciding, in looking back to see whether the
+    rules are right (ELI-TAJR#7) and running without the network (ELI-TAJR#9); "schedule" is among
+    what the grower expects to keep changing (ELI-TAJR#11). The
+    agent judges they make no separate model.
+- option: Sensors and equipment (FUN-3K2D, FUN-A2FC, FUN-05B8, FUN-F3XK, FUN-6K9W)
+  why_not: >-
+    Change test - no new or replaced kinds are assumed (ELI-W9ZB#1). Model test - the agent found no
+    word that belongs only to this group or changes meaning outside it; readings, vent state and
+    pump run are used by control, history and display. The same holds for sensor input and actuator
+    output taken separately (RES-6SB1#2).
+- option: History and viewing (FUN-24PJ, FUN-PCYS, FUN-MYGC)
+  why_not: >-
+    Known platforms provide history separately (RES-6SB1#7, #10). Change test - no substantial change
+    is assumed (ELI-W9ZB#4). Model test - "history" and "period" add no concepts beyond readings and
+    actions over time, which mean the same as elsewhere.
+- option: Venting and watering as separate domains
+  why_not: >-
+    Watering is also decided from schedules (FUN-X02B, FUN-0T69), which venting is not. Both are
+    decided from rules by FUN-744S and kept by FUN-24PJ, with the same meaning of reading and rule,
+    and the agent judges that schedules alone give watering no separate model. A separate watering
+    unit (RES-6SB1#12) is not assumed (ELI-W9ZB#1).
+- option: Sensing, deciding and acting
+  why_not: A cut along processing steps, so a change to the data would reach every child.
+- option: Unattended control and a user frontend (RES-6SB1#1)
+  why_not: A cut by technology layer, which is a question of units for synthesis.
+- option: Alert delivery alone, apart from deciding when to alert (RES-6SB1#5, #8, #11)
+  why_not: >-
+    Change test - no change of delivery is assumed (ELI-W9ZB#2). Model test - no function or
+    constraint gives delivery any word or model of its own.
+drivers:
+- FUN-05B8
+- FUN-0T69
+- FUN-24PJ
+- FUN-3K2D
+- FUN-563X
+- FUN-68TR
+- FUN-6K9W
+- FUN-744S
+- FUN-A2FC
+- FUN-B59M
+- FUN-F1TK
+- FUN-F3XK
+- FUN-MYGC
+- FUN-PCYS
+- FUN-X02B
+- ELI-TAJR#2
+- ELI-TAJR#3
+- ELI-TAJR#4
+- ELI-TAJR#7
+- ELI-TAJR#9
+- ELI-TAJR#11
+- ELI-W9ZB#1
+- ELI-W9ZB#2
+- ELI-W9ZB#3
+- ELI-W9ZB#4
+- ELI-W9ZB#5
+- ELI-W9ZB#6
+evidence:
+- RES-6SB1

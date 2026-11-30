@@ -1,0 +1,27 @@
+id: ELI-FDC6
+date: '2026-11-29'
+entries:
+- n: 1
+  question: >-
+    How would you sell coffee and drinks? Proposed (low confidence): ordered ahead and collected, with
+    choices such as size or milk, not delivered.
+  answer: >-
+    No preference, you decide. All I can say is that we may start selling coffee and drinks next year.
+    (ELI-ABJA#12)
+- n: 2
+  question: >-
+    Do you expect the way delivery slots work to change (second van, areas, limits by order size)?
+    Proposed (medium confidence): no, only days, times and numbers per slot.
+  answer: No preference, you decide.
+- n: 3
+  question: >-
+    Do you expect how customers are told things to change? Proposed (low confidence): no such plans.
+  answer: No preference, you decide.
+- n: 4
+  question: >-
+    A slot is marked taken before payment and only cancelling frees it. Proposed: hold the slot during
+    payment, keep it when the order is confirmed, free it if not paid within a time limit (a failed payment
+    can be retried within it; the limit is set later; a late payment must neither leave a paid customer
+    without an order nor overbook a slot).
+  answer: No preference, you decide.
+  need: true

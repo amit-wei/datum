@@ -1,0 +1,38 @@
+id: SCN-CAFX
+status: draft
+name: Log a contest
+kind: main
+trigger: A contest begins and the operator starts logging.
+steps:
+- n: 1
+  by: user
+  what: Gives call sign, location and class.
+- n: 2
+  by: product
+  what: Takes the station details.
+- n: 3
+  by: user
+  what: Chooses the contest.
+- n: 4
+  by: product
+  what: Opens a log for it.
+- n: 5
+  by: product
+  what: Reads the frequency and mode from the radio.
+- n: 6
+  by: user
+  what: Enters a contact.
+- n: 7
+  by: product
+  what: Records the contact.
+- n: 8
+  by: product
+  what: Updates the score.
+- n: 9
+  by: product
+  what: Shows the running score.
+outcome: Each contact is in the log and the score is current.
+needs:
+- ELI-SQZB#1
+- ELI-SQZB#2
+- ELI-SQZB#6

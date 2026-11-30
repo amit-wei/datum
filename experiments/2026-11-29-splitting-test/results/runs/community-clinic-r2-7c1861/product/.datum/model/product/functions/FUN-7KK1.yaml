@@ -1,0 +1,27 @@
+id: FUN-7KK1
+status: draft
+name: Book an appointment
+definition: Gives a patient an appointment with a clinician at a free time, and tells the requester it
+  is done.
+serves:
+- SCN-YJMC#5
+- SCN-XVFK#5
+inputs:
+- name: booking request
+  holds: patient, clinician, kind of visit and time
+  from: front desk
+- name: booking request
+  from: FUN-0WMH
+outputs:
+- name: booking confirmation
+  holds: the patient's name and the appointment; no other record details or notes
+  to:
+  - front desk
+- name: booked appointment
+  to:
+  - FUN-N4JA
+  - FUN-XF2P
+  - FUN-AJJB
+  - FUN-K055
+  - FUN-MCY3
+  - FUN-GPQV

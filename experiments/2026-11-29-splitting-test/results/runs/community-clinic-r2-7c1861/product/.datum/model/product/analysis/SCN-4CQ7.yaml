@@ -1,0 +1,27 @@
+id: SCN-4CQ7
+status: draft
+name: Reminder and reply
+kind: main
+trigger: An appointment draws near.
+steps:
+- n: 1
+  by: user
+  what: Has said whether texts are wanted.
+- n: 2
+  by: product
+  what: Takes the reminder preference.
+- n: 3
+  by: product
+  what: Texts the patient a reminder.
+- n: 4
+  by: user
+  what: Replies to confirm or cancel.
+- n: 5
+  by: product
+  what: Reads the reply and acts on it.
+- n: 6
+  by: product
+  what: Cancels the appointment if asked.
+outcome: The patient is reminded and the diary matches the reply.
+needs:
+- ELI-10G8#6

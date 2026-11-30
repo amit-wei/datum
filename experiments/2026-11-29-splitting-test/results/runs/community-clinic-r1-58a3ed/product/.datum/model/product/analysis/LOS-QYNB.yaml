@@ -1,0 +1,7 @@
+id: LOS-QYNB
+status: draft
+statement: A caller is told another patient's details.
+to:
+- user
+from:
+- ELI-10G8#4

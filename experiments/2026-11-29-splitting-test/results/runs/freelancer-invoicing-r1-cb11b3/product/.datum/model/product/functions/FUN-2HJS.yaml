@@ -1,0 +1,15 @@
+id: FUN-2HJS
+status: draft
+name: Keep the tax rules of each country
+definition: Lets the freelancer record, for each country they bill in, the tax to charge and the wording
+  the invoice must carry.
+serves:
+- SCN-CNXH#6
+inputs:
+- name: tax rule of a country
+  holds: the rate, when it applies and the required wording
+  from: freelancer
+outputs:
+- name: tax rules
+  to:
+  - FUN-E4YR

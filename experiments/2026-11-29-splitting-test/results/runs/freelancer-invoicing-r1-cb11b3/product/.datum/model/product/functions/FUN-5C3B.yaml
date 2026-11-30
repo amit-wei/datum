@@ -1,0 +1,16 @@
+id: FUN-5C3B
+status: draft
+name: Keep client details
+definition: Lets the freelancer add a client and change their details, so each invoice names the right
+  party and country.
+serves:
+- SCN-CNXH#2
+inputs:
+- name: client details
+  holds: name, address, country, tax number if any, and the currency to bill in
+  from: freelancer
+outputs:
+- name: client
+  to:
+  - FUN-E4YR
+  - FUN-DQRF

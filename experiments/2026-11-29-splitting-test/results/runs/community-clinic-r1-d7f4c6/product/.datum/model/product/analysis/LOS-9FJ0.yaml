@@ -1,0 +1,7 @@
+id: LOS-9FJ0
+status: draft
+statement: A patient's record is seen by someone with no reason.
+to:
+- user
+from:
+- ELI-10G8#5

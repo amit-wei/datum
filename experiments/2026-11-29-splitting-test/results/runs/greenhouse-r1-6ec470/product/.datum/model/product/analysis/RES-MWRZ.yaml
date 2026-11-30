@@ -1,0 +1,142 @@
+id: RES-MWRZ
+date: 2026-11-30
+question: >-
+  How do known systems that do the product's functions divide them into subsystems, and is
+  any function, or the whole product, usually bought or reused as one thing?
+  Narrowed to documented structure and reuse in Home Assistant, Mycodo, OpenSprinkler,
+  commercial greenhouse controllers and phone push. Prices, wiring and programming stack left out.
+fetch_limits: |
+  Raw curl fetches were refused by the sandbox ("user denied") for contributors.home-assistant.io,
+  developers.home-assistant.io, kizniche.github.io, opensprinkler.com, companion.home-assistant.io
+  and www.home-assistant.io. They were not fetched another way afterwards. Finding 1 comes from a
+  WebFetch made before the refusal. The rest come from web search summaries. So no passage was
+  checked against raw page text, and no finding is labelled VERIFIED. In findings 2 to 8,
+  "quote" is the search tool's wording, which may not be the page's own.
+findings:
+  - n: 1
+    claim: >-
+      Mycodo is split into a backend daemon and a web frontend. In the daemon, input controllers
+      take measurements and store them in a time series database (InfluxDB), output controllers
+      drive the pins, and function controllers make feedback loops.
+    label: VERIFIED-secondary
+    source: {title: "Mycodo manual, About", ref: "https://kizniche.github.io/Mycodo/About/"}
+    where: About page
+    read: WebFetch extract only
+    quote: "The system consists of two parts, a backend (daemon) and a frontend (web server). ... Input controllers acquire measurements and store them in the InfluxDB time series database. ... Output controllers produce changes to the general input/output (GPIO) pins."
+  - n: 2
+    claim: >-
+      Mycodo also has built-in email alerts (conditional controllers can notify when no measurement
+      is found within a maximum age, i.e. a silent sensor) and dashboards with live and historical graphs.
+    label: VERIFIED-secondary
+    source: {title: "Mycodo manual, Alerts and Supported Functions", ref: "https://kizniche.github.io/Mycodo/Alerts/ ; https://kizniche.github.io/Mycodo/Supported-Functions/"}
+    where: search results for these pages and the repository
+    read: summary only
+    quote: "a notification email goes out when a measurement could not be found in the database for the specified Max Age"
+  - n: 3
+    claim: >-
+      Home Assistant has an event-driven core; each integration owns one domain. Sensor, switch and
+      cover are entity domains. Automation is a built-in integration.
+    label: VERIFIED-secondary
+    source: {title: "Home Assistant developer docs, architecture", ref: "https://developers.home-assistant.io/docs/architecture_components"}
+    where: search over this and third-party mirrors; the summary does not say which page each statement came from
+    read: summary only
+    quote: "Each integration is responsible for a specific domain within Home Assistant."
+  - n: 4
+    claim: >-
+      In Home Assistant, storing history (Recorder, SQLite by default) is a separate integration
+      from showing it (History, Activity), which read the Recorder's database. Detailed history is
+      kept 10 days by default; long-term statistics are kept indefinitely.
+    label: VERIFIED-secondary
+    source: {title: "Home Assistant: Recorder, History", ref: "https://www.home-assistant.io/integrations/recorder/ ; https://www.home-assistant.io/integrations/history/"}
+    where: integration pages
+    read: summary only
+    quote: "The History integration relies on the Recorder for storage and shares its database."
+  - n: 5
+    claim: >-
+      The Home Assistant phone app gets notifications either by Local Push (from the home server over
+      WebSocket) or through the vendor push services (Apple APNs, Google Firebase). Whether Local Push
+      works with no internet at all is not settled by what was seen (community reports conflict).
+    label: VERIFIED-secondary
+    source: {title: "Home Assistant companion docs, local notifications; developer docs, push notifications", ref: "https://companion.home-assistant.io/docs/notifications/notification-local ; https://developers.home-assistant.io/docs/api/native-app-integration/notifications"}
+    where: docs and community threads
+    read: summary only
+    quote: "Local Push uses the WebSocket API to deliver notifications to your device instead of using Apple's Push Notification Service or Google's Firebase Cloud Messaging."
+  - n: 6
+    claim: >-
+      APNs holds a notification for an offline phone for a limited time, best effort, and may keep
+      only the latest one per app. (Seen only in Apple developer forum posts, some quoting Apple's
+      documentation. Firebase's own documentation was not returned.)
+    label: VERIFIED-secondary
+    source: {title: "Apple Developer Forums, notification delivery to offline devices", ref: "https://developer.apple.com/forums/thread/765801"}
+    where: forum threads
+    read: summary only
+    quote: "APNs stores the notification for a limited period of time and delivers it when the device becomes available again."
+  - n: 7
+    claim: >-
+      OpenSprinkler is an irrigation controller with programs, web UI and logs. It sends notifications
+      through outside services (user's SMTP server for email, IFTTT webhooks, MQTT broker). Whether
+      programs run without internet was not found.
+    label: VERIFIED-secondary
+    source: {title: "OpenSprinkler support articles, firmware releases, OpenSprinklerPro page", ref: "https://github.com/OpenSprinkler/OpenSprinkler-Firmware/releases ; https://opensprinklershop.github.io/opensprinklerpro/ ; https://openthings.freshdesk.com/support/solutions/articles/5000859089-how-to-use-mqtt"}
+    where: search results
+    read: summary only
+    quote: "core irrigation, programs, web UI, logs"
+  - n: 8
+    claim: >-
+      Commercial greenhouse control is sold as a dedicated controller that does the control, with PC,
+      mobile or cloud software for settings, graphs and alarm overview. Argus states its controllers
+      keep managing equipment whether or not a PC is connected (seen only in a blog repost of vendor
+      text). Priva links its climate computer to cloud services through a gateway.
+    label: VERIFIED-secondary
+    source: {title: "Argus brochure and a repost of Argus text; Priva Compass and Connext brochures", ref: "https://aged532sp09.blogspot.com/2009/06/t-fleischer-argus-environmental-control.html ; https://arguscontrols.com/uploads/Argus-Brochure-Commercial-Hort-MK0224-rev-03-Web.pdf ; https://www.priva.com/media/pddb31zq/en-brochure-compass-202404.pdf"}
+    where: search results
+    read: summary only
+    quote: "dedicated controllers keep managing equipment whether the PC is connected or operated remotely"
+  - n: 9
+    claim: >-
+      A recurring division is: (a) a local control part holding sensor reading, rules, schedules and
+      actuator driving (findings 1, 7, 8); (b) a history store apart from the screens that plot it
+      (findings 1, 4); (c) a user interface for settings, current values and history (findings 1, 4, 8);
+      (d) alert delivery relying partly on an outside service (findings 2, 5, 7, 8). No source gives
+      this as a standard; the systems cut differently in detail (Home Assistant by device or service
+      domain, Mycodo by controller type inside one daemon).
+    label: INFERRED
+    source: {title: "reasoning from findings 1-8", ref: "this record"}
+    where: findings 1-8
+    read: not applicable
+    quote: ""
+  - n: 10
+    claim: >-
+      Reuse as one thing. Mycodo's documented features (findings 1, 2) and Home Assistant with its
+      integrations (findings 3-5) each appear to cover most of the listed functions, so the whole
+      product could be built by configuring one of them. This was not checked function by function
+      (in particular vent motor control, schedules, rules, and offline behaviour), nor against the
+      two non-technical users or the no-maintenance limit. OpenSprinkler is aimed at watering;
+      nothing seen shows it covers vents, temperature or humidity. For phone alerts, the systems
+      seen use an outside delivery service rather than their own phone delivery, apart from Home
+      Assistant's Local Push, which still uses its ready-made app.
+    label: INFERRED
+    source: {title: "reasoning from findings 1-8", ref: "this record"}
+    where: findings 1-8
+    read: not applicable
+    quote: ""
+  - n: 11
+    claim: >-
+      An alert that must reach a phone away from the greenhouse network needs the internet, so wifi
+      loss can delay or stop alerts even while local control goes on. A device without power cannot
+      report its own silence; detecting that would need a watcher elsewhere. This differs from a
+      silent sensor, which the working device can report.
+    label: INFERRED
+    source: {title: "reasoning, with findings 5 and 6", ref: "this record"}
+    where: findings 5, 6
+    read: not applicable
+    quote: ""
+conclusion: |
+  On secondary evidence only: the systems seen tend to keep control (sensing, rules, schedules,
+  actuators) in a local unit, apart from the user interface; Home Assistant also separates history
+  storage from history display; alert delivery to phones usually leans on an outside service.
+  Mycodo and Home Assistant are candidates for reusing most of the product as one thing (inferred,
+  fit not checked). Open choices for the builder: reuse such a platform or build; where history is
+  kept and shown; which alert delivery path (vendor push, email, platform app).
+  No source found that settles offline behaviour for OpenSprinkler or for Home Assistant Local Push
+  without internet.

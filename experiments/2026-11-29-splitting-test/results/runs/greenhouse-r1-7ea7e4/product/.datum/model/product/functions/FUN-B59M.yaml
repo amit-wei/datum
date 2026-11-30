@@ -1,0 +1,21 @@
+id: FUN-B59M
+status: draft
+name: Send an alert about a reading out of range
+definition: Sends a message to the grower's phone when a reading is outside the alert limits, and again
+  when it is back inside.
+serves:
+- SCN-KZ0M#1
+inputs:
+- name: temperature reading
+  from: FUN-3K2D
+- name: humidity reading
+  from: FUN-A2FC
+- name: soil moisture reading
+  from: FUN-05B8
+- name: alert limits
+  from: FUN-68TR
+outputs:
+- name: reading alert
+  holds: which reading, its value and the limit crossed
+  to:
+  - grower's phone

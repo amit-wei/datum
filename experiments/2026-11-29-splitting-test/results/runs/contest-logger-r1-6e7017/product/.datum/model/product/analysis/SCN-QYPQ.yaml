@@ -1,0 +1,15 @@
+id: SCN-QYPQ
+status: draft
+name: Look back through the log
+kind: variation
+trigger: The operator wants to find a contact.
+steps:
+- n: 1
+  by: user
+  what: Searches by call sign.
+- n: 2
+  by: product
+  what: Shows the log.
+outcome: The contact is found.
+needs:
+- ELI-SQZB#1

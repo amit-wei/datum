@@ -1,0 +1,3 @@
+functional-analysis:
+  closed_at: "2601a50"
+splitting: {closed_at: "2601a50", decision: ADR-4B77}

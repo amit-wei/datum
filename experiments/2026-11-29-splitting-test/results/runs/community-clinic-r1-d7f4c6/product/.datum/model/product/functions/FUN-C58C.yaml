@@ -1,0 +1,20 @@
+id: FUN-C58C
+status: draft
+name: Record the insurer's answer
+definition: Records whether the insurer accepted, paid or rejected a claim, and why.
+serves:
+- SCN-6DWF#5
+- SCN-T1TF#1
+inputs:
+- name: insurer's answer
+  holds: the claim, the outcome, the amount and any reason
+  from: insurer
+- name: claim
+  from: FUN-GH35
+- name: submitted claim
+  from: FUN-E3GM
+outputs:
+- name: claim outcome
+  to:
+  - FUN-5M04
+  - FUN-GH35

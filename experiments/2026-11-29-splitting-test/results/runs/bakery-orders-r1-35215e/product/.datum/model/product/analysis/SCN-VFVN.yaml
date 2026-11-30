@@ -1,0 +1,15 @@
+id: SCN-VFVN
+status: draft
+name: Cancelling an order that is ready
+kind: failure
+trigger: A customer asks to cancel after the bakery marked the order ready.
+steps:
+- n: 1
+  by: user
+  what: Asks to cancel.
+- n: 2
+  by: product
+  what: Refuses and says why.
+outcome: The ready order stands.
+needs:
+- ELI-ABJA#7

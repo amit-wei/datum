@@ -1,0 +1,16 @@
+id: FUN-CP3A
+status: draft
+name: Set the station and operator details
+definition: Lets the operator record their call sign, location and entry class, which every log and export
+  carries.
+serves:
+- SCN-CAFX#2
+inputs:
+- name: station details
+  holds: call sign, location, class, name and address for the entry
+  from: operator
+outputs:
+- name: station details
+  to:
+  - FUN-EBYV
+  - FUN-8VQA

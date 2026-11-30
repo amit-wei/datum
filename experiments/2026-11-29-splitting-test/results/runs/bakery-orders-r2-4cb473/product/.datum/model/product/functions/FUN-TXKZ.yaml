@@ -1,0 +1,26 @@
+id: FUN-TXKZ
+status: draft
+name: Choose a delivery slot
+definition: Shows a customer the free slots on their delivery day and lets them pick one, which is held for the
+  order while they pay.
+serves:
+- SCN-CK0Y#3
+- SCN-CK0Y#5
+inputs:
+- name: slot picked
+  holds: one slot
+  from: customer
+- name: order for delivery
+  holds: the address and the day
+  from: FUN-NR3Q
+- name: free slots
+  from: FUN-NK0B
+outputs:
+- name: order for delivery with its slot
+  to:
+  - FUN-0K98
+- name: slot held
+  holds: which slot, for which order
+  to:
+  - FUN-NK0B
+  - FUN-JR2A

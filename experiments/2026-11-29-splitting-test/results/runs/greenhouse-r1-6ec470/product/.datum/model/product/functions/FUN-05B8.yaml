@@ -1,0 +1,24 @@
+id: FUN-05B8
+status: draft
+name: Read the soil moisture
+definition: Takes the moisture of the soil at each place with a sensor, and tells when a sensor gives
+  nothing.
+serves:
+- SCN-HCZZ#1
+- SCN-CYZS#1
+- SCN-FN4J#1
+inputs:
+- name: soil moisture
+  holds: what each soil moisture sensor measures, with its place
+  from: soil moisture sensors
+outputs:
+- name: soil moisture reading
+  to:
+  - FUN-744S
+  - FUN-24PJ
+  - FUN-MYGC
+  - FUN-B59M
+- name: sensor fault
+  to:
+  - FUN-F1TK
+  - FUN-744S

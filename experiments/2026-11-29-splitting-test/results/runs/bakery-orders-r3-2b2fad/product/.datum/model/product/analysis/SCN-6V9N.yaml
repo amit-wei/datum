@@ -1,0 +1,19 @@
+id: SCN-6V9N
+status: draft
+name: Payment arrives after the held slot has filled
+kind: failure
+trigger: A customer's payment for a delivery goes through after the hold on the slot has ended.
+preconditions: The slot has since filled.
+steps:
+- n: 1
+  by: product
+  what: Finds that the slot has no room for the paid order.
+- n: 2
+  by: product
+  what: Refunds the customer.
+- n: 3
+  by: product
+  what: Tells the customer the order is not accepted.
+outcome: The slot is not overbooked, no order is confirmed and the customer has their money back.
+needs:
+- ELI-ABJA#5

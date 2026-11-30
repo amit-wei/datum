@@ -1,0 +1,33 @@
+parts:
+- id: PRT-4NXR
+  status: agreed
+  folder: patient-records
+  purpose: Looks after the confidential record of each patient - details, visit notes and who opened
+    it. Holds its own model, in which a record is something whose opening is traced and an amendment
+    is an addition to a visit note that leaves the original readable.
+  contributes_to: [FUN-42SH, FUN-3ZNZ, FUN-WYM3, FUN-Y9QC, FUN-1AFX, FUN-ADZQ, FUN-1G4R]
+- id: PRT-7HPY
+  status: agreed
+  folder: scheduling
+  purpose: Keeps the appointment diary, and takes the clinic's opening hours, so that setting them stays if the phone assistant is dropped. Holds its own model of working hours,
+    free times and appointments, in which a free time is worked out from a clinician's working hours
+    and what is already booked, and a confirmation says that a booking, move or cancellation was done.
+  contributes_to: [FUN-1F2N, FUN-SV7W, FUN-N4JA, FUN-7KK1, FUN-XF2P, FUN-AJJB, FUN-K055]
+- id: PRT-R93D
+  status: agreed
+  folder: reminders
+  purpose: Reminds patients by text and reads their answers. Holds its own model of reminder preference,
+    reminder and reply, in which a reminder preference says whether a patient wants texts and on which number.
+  contributes_to: [FUN-E7Z0, FUN-MCY3, FUN-ZP3P]
+- id: PRT-7VY8
+  status: agreed
+  folder: phone-assistant
+  purpose: Deals with patients' calls and keeps the account of them. Hides the decision whether the
+    clinic uses a phone assistant at all, a trial that may be dropped while the rest is kept.
+  contributes_to: [FUN-KD8M, FUN-WP98, FUN-0WMH, FUN-MQME, FUN-GPQV, FUN-XGTJ, FUN-YFF3, FUN-010P]
+- id: PRT-XZ8W
+  status: agreed
+  folder: claims
+  purpose: Turns the services of a visit into claims and follows them until answered. Hides which insurers
+    are billed and their claim rules, and holds its own model of a claim, its submission and its outcome.
+  contributes_to: [FUN-E77N, FUN-GH35, FUN-E3GM, FUN-C58C, FUN-5M04]

@@ -1,0 +1,13 @@
+id: ELI-BS85
+date: '2026-11-29'
+entries:
+- n: 1
+  question: 'How would coffee and drinks work next year: with choices, made on arrival and pickup only, or just more products?'
+  answer: No preference, you decide.
+- n: 2
+  question: How should customers hear that an order is ready, and might that change?
+  answer: No preference, you decide.
+- n: 3
+  question: 'Should an unpaid order give up its delivery slot? Proposed: hold the slot while the customer pays, keep it once payment succeeds, release it if they give up or the hold runs out; a failed payment can be retried during the hold.'
+  answer: No preference, you decide.
+  need: true

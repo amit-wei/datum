@@ -1,0 +1,7 @@
+id: LOS-DVBC
+status: draft
+statement: A patient cannot reach a person when they need one.
+to:
+- user
+from:
+- ELI-10G8#4

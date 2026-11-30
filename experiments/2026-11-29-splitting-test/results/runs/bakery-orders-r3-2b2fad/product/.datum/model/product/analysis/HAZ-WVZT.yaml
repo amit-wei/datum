@@ -1,0 +1,9 @@
+id: HAZ-WVZT
+status: draft
+statement: The part holds a payment for which there is no confirmed order.
+losses:
+- LOS-RND9
+arises_from:
+- FUN-0K98
+- FUN-JHPR
+- FUN-7876

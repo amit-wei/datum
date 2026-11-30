@@ -1,0 +1,26 @@
+id: FUN-K1WW
+status: draft
+name: Log a contact
+definition: 'Records a contact with the other station: call sign, exchange received and sent, band, mode
+  and time, taking band and mode from the radio.'
+serves:
+- SCN-CAFX#7
+- SCN-2D30#3
+inputs:
+- name: contact details
+  holds: the other call sign, the exchange and the time
+  from: operator
+- name: contest rules
+  from: FUN-H3FM
+- name: open log
+  from: FUN-EBYV
+- name: frequency and mode
+  from: FUN-0DPJ
+outputs:
+- name: logged contacts
+  to:
+  - FUN-V9GC
+  - FUN-1APT
+  - FUN-ZZ5Q
+  - FUN-TF4C
+  - FUN-8VQA

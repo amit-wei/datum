@@ -1,0 +1,43 @@
+parts:
+- id: PRT-1ND1
+  status: draft
+  folder: catalogue
+  purpose: Holds the model of what the bakery sells, where a product is an entry with a price, a description
+    with allergens and a picture, and can be withdrawn or marked sold out today. Outside it an order only
+    keeps what was chosen, how many and the total.
+  contributes_to:
+  - FUN-QXVN
+  - FUN-BN3K
+- id: PRT-YAX4
+  status: draft
+  folder: orders
+  purpose: Holds the model of a customer's order, from basket to confirmed, then ready or cancelled, or turned down after payment, including
+    what the customer and staff see of it and are told about it.
+  contributes_to:
+  - FUN-2XJK
+  - FUN-NR3Q
+  - FUN-JHPR
+  - FUN-PEWC
+  - FUN-Q5GE
+  - FUN-K0WA
+  - FUN-B74H
+  - FUN-549N
+  - FUN-7876
+- id: PRT-6XM9
+  status: draft
+  folder: delivery-slots
+  purpose: Holds the model of the van's delivery slots, where a slot is a day and time that takes a number
+    of deliveries and a place in it is free, held, taken or freed.
+  contributes_to:
+  - FUN-NK0B
+  - FUN-TXKZ
+  - FUN-549N
+  - FUN-7876
+  - FUN-M6B6
+- id: PRT-MBHD
+  status: draft
+  folder: payments
+  purpose: Takes and refunds card payments. Hides which payment provider is used, which the bakery may change.
+  contributes_to:
+  - FUN-0K98
+  - FUN-WQZF

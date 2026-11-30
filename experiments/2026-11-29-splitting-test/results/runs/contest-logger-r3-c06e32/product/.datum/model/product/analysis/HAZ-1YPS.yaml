@@ -1,0 +1,9 @@
+id: HAZ-1YPS
+status: draft
+statement: The part gives a submission file that does not follow the contest's format.
+losses:
+- LOS-WFJZ
+arises_from:
+- FUN-8VQA
+- FUN-2KF1
+- FUN-H3FM

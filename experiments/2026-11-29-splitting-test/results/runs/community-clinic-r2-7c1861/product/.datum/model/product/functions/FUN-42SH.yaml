@@ -1,0 +1,19 @@
+id: FUN-42SH
+status: draft
+name: Register a patient
+definition: Takes a new patient's details at the front desk and opens their patient record.
+serves:
+- SCN-YJMC#2
+inputs:
+- name: patient details
+  holds: name, date of birth, phone number, address, insurer and policy number
+  from: front desk
+outputs:
+- name: patient record
+  holds: details and insurance
+  to:
+  - FUN-3ZNZ
+  - FUN-WYM3
+  - FUN-MCY3
+  - FUN-GH35
+  - FUN-WP98

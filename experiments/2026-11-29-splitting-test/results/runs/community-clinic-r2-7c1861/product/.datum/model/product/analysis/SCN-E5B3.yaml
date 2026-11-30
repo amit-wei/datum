@@ -1,0 +1,27 @@
+id: SCN-E5B3
+status: draft
+name: A patient calls to move or cancel
+kind: variation
+trigger: A patient phones to change an appointment.
+steps:
+- n: 1
+  by: product
+  what: Answers, works out the wish and identifies the caller.
+- n: 2
+  by: product
+  what: Takes the request to move or cancel.
+- n: 3
+  by: product
+  what: Moves the appointment.
+- n: 4
+  by: product
+  what: Cancels the appointment.
+- n: 5
+  by: product
+  what: Tells the caller the outcome.
+- n: 6
+  by: product
+  what: Keeps a record of the call.
+outcome: The appointment is changed.
+needs:
+- ELI-10G8#3

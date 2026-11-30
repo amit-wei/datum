@@ -1,0 +1,13 @@
+id: FUN-Q87X
+status: draft
+name: Show the running score
+definition: Shows the operator the score, the contacts and the multipliers worked so far.
+serves:
+- SCN-CAFX#9
+inputs:
+- name: score
+  from: FUN-ZZ5Q
+outputs:
+- name: running score
+  to:
+  - operator

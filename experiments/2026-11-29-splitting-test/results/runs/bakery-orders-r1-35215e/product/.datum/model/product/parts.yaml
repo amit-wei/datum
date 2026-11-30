@@ -1,0 +1,21 @@
+parts:
+- id: PRT-BWCT
+  status: draft
+  folder: ordering
+  purpose: 'Holds the model of an order, from basket to ready or cancelled. "Confirmed", "ready" and "cancelled" are states of an order here; to payments there is only an amount paid or refunded, and to delivery slots only a place held, taken or freed.'
+  contributes_to: [FUN-2XJK, FUN-NR3Q, FUN-JHPR, FUN-PEWC, FUN-Q5GE, FUN-K0WA, FUN-549N, FUN-B74H]
+- id: PRT-TJ42
+  status: draft
+  folder: catalogue
+  purpose: 'Holds the model of what the bakery offers. A product here has a description with its allergens, a picture, a price and availability; "sold out today" and "withdrawn" are its states. Elsewhere a product is only something chosen, with an amount and a price.'
+  contributes_to: [FUN-QXVN, FUN-BN3K]
+- id: PRT-HB0G
+  status: draft
+  folder: delivery-slots
+  purpose: 'Holds the model of van delivery capacity. A "slot" is a day and time that takes a set number of deliveries, with places held, taken or free; "full" means nothing outside it.'
+  contributes_to: [FUN-NK0B, FUN-TXKZ, FUN-549N]
+- id: PRT-HV02
+  status: draft
+  folder: payments
+  purpose: 'Hides which payment provider is used, which the builder may change: taking card payments, learning their result and refunding them.'
+  contributes_to: [FUN-0K98, FUN-WQZF]

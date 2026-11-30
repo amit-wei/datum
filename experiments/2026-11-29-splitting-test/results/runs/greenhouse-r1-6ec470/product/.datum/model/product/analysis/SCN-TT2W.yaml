@@ -1,0 +1,21 @@
+id: SCN-TT2W
+status: draft
+name: Water on a schedule
+kind: main
+trigger: The time for a watering arrives.
+steps:
+- n: 1
+  by: user
+  what: Has set the times and days for each pump.
+- n: 2
+  by: product
+  what: Decides that a pump is due.
+- n: 3
+  by: product
+  what: Runs the pump.
+- n: 4
+  by: product
+  what: Keeps what ran.
+outcome: The beds are watered at the set times.
+needs:
+- ELI-TAJR#3

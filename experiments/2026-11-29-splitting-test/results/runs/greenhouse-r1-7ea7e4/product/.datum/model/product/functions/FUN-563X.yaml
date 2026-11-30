@@ -1,0 +1,15 @@
+id: FUN-563X
+status: draft
+name: Set the rules
+definition: Lets the grower say when equipment is to act on conditions, such as opening a vent above a
+  temperature or running a pump below a soil moisture.
+serves:
+- SCN-ANN8#2
+inputs:
+- name: rule
+  holds: the condition, the equipment and what it does
+  from: grower
+outputs:
+- name: rules
+  to:
+  - FUN-744S

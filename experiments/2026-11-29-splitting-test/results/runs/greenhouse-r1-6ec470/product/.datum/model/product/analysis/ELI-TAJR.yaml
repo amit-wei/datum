@@ -1,0 +1,77 @@
+id: ELI-TAJR
+date: '2026-11-29'
+entries:
+- n: 1
+  question: What is the greenhouse controller for?
+  answer: 'I grow tomatoes and herbs under glass. I want the greenhouse to look after itself while I am
+    at work: vents, watering, and a message when something is wrong.'
+  need: true
+- n: 2
+  question: What does it run on, and what is it connected to?
+  answer: A single-board computer in the greenhouse. It has a temperature sensor, a humidity sensor and
+    soil moisture sensors in the beds. It drives the vent motors and the water pumps.
+  constraint: true
+- n: 3
+  question: How do you tell it what to do?
+  answer: Rules, like open the vents when it is above a temperature. And schedules, like water the beds
+    at certain times. I set both myself.
+  need: true
+- n: 4
+  question: Who uses it?
+  answer: Only me, and my partner when I am away. Neither of us is technical beyond using a phone.
+  need: true
+- n: 5
+  question: What is the worst thing it could do?
+  answer: Cook the plants by leaving the vents shut on a hot day, or flood the beds by leaving a pump
+    on. Both would lose a whole season.
+  loss: true
+- n: 6
+  question: What if a sensor stops working?
+  answer: Tell me on my phone. I would rather know than have it act on nothing.
+  need: true
+  loss: true
+- n: 7
+  question: What do you want to look at afterwards?
+  answer: Temperature, humidity and soil moisture over the past weeks, and when the vents and pumps acted,
+    to see if the rules are right.
+  need: true
+- n: 8
+  question: What should alert your phone?
+  answer: A reading too high or too low, with limits I set, and a sensor that goes quiet.
+  need: true
+- n: 9
+  question: 'Where does it have to cope: power, network?'
+  answer: The greenhouse has wifi but it drops out. Power cuts happen. It must carry on with the rules
+    when the network is gone.
+  constraint: true
+- n: 10
+  question: Is there a rule or standard to follow?
+  answer: No. It is a hobby greenhouse. Mains power and the pumps are wired by an electrician.
+  constraint: true
+- n: 11
+  question: How do you install it and keep it going?
+  answer: I will set it up once. I do not want to touch it after that apart from rules and schedules.
+  constraint: true
+- n: 12
+  question: Do you expect to replace or change the sensors, vent motors or pumps, or how they are connected;
+    the way alerts reach your phone; or to add other measurements? (asked 2026-11-30)
+  answer: No preference, you decide.
+- n: 13
+  question: Do you expect to change what history is kept, or how it and the current conditions are shown?
+    (asked 2026-11-30)
+  answer: I'll set it up once. I don't want to touch it after that apart from rules and schedules.
+- n: 14
+  question: Are you open to using an existing system such as Mycodo or Home Assistant? (asked 2026-11-30)
+  answer: No preference, you decide.
+- n: 15
+  question: Do you approve the split into sensing, equipment, control and alerting, and what each is for?
+    (asked 2026-11-30; not taken as approval, so ADR-VN80 stays proposed)
+  answer: No preference, you decide.
+- n: 16
+  question: Should the product alert you when the controller is offline or has no power? Recommended yes;
+    it needs something outside the greenhouse watching. (asked 2026-11-30; new scope, not added, still open)
+  answer: No preference, you decide.
+- n: 17
+  question: Should it alert you when a vent or pump fails to do what it is told? Recommended yes, if the
+    hardware can detect it. (asked 2026-11-30; new scope, not added, still open)
+  answer: No preference, you decide.

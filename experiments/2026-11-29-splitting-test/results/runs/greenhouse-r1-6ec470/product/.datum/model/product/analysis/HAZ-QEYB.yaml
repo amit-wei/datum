@@ -1,0 +1,9 @@
+id: HAZ-QEYB
+status: draft
+statement: The part leaves the vents closed while the greenhouse is hot.
+losses:
+- LOS-S7DX
+arises_from:
+- FUN-3K2D
+- FUN-744S
+- FUN-F3XK

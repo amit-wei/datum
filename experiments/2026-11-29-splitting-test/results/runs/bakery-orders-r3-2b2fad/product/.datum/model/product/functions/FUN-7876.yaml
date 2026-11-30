@@ -1,0 +1,35 @@
+id: FUN-7876
+status: draft
+name: Take the slot for a paid delivery order
+definition: Gives a paid delivery order its place in the picked slot if the hold still stands or the slot
+  has room. Otherwise turns the order down and tells the customer.
+serves:
+- SCN-CK0Y#7
+- SCN-6V9N#1
+- SCN-6V9N#3
+rationale: The rule for a payment that arrives after the hold has ended is from ELI-HWTF#1.
+inputs:
+- name: paid delivery order
+  holds: the order and the slot picked
+  from: FUN-0K98
+- name: free slots
+  from: FUN-NK0B
+- name: standing holds
+  from: FUN-NK0B
+outputs:
+- name: paid delivery order with its slot taken
+  holds: products, amounts, total, the day, name, mobile number, address and slot
+  to:
+  - FUN-JHPR
+- name: slot taken
+  holds: which order's place in which slot
+  to:
+  - FUN-NK0B
+  - FUN-M6B6
+- name: paid order turned down
+  holds: what was paid
+  to:
+  - FUN-WQZF
+- name: order not accepted notice
+  to:
+  - customer

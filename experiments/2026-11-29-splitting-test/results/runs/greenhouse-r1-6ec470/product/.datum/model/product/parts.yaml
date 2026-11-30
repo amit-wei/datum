@@ -1,0 +1,29 @@
+parts:
+- id: PRT-H014
+  status: draft
+  folder: sensing
+  purpose: >-
+    Turns what the sensors measure into readings, and tells when a sensor gives nothing. Hides which
+    sensor devices take these measurements and how each one is read.
+  contributes_to: [FUN-3K2D, FUN-A2FC, FUN-05B8]
+- id: PRT-0Y97
+  status: draft
+  folder: equipment
+  purpose: >-
+    Moves the vents and runs the pumps as told, and reports what they did. Hides which vent motors
+    and pumps there are, how they are driven and how their state is known.
+  contributes_to: [FUN-F3XK, FUN-6K9W]
+- id: PRT-RWWE
+  status: draft
+  folder: control
+  purpose: >-
+    Holds the grower's rules and schedules, decides what the vents and pumps are to do, lets the grower see
+    the current conditions, and keeps and shows the history used to judge the rules. Owns the model of rule
+    and schedule; hides how they are expressed and applied.
+  contributes_to: [FUN-563X, FUN-744S, FUN-X02B, FUN-0T69, FUN-MYGC, FUN-24PJ, FUN-PCYS]
+- id: PRT-E8P0
+  status: draft
+  folder: alerting
+  purpose: >-
+    Tells the grower's phone when a reading crosses a limit or a sensor goes quiet. Hides how a message reaches the phone.
+  contributes_to: [FUN-68TR, FUN-B59M, FUN-F1TK]

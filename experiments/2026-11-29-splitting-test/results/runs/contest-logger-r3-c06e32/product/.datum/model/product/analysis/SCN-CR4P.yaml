@@ -1,0 +1,18 @@
+id: SCN-CR4P
+status: draft
+name: Warn of a duplicate
+kind: failure
+trigger: The operator types the call sign of a station already worked.
+steps:
+- n: 1
+  by: user
+  what: Types a call sign.
+- n: 2
+  by: product
+  what: Warns that the station was already worked on this band and mode.
+- n: 3
+  by: user
+  what: Skips it or logs it anyway.
+outcome: The operator knows before spending time.
+needs:
+- ELI-SQZB#7

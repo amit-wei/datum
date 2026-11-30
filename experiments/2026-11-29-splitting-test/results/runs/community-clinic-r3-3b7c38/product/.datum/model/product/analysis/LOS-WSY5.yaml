@@ -1,0 +1,7 @@
+id: LOS-WSY5
+status: draft
+statement: A patient's record is lost.
+to:
+- user
+from:
+- ELI-10G8#5

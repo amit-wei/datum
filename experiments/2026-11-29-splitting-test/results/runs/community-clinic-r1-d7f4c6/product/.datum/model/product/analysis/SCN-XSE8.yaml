@@ -1,0 +1,22 @@
+id: SCN-XSE8
+status: draft
+name: A caller needs a person
+kind: failure
+trigger: A caller asks for staff, or the assistant cannot help.
+steps:
+- n: 1
+  by: product
+  what: Identifies what the caller wants.
+- n: 2
+  by: product
+  what: Passes the call to the front desk with a note.
+- n: 3
+  by: user
+  what: Staff takes the call.
+- n: 4
+  by: product
+  what: Keeps a record.
+outcome: The caller reaches a person who knows what they wanted.
+needs:
+- ELI-10G8#3
+- ELI-10G8#4

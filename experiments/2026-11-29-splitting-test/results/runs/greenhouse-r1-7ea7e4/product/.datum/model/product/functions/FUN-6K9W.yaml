@@ -1,0 +1,22 @@
+id: FUN-6K9W
+status: draft
+name: Run the pumps
+definition: Starts and stops each pump as it is told and reports what ran and for how long.
+serves:
+- SCN-HCZZ#4
+- SCN-TT2W#3
+- SCN-FN4J#2
+inputs:
+- name: pump commands
+  from: FUN-744S
+- name: pump commands
+  from: FUN-0T69
+outputs:
+- name: water delivered
+  holds: water to the plants
+  to:
+  - greenhouse
+- name: pump run
+  to:
+  - FUN-24PJ
+  - FUN-MYGC

@@ -1,0 +1,7 @@
+id: LOS-2EX5
+status: draft
+statement: Customers' names, addresses and phone numbers reach someone else.
+to:
+- user
+from:
+- ELI-ABJA#10

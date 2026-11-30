@@ -1,0 +1,198 @@
+id: RES-BF66
+date: 2026-11-30
+question: |
+  How do known products and standards that do the product's functions divide them into
+  modules, and is any function, group of functions, or the whole product usually bought or
+  reused as one thing? (For choosing the product's logical child parts.)
+narrowed: |
+  A short look, not a market survey: one integrated open-source clinic system, one
+  multi-service system, one national capability catalogue, FHIR and IHE boundaries, and
+  sources on SMS, claims and AI phone answering as outside services. Left out: stack,
+  prices, legal analysis. No vendor is recommended. Several sources are US or England
+  specific; the clinic's country is not stated.
+fetch_notes: |
+  Raw curl was refused by the sandbox ("user denied") for www.open-emr.org,
+  www.england.nhs.uk, nhse-dsic.atlassian.net, bahmni.atlassian.net, profiles.ihe.net,
+  hl7.org and openmrs.org, and was not retried. Pages were read through WebFetch, whose
+  small model extracts text. Their quotes are as that extraction gave them and were not
+  checked against the raw page, so those findings are VERIFIED-secondary. Only the PDF in
+  finding 9 was read directly.
+  Failed: NHS England GP operating model Appendix A and Appendix F, and the NHS "What are
+  Capabilities?" page, came back empty; digital.nhs.uk GP Connect Appointment Management
+  gave HTTP 403. openmrs.org was not read.
+findings:
+  - n: 1
+    claim: OpenEMR presents electronic health records and practice management as one application.
+    label: VERIFIED-secondary
+    source: {title: OpenEMR Features (project wiki), ref: "https://www.open-emr.org/wiki/index.php/OpenEMR_Features"}
+    where: opening sentence
+    read: WebFetch extraction of the page
+    quote: "OpenEMR is a Free and Open Source electronic health records and medical practice management application."
+  - n: 2
+    claim: >-
+      The same page lists demographics, calendar with open slots, email and SMS appointment
+      notices, encounters and notes, insurance tracking and electronic billing as features
+      of that one application. The extraction showed no audit-log bullet and no phone
+      assistant; this does not show that the product lacks them.
+    label: VERIFIED-secondary
+    source: {title: OpenEMR Features (project wiki), ref: "https://www.open-emr.org/wiki/index.php/OpenEMR_Features"}
+    where: sections Patient Demographics, Scheduling, Electronic Medical Records, Billing
+    read: WebFetch extraction of the page
+    quote: "Patient appointment notification via email and sms"
+  - n: 3
+    claim: >-
+      OpenEMR claims go electronically to clearinghouses in a standard format (ANSI X12,
+      used in the US), and remittances can come back through a clearinghouse.
+    label: VERIFIED-secondary
+    source: {title: OpenEMR Features (project wiki), ref: "https://www.open-emr.org/wiki/index.php/OpenEMR_Features"}
+    where: section Billing
+    read: WebFetch extraction of the page
+    quote: "Support for electronic billing to clearinghouses such as Office Ally, ZirMED and ClaimRev using ANSI X12"
+  - n: 4
+    claim: >-
+      OpenEMR also has a paid add-on messaging module (MedEx) for reminders and recalls by
+      phone, text and email. It is configured on the supplier's site, needs an internet
+      connection, times messages from the calendar and shows patient replies in the EHR.
+    label: VERIFIED-secondary
+    source: {title: MedEx (OpenEMR wiki), ref: "https://www.open-emr.org/wiki/index.php/MedEx"}
+    where: whole page
+    read: WebFetch extraction of the page
+    quote: "Replies from patients are displayed directly in your EHR"
+  - n: 5
+    claim: >-
+      Bahmni is built from separate services (the extraction names OpenMRS for clinical
+      records, OpenERP/Odoo and OpenELIS for lab) joined by change feeds. A patient
+      registered in OpenMRS reaches the others, for example as a customer in OpenERP.
+    label: VERIFIED-secondary
+    source: {title: Bahmni Architecture (Bahmni wiki), ref: "https://bahmni.atlassian.net/wiki/spaces/BAH/pages/14712833/Bahmni+Architecture"}
+    where: architecture text and integration table
+    read: WebFetch extraction; the first call said the page was truncated
+    quote: "Bahmni is made up of four services which are integrated with each other."
+  - n: 6
+    claim: >-
+      Bahmni keeps SMS sending in its own small service with a REST interface, where the
+      default SMS provider can be replaced.
+    label: VERIFIED-secondary
+    source: {title: Bahmni sms-service README, ref: "https://github.com/Bahmni/sms-service"}
+    where: README
+    read: WebFetch extraction
+    quote: "designed with flexibility, allowing users to override the default implementation and integrate their own SMS sending functionality if needed."
+  - n: 7
+    claim: >-
+      England's GP capability catalogue treats Appointments Management as one capability.
+      The extracted capability names also list Patient Information Maintenance,
+      Consultation Management, Communicate with Practice and Communication Management
+      separately; the extraction did not clearly separate capabilities from standards.
+    label: VERIFIED-secondary
+    source: {title: "Appointments Management - GP v1.5.0; GP IT Futures Capabilities and Standards home", ref: "https://nhse-dsic.atlassian.net/wiki/spaces/DCSDCS/pages/1391134029/Appointments+Management+-+GP ; https://nhse-dsic.atlassian.net/wiki/spaces/GPITF/overview"}
+    where: capability description; capability list
+    read: WebFetch extraction
+    quote: "Supports the administration, scheduling, resourcing and viewing of Appointments and Appointment availability."
+  - n: 8
+    claim: >-
+      Inside that capability, managing appointments, sessions and slots is mandatory.
+      Automatic reminders to patients (E00244), messages on status changes (E00246) and
+      alerts for clinician non-working days and organisation closed periods (E00247-E00249)
+      are optional (MAY) items of the same capability.
+    label: VERIFIED-secondary
+    source: {title: Appointments Management - GP v1.5.0, ref: "https://nhse-dsic.atlassian.net/wiki/spaces/DCSDCS/pages/1391134029/Appointments+Management+-+GP"}
+    where: MUST and MAY epic lists
+    read: WebFetch extraction (epic titles only)
+    quote: "E00244 - generate automatic Appointment reminder communications to Patients"
+  - n: 9
+    claim: >-
+      In England, AI receptionists are offered by suppliers as a separate call-handling
+      service in front of the practice's phone line, reached by diverting or porting the
+      practice number. Most are not the practice's framework telephony supplier. NHSE
+      advises care before porting the number, notes diverting may add call charges, and
+      asks for continuity arrangements for when the assistant fails, with other access
+      routes kept.
+    label: VERIFIED
+    source: {title: "Virtual (AI) Receptionist Solutions - Policy Statement and advice to practices (NHS North East London primary care site)", ref: "https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2026/02/Virutal-Receptionist-comms-to-practices-FINAL.pdf"}
+    where: pages 1-2
+    read: full text (the PDF)
+    quote: "Calls into the practice are routed through the solution either by diverting or porting the practice number to the virtual receptionist supplier or their telephone carrier."
+  - n: 10
+    claim: >-
+      FHIR keeps the administrative appointment apart from the clinical Encounter.
+    label: VERIFIED-secondary
+    source: {title: HL7 FHIR R4 Appointment, ref: "https://hl7.org/fhir/R4/appointment.html"}
+    where: boundaries text
+    read: WebFetch extraction of the first 100000 of 150763 characters
+    quote: "Appointments can be considered as Administrative only, and the Encounter is expected to have clinical implications."
+  - n: 11
+    claim: >-
+      FHIR places claims in a financial module: Claim is the request to an insurer and
+      ClaimResponse the adjudication. A claim may carry supporting information by
+      reference or as the material itself.
+    label: VERIFIED-secondary
+    source: {title: HL7 FHIR R4 Financial Module, ref: "https://hl7.org/fhir/R4/financial-module.html"}
+    where: sections 13.0.2.2 and 13.0.10
+    read: WebFetch extraction
+    quote: "This resource provides the adjudication details from the processing of a Claim resource."
+  - n: 12
+    claim: >-
+      A clearinghouse is an outside service that connects providers to payers and checks
+      that transactions are well-formed, often reached through other software. This is
+      one clearinghouse describing itself, in the US X12 setting.
+    label: VERIFIED-secondary
+    source: {title: How claims transactions fit together (Stedi, vendor blog), ref: "https://www.stedi.com/blog/how-claims-transactions-fit-together"}
+    where: section on the clearinghouse's role
+    read: WebFetch extraction
+    quote: "Connect providers to payers."
+  - n: 13
+    claim: >-
+      IHE ATNA defines a distinct Audit Record Repository role that receives audit reports
+      from reporting systems and stores them.
+    label: VERIFIED-secondary
+    source: {title: "IHE ITI Technical Framework Vol. 1, ch. 9 (ATNA)", ref: "https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html"}
+    where: actor descriptions
+    read: WebFetch extraction
+    quote: "The Audit Record Repository receives event audit reports and stores them."
+  - n: 14
+    claim: >-
+      FHIR expects every actor in an auditable event to record it, so recording is spread
+      over the parts that act, whatever stores and shows the log.
+    label: VERIFIED-secondary
+    source: {title: HL7 FHIR R4 AuditEvent, ref: "https://hl7.org/fhir/R4/auditevent.html"}
+    where: section 6.4.2
+    read: WebFetch extraction of the first 100000 of 153413 characters
+    quote: "All actors - such as applications, processes, and services - involved in an auditable event should record an AuditEvent."
+  - n: 15
+    claim: >-
+      Candidate cuts, reasoned from findings 1-14 and the function list. They are not
+      from any one source and nothing is chosen. (a) Patient register: FUN-42SH, 3ZNZ,
+      WYM3. (b) Scheduling: FUN-1F2N, N4JA, 7KK1, XF2P, AJJB, K055, and SV7W (opening
+      hours, which only the phone function MQME reads among the listed functions).
+      (c) Patient messaging: FUN-E7Z0, MCY3, ZP3P, with SMS sending replaceable behind it
+      (findings 4, 6); it could also sit inside scheduling (findings 2, 8). (d) Phone
+      assistant: FUN-KD8M, WP98, 0WMH, MQME, GPQV, XGTJ, YFF3, 010P, using the register
+      and scheduling through their functions (finding 9). Keeping 010P and YFF3 inside it
+      lets the trial be dropped whole; the builder may want old call records to outlast
+      it. (e) Visit notes: FUN-Y9QC, 1AFX, ADZQ. (f) Billing and claims: FUN-E77N, GH35,
+      E3GM, C58C, 5M04, with the per-insurer or clearinghouse connection as a possible
+      further cut so that insurer changes stay local (findings 3, 12; whether such an
+      intermediary exists depends on the country). (g) Access log: FUN-1G4R as its own
+      part or beside the register and notes; in either case WYM3 and ADZQ must record
+      access (findings 13, 14). No source read addresses append-only notes.
+    label: INFERRED
+    source: {title: Reasoning over findings 1-14 and product/functions, ref: this record}
+    where: not applicable
+    read: not applicable
+    quote: ""
+conclusion: |
+  Whole product: the records, scheduling, reminder, notes and billing functions are offered
+  together in at least one integrated open-source system (OpenEMR, findings 1-3). The pages
+  read show no AI phone assistant or access log in it, which does not prove their absence.
+  Composed systems also exist (Bahmni, finding 5).
+  Recurring boundaries: scheduling as one unit (7, 8); appointment apart from clinical
+  record (10); claims apart from clinical data but drawing on it (11).
+  Usually or plausibly outside services behind a boundary: SMS sending or the whole
+  reminder module (4, 6), claim delivery through a clearinghouse (3, 12), and the AI phone
+  receptionist as a separate supplier service on the existing number (9).
+  Sources differ on reminders: inside appointments (2, 8) or a separate module or service
+  (4, 6). The access log has a standard separate repository role (13), but every acting
+  part has to record (14).
+  Not established: how common any of these choices is among small clinics; whether any
+  existing product meets the runs-on-clinic-computers constraint together with these
+  add-ons; anything on append-only notes.

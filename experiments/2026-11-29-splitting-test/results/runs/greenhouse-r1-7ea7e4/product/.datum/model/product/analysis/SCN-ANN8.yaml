@@ -1,0 +1,28 @@
+id: SCN-ANN8
+status: draft
+name: The grower sets the rules and limits
+kind: main
+trigger: The grower wants to change how the greenhouse behaves.
+steps:
+- n: 1
+  by: user
+  what: Says when each vent or pump should act.
+- n: 2
+  by: product
+  what: Takes the rule.
+- n: 3
+  by: user
+  what: Says what a schedule is.
+- n: 4
+  by: product
+  what: Takes the schedule.
+- n: 5
+  by: user
+  what: Says which readings are too high or too low.
+- n: 6
+  by: product
+  what: Takes the alert limits.
+outcome: The greenhouse follows the new settings.
+needs:
+- ELI-TAJR#3
+- ELI-TAJR#8

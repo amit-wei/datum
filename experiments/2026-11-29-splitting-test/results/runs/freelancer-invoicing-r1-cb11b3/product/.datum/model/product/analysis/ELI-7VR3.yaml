@@ -1,0 +1,55 @@
+id: ELI-7VR3
+date: '2026-11-29'
+entries:
+- n: 1
+  question: What is the problem?
+  answer: I invoice clients in a handful of countries from word-processor templates. I get the tax wrong,
+    forget to chase late payers, and the year-end takes me days.
+  need: true
+- n: 2
+  question: Who uses it?
+  answer: Only me. I am a freelance translator and I am not technical.
+  need: true
+- n: 3
+  question: Which countries and currencies?
+  answer: Clients in four or five countries, in their own currency. Each country has its own tax rate
+    and some want special wording on the invoice, such as a note that the client accounts for the tax.
+  need: true
+- n: 4
+  question: How do you bill?
+  answer: Mostly by the hour at a rate per client, with the odd fixed item such as a licence fee.
+  need: true
+- n: 5
+  question: What is the worst thing it could do?
+  answer: Issue an invoice with the wrong tax, or lose track of an invoice so that I never chase it. Either
+    costs real money or trouble with the tax office.
+  loss: true
+- n: 6
+  question: What do you do about late payers?
+  answer: A polite reminder when an invoice is overdue. I want to see the list and say yes before anything
+    goes out, never a reminder sent behind my back.
+  need: true
+  loss: true
+- n: 7
+  question: What if an invoice is wrong after it is sent?
+  answer: I issue a credit note, I do not edit it. Invoices must stay as they were sent.
+  need: true
+  loss: true
+- n: 8
+  question: What do you need at year end?
+  answer: What I billed and was paid, and the tax charged, by client and by country, to hand to my accountant.
+  need: true
+- n: 9
+  question: Where does it run?
+  answer: On my laptop and sometimes my phone. I work from home, and from trains with no signal.
+  constraint: true
+- n: 10
+  question: What rules apply?
+  answer: Invoice numbers must run in sequence without gaps, and invoices must be kept for years. Beyond
+    that my accountant tells me.
+  constraint: true
+- n: 11
+  question: How do you get it and keep it going?
+  answer: I want to set it up once and have it keep working. I do not want to learn anything to update
+    it.
+  constraint: true

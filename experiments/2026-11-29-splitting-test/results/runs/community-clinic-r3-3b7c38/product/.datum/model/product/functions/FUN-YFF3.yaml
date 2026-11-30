@@ -1,0 +1,24 @@
+id: FUN-YFF3
+status: draft
+name: Keep a record of each call
+definition: Keeps for each call who called, what was wanted, what was done and whether it went to staff.
+serves:
+- SCN-XVFK#7
+- SCN-E5B3#6
+- SCN-7WRH#3
+- SCN-XSE8#4
+inputs:
+- name: call opened
+  from: FUN-KD8M
+- name: identified patient
+  from: FUN-WP98
+- name: outcome told
+  from: FUN-GPQV
+- name: handover
+  from: FUN-XGTJ
+- name: hours answered
+  from: FUN-MQME
+outputs:
+- name: call record
+  to:
+  - FUN-010P

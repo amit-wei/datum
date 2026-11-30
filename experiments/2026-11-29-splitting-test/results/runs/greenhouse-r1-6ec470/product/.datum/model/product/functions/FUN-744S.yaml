@@ -1,0 +1,30 @@
+id: FUN-744S
+status: draft
+name: Decide actions from the rules
+definition: Compares the readings with the rules and decides which vents to open or close and which pumps
+  to run.
+serves:
+- SCN-HCZZ#2
+- SCN-FN4J#1
+inputs:
+- name: temperature reading
+  from: FUN-3K2D
+- name: humidity reading
+  from: FUN-A2FC
+- name: soil moisture reading
+  from: FUN-05B8
+- name: rules
+  from: FUN-563X
+- name: sensor fault
+  from: FUN-3K2D
+- name: sensor fault
+  from: FUN-A2FC
+- name: sensor fault
+  from: FUN-05B8
+outputs:
+- name: vent commands
+  to:
+  - FUN-F3XK
+- name: pump commands
+  to:
+  - FUN-6K9W

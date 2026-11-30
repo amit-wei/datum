@@ -1,0 +1,13 @@
+id: HAZ-DDPQ
+status: draft
+statement: The part acts on a reading that is old or missing.
+losses:
+- LOS-S7DX
+- LOS-5T3P
+- LOS-5D43
+arises_from:
+- FUN-3K2D
+- FUN-A2FC
+- FUN-05B8
+- FUN-744S
+- FUN-F1TK

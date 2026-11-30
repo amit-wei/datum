@@ -1,0 +1,9 @@
+id: HAZ-V8ET
+status: draft
+statement: The part gives a caller information before knowing who the caller is.
+losses:
+- LOS-QYNB
+arises_from:
+- FUN-KD8M
+- FUN-WP98
+- FUN-0WMH

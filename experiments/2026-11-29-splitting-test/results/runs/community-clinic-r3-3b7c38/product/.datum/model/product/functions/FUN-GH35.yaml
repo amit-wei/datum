@@ -1,0 +1,31 @@
+id: FUN-GH35
+status: draft
+name: Prepare an insurance claim
+definition: Builds a claim for a visit from the services given, the patient's insurance details and the
+  visit note, ready to send.
+serves:
+- SCN-6DWF#1
+- SCN-T1TF#4
+inputs:
+- name: correction to a claim
+  holds: the claim and what to fix
+  from: front desk
+- name: patient record
+  holds: details and insurance
+  from: FUN-42SH
+- name: corrected patient record
+  from: FUN-3ZNZ
+- name: visit note
+  from: FUN-Y9QC
+- name: amended note
+  from: FUN-1AFX
+- name: services of a visit
+  from: FUN-E77N
+- name: claim outcome
+  from: FUN-C58C
+outputs:
+- name: claim
+  to:
+  - FUN-E3GM
+  - FUN-5M04
+  - FUN-C58C

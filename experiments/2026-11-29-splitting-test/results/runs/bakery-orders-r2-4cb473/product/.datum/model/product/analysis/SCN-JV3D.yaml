@@ -1,0 +1,13 @@
+id: SCN-JV3D
+status: draft
+name: A payment is left unfinished
+kind: failure
+trigger: A customer starts paying and does not finish.
+steps:
+- n: 1
+  by: product
+  what: Ends the unfinished payment as failed, so that it can no longer go through.
+outcome: No payment stays under way, so an unpaid order cannot keep its delivery slot for good.
+needs:
+- ELI-ABJA#5
+- ELI-FDC6#4

@@ -1,0 +1,15 @@
+id: SCN-8QDG
+status: draft
+name: Payment arrives after the slot hold has run out
+kind: failure
+trigger: A payment for a delivery order succeeds after its hold has run out.
+steps:
+- n: 1
+  by: product
+  what: Takes a place in the slot if it still has room, and the order is confirmed.
+- n: 2
+  by: product
+  what: If the slot is full, confirms no order, refunds the payment and tells the customer why.
+outcome: The slot is not overbooked, and the customer has either a confirmed order or a refund.
+needs:
+- ELI-0EJN#1

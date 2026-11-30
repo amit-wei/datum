@@ -1,0 +1,23 @@
+id: FUN-24PJ
+status: draft
+name: Keep the history
+definition: Keeps every reading and every action of vents and pumps over time, for looking back.
+serves:
+- SCN-HCZZ#5
+- SCN-TT2W#4
+- SCN-FN4J#3
+inputs:
+- name: temperature reading
+  from: FUN-3K2D
+- name: humidity reading
+  from: FUN-A2FC
+- name: soil moisture reading
+  from: FUN-05B8
+- name: vent state
+  from: FUN-F3XK
+- name: pump run
+  from: FUN-6K9W
+outputs:
+- name: history
+  to:
+  - FUN-PCYS

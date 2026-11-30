@@ -1,0 +1,44 @@
+id: FUN-0K98
+status: draft
+name: Pay for an order online
+definition: Takes the customer's payment for the total of the order and tells them whether it went through. For a delivery, no
+  payment starts once the slot hold has ended. A payment left
+  unfinished is ended as failed and can no longer go through.
+serves:
+- SCN-JV3D#1
+- SCN-GJ80#7
+- SCN-CK0Y#7
+- SCN-H894#3
+- SCN-4Y8S#2
+inputs:
+- name: payment details
+  from: customer
+- name: order for pickup
+  holds: products, total and the day
+  from: FUN-NR3Q
+- name: order for delivery with its slot
+  from: FUN-TXKZ
+- name: contents of an order for delivery
+  holds: products and total
+  from: FUN-NR3Q
+- name: hold ended
+  from: FUN-JR2A
+outputs:
+- name: payment progress
+  holds: that a payment for the order has started or failed
+  to:
+  - FUN-JR2A
+- name: payment receipt
+  to:
+  - customer
+- name: payment failure
+  holds: what went wrong, so the customer can try again, or that a slot must be chosen again
+  to:
+  - customer
+- name: paid order
+  to:
+  - FUN-JHPR
+- name: payment
+  holds: what was paid and how
+  to:
+  - FUN-WQZF

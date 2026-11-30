@@ -1,0 +1,512 @@
+{
+  "samples": [
+    {
+      "sample": "bakery-orders",
+      "runs": 3,
+      "outcomes": [
+        "split",
+        "split",
+        "split"
+      ],
+      "same_outcome": true,
+      "pair_agreement_mean": 0.9926739926739927,
+      "pair_agreement_min": 0.989010989010989,
+      "identical_pairs": "1/3",
+      "validator_clean": "3/3"
+    },
+    {
+      "sample": "community-clinic",
+      "runs": 2,
+      "outcomes": [
+        "split",
+        "split"
+      ],
+      "same_outcome": true,
+      "pair_agreement_mean": 0.967816091954023,
+      "pair_agreement_min": 0.967816091954023,
+      "identical_pairs": "0/1",
+      "validator_clean": "2/2"
+    },
+    {
+      "sample": "greenhouse",
+      "runs": 2,
+      "outcomes": [
+        "split",
+        "stop"
+      ],
+      "same_outcome": false,
+      "pair_agreement_mean": 0.26666666666666666,
+      "pair_agreement_min": 0.26666666666666666,
+      "identical_pairs": "0/1",
+      "validator_clean": "2/2"
+    }
+  ],
+  "runs": [
+    {
+      "run": "bakery-orders-r1-35215e",
+      "sample": "bakery-orders",
+      "status": "ended",
+      "replies": 2,
+      "cost_usd": 3.86,
+      "outcome": "split",
+      "children": 4,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [
+        "FUN-0K98",
+        "FUN-JHPR",
+        "FUN-NK0B",
+        "FUN-TXKZ",
+        "FUN-WQZF"
+      ],
+      "groups": [
+        [
+          "FUN-0K98",
+          "FUN-WQZF"
+        ],
+        [
+          "FUN-2XJK",
+          "FUN-B74H",
+          "FUN-JHPR",
+          "FUN-K0WA",
+          "FUN-NR3Q",
+          "FUN-PEWC",
+          "FUN-Q5GE"
+        ],
+        [
+          "FUN-549N"
+        ],
+        [
+          "FUN-BN3K",
+          "FUN-QXVN"
+        ],
+        [
+          "FUN-NK0B",
+          "FUN-TXKZ"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    },
+    {
+      "run": "bakery-orders-r2-4cb473",
+      "sample": "bakery-orders",
+      "status": "ended",
+      "replies": 1,
+      "cost_usd": 2.736,
+      "outcome": "split",
+      "children": 4,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [
+        "FUN-0K98",
+        "FUN-JHPR",
+        "FUN-JR2A (added)",
+        "FUN-NK0B",
+        "FUN-NR3Q",
+        "FUN-TXKZ"
+      ],
+      "groups": [
+        [
+          "FUN-0K98"
+        ],
+        [
+          "FUN-2XJK",
+          "FUN-B74H",
+          "FUN-JHPR",
+          "FUN-K0WA",
+          "FUN-NR3Q",
+          "FUN-PEWC",
+          "FUN-Q5GE"
+        ],
+        [
+          "FUN-549N"
+        ],
+        [
+          "FUN-BN3K",
+          "FUN-QXVN"
+        ],
+        [
+          "FUN-NK0B",
+          "FUN-TXKZ"
+        ],
+        [
+          "FUN-WQZF"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    },
+    {
+      "run": "bakery-orders-r3-2b2fad",
+      "sample": "bakery-orders",
+      "status": "ended",
+      "replies": 4,
+      "cost_usd": 10.836,
+      "outcome": "split",
+      "children": 4,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [
+        "FUN-0K98",
+        "FUN-549N",
+        "FUN-7876 (added)",
+        "FUN-JHPR",
+        "FUN-M6B6 (added)",
+        "FUN-NK0B",
+        "FUN-NR3Q",
+        "FUN-PEWC",
+        "FUN-Q5GE",
+        "FUN-TXKZ",
+        "FUN-WQZF"
+      ],
+      "groups": [
+        [
+          "FUN-0K98",
+          "FUN-WQZF"
+        ],
+        [
+          "FUN-2XJK",
+          "FUN-B74H",
+          "FUN-JHPR",
+          "FUN-K0WA",
+          "FUN-NR3Q",
+          "FUN-PEWC",
+          "FUN-Q5GE"
+        ],
+        [
+          "FUN-549N"
+        ],
+        [
+          "FUN-BN3K",
+          "FUN-QXVN"
+        ],
+        [
+          "FUN-NK0B",
+          "FUN-TXKZ"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    },
+    {
+      "run": "community-clinic-r1-58a3ed",
+      "sample": "community-clinic",
+      "status": "ended",
+      "replies": 2,
+      "cost_usd": 3.864,
+      "outcome": "split",
+      "children": 5,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [
+        "FUN-E77N"
+      ],
+      "groups": [
+        [
+          "FUN-010P",
+          "FUN-0WMH",
+          "FUN-GPQV",
+          "FUN-KD8M",
+          "FUN-MQME",
+          "FUN-SV7W",
+          "FUN-WP98",
+          "FUN-XGTJ",
+          "FUN-YFF3"
+        ],
+        [
+          "FUN-1AFX",
+          "FUN-1G4R",
+          "FUN-3ZNZ",
+          "FUN-42SH",
+          "FUN-ADZQ",
+          "FUN-WYM3",
+          "FUN-Y9QC"
+        ],
+        [
+          "FUN-1F2N",
+          "FUN-7KK1",
+          "FUN-AJJB",
+          "FUN-K055",
+          "FUN-N4JA",
+          "FUN-XF2P"
+        ],
+        [
+          "FUN-5M04",
+          "FUN-C58C",
+          "FUN-E3GM",
+          "FUN-E77N",
+          "FUN-GH35"
+        ],
+        [
+          "FUN-E7Z0",
+          "FUN-MCY3",
+          "FUN-ZP3P"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    },
+    {
+      "run": "community-clinic-r1-d7f4c6",
+      "sample": "community-clinic",
+      "status": "failed: You've hit your 5-hour limit \u00b7 resets 11:20pm (Europe/Berlin) \u00b7 out of usage credits",
+      "replies": 0,
+      "cost_usd": 0.0,
+      "outcome": "none",
+      "children": 0,
+      "decisions": 0,
+      "uncovered": [],
+      "functions_changed": [],
+      "groups": null,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": false,
+      "failed": true
+    },
+    {
+      "run": "community-clinic-r2-7c1861",
+      "sample": "community-clinic",
+      "status": "ended",
+      "replies": 3,
+      "cost_usd": 6.516,
+      "outcome": "split",
+      "children": 5,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [
+        "FUN-010P",
+        "FUN-1G4R",
+        "FUN-5M04",
+        "FUN-7KK1",
+        "FUN-ADZQ",
+        "FUN-AJJB",
+        "FUN-E77N",
+        "FUN-K055",
+        "FUN-WYM3",
+        "FUN-XF2P",
+        "FUN-XGTJ"
+      ],
+      "groups": [
+        [
+          "FUN-010P",
+          "FUN-0WMH",
+          "FUN-GPQV",
+          "FUN-KD8M",
+          "FUN-MQME",
+          "FUN-WP98",
+          "FUN-XGTJ",
+          "FUN-YFF3"
+        ],
+        [
+          "FUN-1AFX",
+          "FUN-1G4R",
+          "FUN-3ZNZ",
+          "FUN-42SH",
+          "FUN-ADZQ",
+          "FUN-WYM3",
+          "FUN-Y9QC"
+        ],
+        [
+          "FUN-1F2N",
+          "FUN-7KK1",
+          "FUN-AJJB",
+          "FUN-K055",
+          "FUN-N4JA",
+          "FUN-SV7W",
+          "FUN-XF2P"
+        ],
+        [
+          "FUN-5M04",
+          "FUN-C58C",
+          "FUN-E3GM",
+          "FUN-E77N",
+          "FUN-GH35"
+        ],
+        [
+          "FUN-E7Z0",
+          "FUN-MCY3",
+          "FUN-ZP3P"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    },
+    {
+      "run": "community-clinic-r3-3b7c38",
+      "sample": "community-clinic",
+      "status": "failed: You've hit your 5-hour limit \u00b7 resets 11:20pm (Europe/Berlin) \u00b7 out of usage credits",
+      "replies": 0,
+      "cost_usd": 0.0,
+      "outcome": "none",
+      "children": 0,
+      "decisions": 0,
+      "uncovered": [],
+      "functions_changed": [],
+      "groups": null,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": false,
+      "failed": true
+    },
+    {
+      "run": "contest-logger-r1-6e7017",
+      "sample": "contest-logger",
+      "status": "failed: You've hit your 5-hour limit \u00b7 resets 11:20pm (Europe/Berlin) \u00b7 out of usage credits",
+      "replies": 0,
+      "cost_usd": 0.0,
+      "outcome": "none",
+      "children": 0,
+      "decisions": 0,
+      "uncovered": [],
+      "functions_changed": [],
+      "groups": null,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": false,
+      "failed": true
+    },
+    {
+      "run": "contest-logger-r2-2cb49a",
+      "sample": "contest-logger",
+      "status": "failed: You've hit your 5-hour limit \u00b7 resets 11:20pm (Europe/Berlin) \u00b7 out of usage credits",
+      "replies": 0,
+      "cost_usd": 0.0,
+      "outcome": "none",
+      "children": 0,
+      "decisions": 0,
+      "uncovered": [],
+      "functions_changed": [],
+      "groups": null,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": false,
+      "failed": true
+    },
+    {
+      "run": "contest-logger-r3-c06e32",
+      "sample": "contest-logger",
+      "status": "failed: You've hit your 5-hour limit \u00b7 resets 11:20pm (Europe/Berlin) \u00b7 out of usage credits",
+      "replies": 0,
+      "cost_usd": 0.0,
+      "outcome": "none",
+      "children": 0,
+      "decisions": 0,
+      "uncovered": [],
+      "functions_changed": [],
+      "groups": null,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": false,
+      "failed": true
+    },
+    {
+      "run": "freelancer-invoicing-r1-cb11b3",
+      "sample": "freelancer-invoicing",
+      "status": "failed: You've hit your 5-hour limit \u00b7 resets 11:20pm (Europe/Berlin) \u00b7 out of usage credits",
+      "replies": 0,
+      "cost_usd": 0.0,
+      "outcome": "none",
+      "children": 0,
+      "decisions": 0,
+      "uncovered": [],
+      "functions_changed": [],
+      "groups": null,
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": false,
+      "failed": true
+    },
+    {
+      "run": "greenhouse-r1-6ec470",
+      "sample": "greenhouse",
+      "status": "ended",
+      "replies": 3,
+      "cost_usd": 5.384,
+      "outcome": "split",
+      "children": 4,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [
+        "FUN-05B8",
+        "FUN-3K2D",
+        "FUN-744S",
+        "FUN-A2FC"
+      ],
+      "groups": [
+        [
+          "FUN-05B8",
+          "FUN-3K2D",
+          "FUN-A2FC"
+        ],
+        [
+          "FUN-0T69",
+          "FUN-24PJ",
+          "FUN-563X",
+          "FUN-744S",
+          "FUN-MYGC",
+          "FUN-PCYS",
+          "FUN-X02B"
+        ],
+        [
+          "FUN-68TR",
+          "FUN-B59M",
+          "FUN-F1TK"
+        ],
+        [
+          "FUN-6K9W",
+          "FUN-F3XK"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    },
+    {
+      "run": "greenhouse-r1-7ea7e4",
+      "sample": "greenhouse",
+      "status": "ended",
+      "replies": 1,
+      "cost_usd": 1.796,
+      "outcome": "stop",
+      "children": 0,
+      "decisions": 1,
+      "uncovered": [],
+      "functions_changed": [],
+      "groups": [
+        [
+          "FUN-05B8",
+          "FUN-0T69",
+          "FUN-24PJ",
+          "FUN-3K2D",
+          "FUN-563X",
+          "FUN-68TR",
+          "FUN-6K9W",
+          "FUN-744S",
+          "FUN-A2FC",
+          "FUN-B59M",
+          "FUN-F1TK",
+          "FUN-F3XK",
+          "FUN-MYGC",
+          "FUN-PCYS",
+          "FUN-X02B"
+        ]
+      ],
+      "validator_errors": 0,
+      "validator_warnings": 0,
+      "judged": true,
+      "failed": false
+    }
+  ]
+}

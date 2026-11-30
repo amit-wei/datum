@@ -1,0 +1,46 @@
+id: ELI-YWY2
+date: '2026-11-29'
+entries:
+- n: 1
+  question: Can customer details be edited after ordering, and what about deleting and keeping them?
+  answer: 'No preference, you decide. (Agent''s choice: no edits; a customer can cancel and reorder while the
+    order is not ready, so a ready order cannot be corrected. Deletion and retention, unpaid orders included,
+    are for requirements. Not yet applied.)'
+- n: 2
+  question: What if there is no suitable slot?
+  answer: 'No preference, you decide. (Agent''s choice: the customer changes day or switches to pickup. Not yet
+    applied.)'
+- n: 3
+  question: What if the customer chooses another slot?
+  answer: 'No preference, you decide. (Agent''s choice: the earlier hold is released, one hold per order, and
+    the customer may try again after a hold ends. Not yet applied.)'
+- n: 4
+  question: What if staff reduce or remove a slot?
+  answer: 'No preference, you decide. (Agent''s choice: held and paid orders stand, and the change applies to
+    new ones, so deliveries may exceed the new number (LOS-6N98). Not yet applied.)'
+- n: 5
+  question: What if a refund fails?
+  answer: 'No preference, you decide. (Agent''s choice: staff see it so they can complete it, and the customer
+    is told it is delayed. Changes functions. Not yet applied.)'
+- n: 6
+  question: What if no payment result, or an unclear one, arrives?
+  answer: 'No preference, you decide. (Agent''s choice: no confirmation until payment is verified; keep
+    checking, then confirm or refund by the late-payment rule, ELI-HWTF#1. Not yet applied.)'
+- n: 7
+  question: What does a customer see for a turned-down order?
+  answer: 'No preference, you decide. (Agent''s choice: the order state shows not accepted. Changes
+    FUN-B74H. Not yet applied.)'
+- n: 8
+  question: Does the information and events table cover what you expect?
+  answer: 'No preference, you decide. (Agent''s choice: use it as the working picture, with the gaps in entries
+    1 to 7. The builder has not confirmed that it is complete.)'
+- n: 9
+  question: How is the undecided slot hold time limit tracked, with no Git remote?
+  answer: 'No preference, you decide. (Agent''s choice: no remote is added. Accept the note in ELI-VBJZ#6 in
+    place of an issue when functional analysis is closed, as an exception to datum''s rule.)'
+- n: 10
+  question: Close both steps, committing and recording it?
+  answer: Not now.
+- n: 11
+  question: Make changes for the requirements step, or go on to work beyond deciding the parts?
+  answer: Not now.

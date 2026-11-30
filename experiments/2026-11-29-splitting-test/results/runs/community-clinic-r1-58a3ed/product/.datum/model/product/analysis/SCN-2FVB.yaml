@@ -1,0 +1,15 @@
+id: SCN-2FVB
+status: draft
+name: A patient's details change
+kind: variation
+trigger: A patient has a new phone number or insurer.
+steps:
+- n: 1
+  by: user
+  what: Gives the change.
+- n: 2
+  by: product
+  what: Takes the correction.
+outcome: The record is right.
+needs:
+- ELI-10G8#1

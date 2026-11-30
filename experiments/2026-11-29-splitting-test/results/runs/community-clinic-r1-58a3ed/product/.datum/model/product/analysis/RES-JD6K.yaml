@@ -1,0 +1,145 @@
+id: RES-JD6K
+date: 2026-11-30
+question: >-
+  How do known products divide the clinic's functions, and is any function, or the whole
+  product, usually bought or reused as one thing?
+scope: >-
+  Narrowed to what vendors' own pages show as included, added on, or connected from
+  outside. This is a few examples, not a market survey, so it cannot show what is
+  "usual". Tech stacks, prices and architecture are left out.
+reading_note: >-
+  No raw page was read. Page findings come through WebFetch, where a small model extracts
+  the text; the quotes are the fragments it returned as verbatim, not checked against raw
+  HTML. Other findings come from search-result summaries. So no finding about a source is
+  labelled VERIFIED.
+findings:
+  - n: 1
+    claim: >-
+      Jane, a practice-management product, has scheduling and charting among the core
+      features of all its plans. Unlimited SMS reminders come with the higher plans (SMS
+      varies by region). Insurance billing is an add-on to those plans. The pricing page
+      extract mentioned no AI phone feature.
+    label: VERIFIED-secondary
+    source: {title: "Jane pricing; Jane billing and insurance features", ref: "https://jane.app/pricing and https://jane.app/us/features/billing-and-insurance"}
+    where: plan feature lists; billing page FAQ
+    read: WebFetch extraction
+    quote: "Jane's insurance billing features are available as an add-on to either full-usage plan, so you only pay for what you need."
+  - n: 2
+    claim: >-
+      Jane keeps claim work inside the product but sends electronic claims (US) through a
+      separate clearinghouse, Claim.MD, which needs its own account. Rejections come back
+      into Jane. A search summary of Jane's guides also describes exporting an 837P file
+      for other clearinghouses (that part was seen only in the summary).
+    label: VERIFIED-secondary
+    source: {title: "Integrated Claims with Claim.MD; Jane's Clearinghouse Integration", ref: "https://jane.app/guide/integrated-claims-with-claim-md and https://jane.app/guide/jane-s-clearinghouse-integration"}
+    where: submission and rejection passages
+    read: WebFetch extraction
+    quote: "If a claim gets rejected by Claim.MD or the insurance company, Jane will automatically move it to the Rejected folder."
+  - n: 3
+    claim: >-
+      In Jane, amending signed visit notes and an activity log that records who opened a
+      patient's charts are features of the record product itself. The original entry stays
+      and the amendment is timestamped; only the author can amend.
+    label: VERIFIED-secondary
+    source: {title: "Making a Chart Amendment; How to Use the Activity Log", ref: "https://jane.app/guide/making-a-chart-amendment and https://jane.app/guide/activity-log"}
+    where: guide body
+    read: WebFetch extraction
+    quote: >-
+      "Jane keeps the original entry intact and records all changes with a date and timestamp." / "accessed Patient chart: the staff member opened the Charts tab on a patient's profile."
+  - n: 4
+    claim: >-
+      The US HIPAA Security Rule asks for audit controls on information systems that hold
+      electronic protected health information, so the duty is not limited to visit notes.
+      It is an example only; the clinic's country is not stated. It does not by itself
+      require a user-facing "who opened this record" view.
+    label: VERIFIED-secondary
+    source: {title: "45 CFR 164.312 Technical safeguards (Cornell LII copy)", ref: "https://www.law.cornell.edu/cfr/text/45/164.312"}
+    where: paragraph (b); the reach and the last sentence of the claim rest on the extraction and on reasoning
+    read: WebFetch extraction of paragraph (b), opening only quoted
+    quote: "Standard: Audit controls. Implement hardware, software, and/or procedural mechanisms that record and examine activity"
+  - n: 5
+    claim: >-
+      Cliniko lists calendar, patient records, treatment notes and invoicing in one
+      product, and sends SMS reminders using purchased credits. Its help pages say booking
+      confirmations are email only. The pages read did not show native reply-by-text.
+    label: VERIFIED-secondary
+    source: {title: "Cliniko features; appointment reminders and confirmations help", ref: "https://www.cliniko.com/features/ , https://help.cliniko.com/en/articles/2890282-a-quick-overview-of-appointment-reminders-confirmations , https://help.cliniko.com/en/articles/1023870-set-up-sms-appointment-reminders"}
+    where: feature list; reminder help articles
+    read: WebFetch extraction
+    quote: "Patients will only get SMS reminders if they have a mobile number on file"
+  - n: 6
+    claim: >-
+      Two-way text is also sold as a separate service attached to a practice system.
+      DataFlows (listed as a Cliniko connected app) reads appointments and patients,
+      takes replies, writes confirmation status back, and passes cancellations and
+      questions to staff. So it relies on the practice system's appointment book.
+    label: VERIFIED-secondary
+    source: {title: "DataFlows, a connected app for Cliniko (vendor description)", ref: "https://www.cliniko.com/connected-apps/dataflows-sms/"}
+    where: app description
+    read: WebFetch extraction
+    quote: "Appointment confirmation statuses are sent back to Cliniko automatically via the API."
+  - n: 7
+    claim: >-
+      An AI phone receptionist is sold as a separate product attached to a practice
+      system. Lyngo keeps the clinic's number; books, moves and cancels in Cliniko; finds
+      or creates patients; hands calls to staff or takes messages; and keeps each call's
+      recording, transcript and summary for review in its own portal, not in Cliniko.
+      Bookings are tagged in Cliniko. The page does not describe how callers are
+      identified. These are vendor claims. Note that it creates patients, so it writes
+      to patient records as well as the appointment book.
+    label: VERIFIED-secondary
+    source: {title: "Lyngo AI Receptionist, a connected app for Cliniko (vendor description)", ref: "https://www.cliniko.com/connected-apps/lyngo-ai/"}
+    where: feature sections
+    read: WebFetch extraction ("not in Cliniko" is read from the portal being Lyngo's)
+    quote: >-
+      "Human handover: transfers live calls or captures detailed messages for your team." / "Call answering: works with any phoneline, you keep your number."
+  - n: 8
+    claim: >-
+      OpenEMR, an open-source product, is described as one application with records,
+      scheduling and billing, with electronic claims going out to clearinghouses.
+    label: VERIFIED-secondary
+    source: {title: "OpenEMR Features (wiki)", ref: "https://www.open-emr.org/wiki/index.php/OpenEMR_Features"}
+    where: features page, as summarised by search
+    read: search summary only; the raw fetch was refused
+    quote: "(no verbatim quote obtained)"
+  - n: 9
+    claim: >-
+      Bahmni, a hospital system built on OpenMRS, puts billing in a separate ERP that
+      patients and orders are copied into; insurance goes through a further openIMIS
+      integration. It is a different setting from a small clinic.
+    label: VERIFIED-secondary
+    source: {title: "Bahmni wiki, Quotation and Invoices (older page); OpenMRS Talk threads", ref: "https://bahmni.atlassian.net/wiki/spaces/BAH/pages/116200817/Quotation+and+Invoices"}
+    where: wiki page and forum threads, as summarised by search
+    read: search summary only
+    quote: "Doctors place any order, it syncs in OpenERP as Sales Quotation"
+  - n: 10
+    claim: >-
+      In these examples, patient register, appointment book, visit notes, service and
+      billing records and access log come as one practice-management or EHR product, so
+      that group, or most of the product, can be bought as one thing. Some products
+      include reminders and billing (billing sometimes as an add-on). Three edges also
+      appear as separate products or services: the AI phone assistant, two-way text
+      messaging, and the electronic path to insurers (clearinghouse). The first two work
+      through the practice system's data. No example showed the patient register,
+      appointment book, notes or access log bought separately from one another; this was
+      not searched exhaustively, so that is not evidence it never happens. Which insurers
+      or countries a clearinghouse or product covers, and whether an off-the-shelf
+      product meets every listed function, were not checked.
+    label: INFERRED
+    source: {title: "Reasoning from findings 1-9", ref: "this record"}
+    where: findings 1-9
+    read: not applicable
+    quote: ""
+not_obtained:
+  - "HL7 FHIR resource grouping: curl to hl7.org was refused (proxy 403, 'user denied'). Not retried by another route."
+  - "Raw OpenEMR wiki page and a PCC help page on rejected claims (learn.pcc.com): curl refused the same way. Neither fetched by another route."
+  - "A Cliniko help article tried as a product overview turned out to be about API keys."
+  - "Not researched: insurer-specific claim rules or the effect of changing insurers; clearinghouses outside the US; text-consent law."
+conclusion: |
+  Examples show a core sold as one practice-management/EHR product: patients, appointments,
+  visit notes (with amendments in Jane), invoicing/claim work and access log. Billing may be
+  an add-on (Jane). Separable edges seen: clearinghouse for sending claims; two-way text
+  service and AI phone receptionist attached to the practice system. The phone product
+  keeps its own call records and review portal. Evidence is a few vendor examples, all
+  VERIFIED-secondary; fit to this clinic's country and insurers is unchecked. Whether to buy
+  or reuse any of it, and how to split, stays with the builder.

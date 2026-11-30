@@ -1,0 +1,9 @@
+id: HAZ-95GC
+status: draft
+statement: The part holds an unpaid invoice that is not on the overdue list.
+losses:
+- LOS-T9QA
+arises_from:
+- FUN-1J1Y
+- FUN-EYA6
+- FUN-P9GT

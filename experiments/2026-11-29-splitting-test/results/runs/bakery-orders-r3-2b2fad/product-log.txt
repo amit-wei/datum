@@ -1,0 +1,37 @@
+bd6c211 2026-11-29 19:04:48 +0100 close functional analysis
+
+ .datum/model/product/steps.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+5923d2d 2026-11-29 19:04:48 +0100 functional analysis of the product
+
+ .datum/model/product/analysis/ELI-ABJA.yaml  | 57 ++++++++++++++++++++++++++++
+ .datum/model/product/analysis/HAZ-3FQ2.yaml  |  8 ++++
+ .datum/model/product/analysis/HAZ-MZK5.yaml  |  9 +++++
+ .datum/model/product/analysis/HAZ-WVZT.yaml  |  8 ++++
+ .datum/model/product/analysis/LOS-2EX5.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-6N98.yaml  |  7 ++++
+ .datum/model/product/analysis/LOS-RND9.yaml  |  7 ++++
+ .datum/model/product/analysis/SCN-0XF1.yaml  | 22 +++++++++++
+ .datum/model/product/analysis/SCN-4Y8S.yaml  | 16 ++++++++
+ .datum/model/product/analysis/SCN-8GJ8.yaml  | 21 ++++++++++
+ .datum/model/product/analysis/SCN-B4GG.yaml  | 21 ++++++++++
+ .datum/model/product/analysis/SCN-CK0Y.yaml  | 29 ++++++++++++++
+ .datum/model/product/analysis/SCN-GJ80.yaml  | 37 ++++++++++++++++++
+ .datum/model/product/analysis/SCN-VFVN.yaml  | 15 ++++++++
+ .datum/model/product/functions/FUN-0K98.yaml | 31 +++++++++++++++
+ .datum/model/product/functions/FUN-2XJK.yaml | 19 ++++++++++
+ .datum/model/product/functions/FUN-549N.yaml | 29 ++++++++++++++
+ .datum/model/product/functions/FUN-B74H.yaml | 18 +++++++++
+ .datum/model/product/functions/FUN-BN3K.yaml | 13 +++++++
+ .datum/model/product/functions/FUN-JHPR.yaml | 20 ++++++++++
+ .datum/model/product/functions/FUN-K0WA.yaml | 13 +++++++
+ .datum/model/product/functions/FUN-NK0B.yaml | 19 ++++++++++
+ .datum/model/product/functions/FUN-NR3Q.yaml | 24 ++++++++++++
+ .datum/model/product/functions/FUN-PEWC.yaml | 18 +++++++++
+ .datum/model/product/functions/FUN-Q5GE.yaml | 20 ++++++++++
+ .datum/model/product/functions/FUN-QXVN.yaml | 16 ++++++++
+ .datum/model/product/functions/FUN-TXKZ.yaml | 22 +++++++++++
+ .datum/model/product/functions/FUN-WQZF.yaml | 17 +++++++++
+ .datum/model/product/steps.yaml              |  2 +
+ CLAUDE.md                                    |  1 +
+ 30 files changed, 546 insertions(+)

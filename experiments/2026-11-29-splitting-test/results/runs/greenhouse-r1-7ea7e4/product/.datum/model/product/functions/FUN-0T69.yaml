@@ -1,0 +1,15 @@
+id: FUN-0T69
+status: draft
+name: Decide watering from the schedules
+definition: Decides, as the time of day arrives, which pumps are to run according to the schedules.
+serves:
+- SCN-TT2W#2
+inputs:
+- name: time of day
+  from: clock
+- name: schedules
+  from: FUN-X02B
+outputs:
+- name: pump commands
+  to:
+  - FUN-6K9W

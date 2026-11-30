@@ -1,0 +1,18 @@
+id: FUN-PEWC
+status: draft
+name: Show the day's orders
+definition: Shows the bakery staff every order for a day, what is in it, how it is to be received and
+  whether it is ready.
+serves:
+- SCN-8GJ8#1
+inputs:
+- name: confirmed order
+  from: FUN-JHPR
+- name: order marked ready
+  from: FUN-Q5GE
+- name: cancelled order
+  from: FUN-549N
+outputs:
+- name: the day's orders
+  to:
+  - bakery staff

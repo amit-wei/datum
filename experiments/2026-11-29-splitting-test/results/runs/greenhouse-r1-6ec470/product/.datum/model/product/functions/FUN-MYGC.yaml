@@ -1,0 +1,21 @@
+id: FUN-MYGC
+status: draft
+name: Show the current conditions
+definition: Shows the grower the latest readings and the state of each vent and pump.
+serves:
+- SCN-HTBZ#1
+inputs:
+- name: temperature reading
+  from: FUN-3K2D
+- name: humidity reading
+  from: FUN-A2FC
+- name: soil moisture reading
+  from: FUN-05B8
+- name: vent state
+  from: FUN-F3XK
+- name: pump run
+  from: FUN-6K9W
+outputs:
+- name: current conditions
+  to:
+  - grower

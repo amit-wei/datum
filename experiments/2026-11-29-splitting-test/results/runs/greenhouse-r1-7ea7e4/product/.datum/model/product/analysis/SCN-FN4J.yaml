@@ -1,0 +1,18 @@
+id: SCN-FN4J
+status: draft
+name: The network drops
+kind: failure
+trigger: The greenhouse loses its network.
+steps:
+- n: 1
+  by: product
+  what: Goes on reading and applying the rules.
+- n: 2
+  by: product
+  what: Goes on moving vents and running pumps.
+- n: 3
+  by: product
+  what: Keeps the history.
+outcome: The plants are looked after during the outage.
+needs:
+- ELI-TAJR#9
