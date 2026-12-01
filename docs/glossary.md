@@ -35,7 +35,7 @@ synonyms; a reviewer flags any other. Add a term when it first appears in a skil
 | verified | The evidence passes at the version's commit |
 | decision, ADR | A choice with the alternatives considered and the reason, recorded with the prefix `ADR-` (architecture decision record, the software name). One type for every recorded choice |
 | interface | What crosses between two parts, or between a part and something outside |
-| engine step | One of the six steps every part runs: functional analysis, splitting, requirements, synthesis, design evaluation, cases |
+| engine step | One of the six steps of the engine: functional analysis, splitting, requirements and synthesis run in every part; one design evaluation then covers the tree in scope, and cases follow |
 | technique | How to do one thing well inside a step; a skill of its own |
 | end condition | What must hold before the builder can close a step |
 | closed | A step the builder has closed, recorded in `steps.yaml` with its commit |

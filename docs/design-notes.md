@@ -54,8 +54,9 @@ grilling into an elicitation record (see Skills). Greenfield has no separate int
    decision with the alternatives considered (the trade study). Choices create
    **derived requirements**, justified by their decision rather than by a parent.
    Its outputs (agreed 2026-10-17): decisions with their trade studies; parts (purpose,
-   `contributes_to`, unit); interfaces with their items; budgets flowed down as child
-   requirements in each part's folder (a latency or cost budget split between parts);
+   `contributes_to`, unit); interfaces with their items; ~~budgets flowed down as child
+   requirements in each part's folder (a latency or cost budget split between parts);~~
+   (superseded 2026-12-01, see Flowdown, design evaluation and cases)
    derived requirements, including interface requirements (`of: IFC`); the deployment
    view; architectural risks and the requirements that answer them. The part entry is
    the thinnest of these.
@@ -150,7 +151,8 @@ at a time and keeps the upper part's requirements high level
   product), so the criterion needs the children. Order per part: functional analysis;
   the split (whether the part splits or stops, and into which children); requirements;
   synthesis (decisions, units as in P12, interfaces, allocation, flowdown); design
-  evaluation; cases. Supersedes the order in which a part wrote its requirements before
+  evaluation; cases (the place of design evaluation and cases is superseded 2026-12-01, see Flowdown, design evaluation and cases).
+  Supersedes the order in which a part wrote its requirements before
   any of synthesis. The split and the rest of synthesis are two engine steps:
   - **Splitting** (step 2). Goal: whether the part splits or stops, and if it splits,
     its children, each with a purpose and the part's functions it contributes to.
@@ -171,7 +173,8 @@ at a time and keeps the upper part's requirements high level
   - **Synthesis** (step 4). Goal: the design choices that meet the part's
     requirements, given its children. Outputs as in The level engine, less the
     allocation of functions: decisions with trade studies, units (P12), interfaces with
-    items, requirements flowed down into each child (#57), derived requirements, the
+    items, ~~requirements flowed down into each child (#57)~~ (superseded 2026-12-01, see Flowdown, design evaluation and cases), derived
+    requirements, the
     deployment view, the architectural risk pass. In a part that stopped: its own
     decisions (stack, libraries, storage) and its unit, only the interfaces it was
     given, nothing flowed down. A choice that changes the children goes back to
@@ -228,6 +231,79 @@ at a time and keeps the upper part's requirements high level
   one-split limit saves no skill text. Supersedes "the product is the leaf" (Versions as
   a ladder). Flowdown (#57) and a thin increment step (#30) join v0.1.0; parts that stop
   are built, so the build skills are exercised.
+
+## Flowdown, design evaluation and cases (agreed 2026-12-01, #57)
+
+- **A requirement lives at the lowest part that can fully prove it.** A parent's
+  requirement is satisfied by child requirements and the parent's own proof, which uses
+  the children's results, does not repeat their tests, and checks what only the parts
+  together show. A requirement that one child's proof fully proves belongs in that
+  child (a pipe's flow requirement exists beside the assembly's only because the
+  assembly's also needs other parts).
+- **Every function still has a requirement at its own part.** Functions in practice take
+  data from, or deliver through, more than one child. A parent proof that would add
+  nothing to one child's proof is a warning: look for a missed interface, a function
+  below the part's resolution or a requirement at the wrong level. A real case where
+  none of these holds reopens this. Our research does not settle it (it names no
+  same-level rule).
+- **The parent does not write its children's requirements, and does not care how a child
+  meets what it owes.** A child follows its `contributes_to` links to the parent's
+  requirements and writes its own, with `parent: REQ` on those that help satisfy one.
+  A child that cannot meet what it owes raises it with the parent (problems go up).
+- **What the parent does set:** interfaces and budget totals.
+  - An interface lives with the parent whose synthesis defines it (Links). Its
+    requirements are the parent's; each child finds the interfaces that name it and
+    writes its own side. Synthesis fixes the exact callable form (operations, data
+    formats, errors) of every interface a case must call, a stopped part's outside
+    interface included. The builder can send a poor one back to synthesis (Going back).
+  - A budget total is a parent performance requirement. No new type.
+- **Children propose the split of a budget.** Each researches what it needs and proposes
+  a share with evidence; they negotiate, by messages or by rounds through files. The
+  agreed split is recorded at the parent, as derived requirements on interfaces
+  (`of: IFC`, `parent:` the total, justified by a decision), because it touches several
+  children. If they cannot agree or meet the total, the parent resolves it or changes
+  the design or the total. So children that share a budget each get to propose before
+  any of them closes its design. Why: the parent does not know its children well
+  enough to choose the shares well. Every budget total has an Analysis proof that
+  states how the shares combine (a sum, a maximum, a product or something more
+  complicated) and its assumptions, and the design evaluation runs it. No automatic
+  sum in the validator: a combination can be more complicated than a sum.
+- **One design evaluation over the whole tree in scope,** once its design is complete
+  and before anything is built. Goal: whether the design can pass its proofs, and
+  problems across parts that proofs may not cover (duplicate responsibilities, missed
+  reuse, an unneeded design choice). For requirements it is an early run of the parent
+  proofs against the proposed design (analyses done as far as they can be, tests and
+  demonstrations walked through the interfaces); the real proofs must still pass. A gap
+  it finds in a proof or an interface is fixed there. Each step's reviewer keeps
+  checking that step's work. The validator runs at any time. Why: a round after every
+  split plus a tree round is double work and risks never ending. Accepted cost: a gap
+  near the top may show only after the work below it is designed. What happens after
+  its findings is open (#85).
+- **Order:** design complete, then the design evaluation, then cases, then build, then
+  prove, building and proving from the leaves up. Cases for different parts may be
+  written in parallel; a part's cases are ready before its code. No leaf is built before
+  the evaluation. Supersedes design evaluation and cases as each part's own steps 5 and
+  6 run before its children, and building a leaf as soon as it stops.
+- **A case author is given** the requirements and their proofs (a proof names a value
+  without copying it), the callable interfaces, and how tests are written and run
+  (language, framework, command) where the interfaces and project do not already
+  settle it. Nothing about the code's internals. The author is never the implementer,
+  and the implementer cannot change a case (P5).
+- **A deferred child.** A parent requirement that needs a child outside the increment is
+  deferred with the reason "other end out of scope" (Increments); a share the deferred
+  child owes is reserved from its interface stub. The evaluation checks only what is
+  fully in scope.
+- **The increment step comes after the product's synthesis and before any child
+  starts.** Scope is chosen by function, and each function's contributing parts are
+  known from splitting, so a part outside the scope never runs and keeps only its purpose
+  and interface. Supersedes the place after the product's cases (Increments, Flow).
+- **A shared budget with no natural interface** (install size, memory): the shared
+  thing is an external (the device's storage), each child has an interface to it, and each
+  share is a requirement on that interface (`of: IFC`, `parent:` the total). No new type.
+  Agreed 2026-12-01 "for now": revisit if it feels forced in a real case.
+- **Not yet in the skills** (the router's map and order, `requirements`, which still
+  stops on requirements from a parent) or schemas (interfaces, `parent: REQ`,
+  `of: IFC`).
 
 ## Verification (draft)
 
@@ -386,8 +462,10 @@ are not duplicates. Chosen from eight candidates (INFERRED, design reasoning onl
   proofs, and a proof that needs several cases is written wrong. Above a leaf a
   requirement may be general ("if an input is malformed, the part shall refuse it and
   name the fault"), proved from its children's proofs, with the specific faults flowed
-  down; what makes a requirement right-sized for its part is open in #57.
-- **Requirements handed down from a parent are not settled.** Below the product, most of
+  down; what makes a requirement right-sized for its part is open in #57. (Settled
+  2026-12-01, see Flowdown, design evaluation and cases.)
+- **Requirements handed down from a parent are not settled** (superseded 2026-12-01, see Flowdown, design evaluation and cases; the
+  stop in `requirements` stays until the skills carry it). Below the product, most of
   a part's requirements come from its parent's; how the child's requirements step reads
   them, and whether the parent's synthesis or the child writes them, is open (#57). A
   rule making handed-down requirements read-only was considered and not adopted: it
@@ -526,7 +604,8 @@ at every part, split across the two places; no level exception.
   stays in the record with `out_of_scope: <reason>`. The interface item's control, feedback or
   data field is deferred to synthesis.
 - **Answering:** a hazard is answered by requirements at its own level (`answers: HAZ`),
-  or accepted by an ADR. Those requirements flow down with `parent: REQ` like any other;
+  or accepted by an ADR. Those requirements flow down with `parent: REQ` like any other
+  (written by the child: see Flowdown, design evaluation and cases);
   the trace from a child requirement to the hazard is computed through its parents.
 - **No new artifacts for the views.** STPA's control structure and STRIDE's data-flow
   diagram are generated from parts, units, externals and interfaces. The control
@@ -624,8 +703,8 @@ command), never stored.
   decomposition and allocation are separate facts, as in classic SE; the earlier
   position merged them.
 - **Requirements are never passed down whole.** A requirement is verifiable at the level
-  it is written. Flowdown writes child requirements in the part's folder with
-  `parent: REQ`; that is the allocation. A parent is verified by its children plus its
+  it is written. ~~Flowdown writes child requirements in the part's folder with
+  `parent: REQ`; that is the allocation.~~ (superseded 2026-12-01, see Flowdown, design evaluation and cases: the child writes them.) A parent is verified by its children plus its
   own level's proofs (see Verification). When a parent changes, its computed children are
   revisited.
 - **A requirement has at least one reason to exist**, any of: `of: FUN` (the function it
@@ -922,7 +1001,9 @@ are listed (top part) and every hazard links to a loss; no feasibility doubt wit
 **Requirements.** Goal: the requirements that say each function is attained, and how
 well where the builder, a hazard or a budget cares; plus constraints and allocated
 budgets; each with a proof. Inputs: functions, hazards, the builder's constraints
-(product level) or the requirements the parent's synthesis wrote (below). Techniques:
+(product level) or ~~the requirements the parent's synthesis wrote (below)~~ the
+parent's requirements on the functions the part contributes to and the interfaces that
+name it (superseded 2026-12-01, see Flowdown, design evaluation and cases). Techniques:
 `writing-requirements` per function (attained, how well, unwanted behaviour),
 requirements answering hazards, `writing-proofs`, `grilling` (a value only the builder
 knows), the `researcher` agent (a value already established elsewhere), the `spiker`
@@ -940,12 +1021,12 @@ significant choice (forced for the stack at product level), the `spiker` agent (
 that cannot be ranked on paper), allocation and derived requirements, `defining-interfaces`,
 `deployment-view`, the architectural risk pass (ARP4761), `applying-stopping-rule` per
 part. End condition: every function has at least one contributing part; every
-requirement flowed down or covered by this level's own proof; every interface has its
+requirement ~~flowed down or covered by this level's own proof~~ (superseded 2026-12-01, see Flowdown, design evaluation and cases); every interface has its
 items; every extra unit justified; every part meets the stopping rule or is queued for
 the next level; every architectural risk answered, accepted or open with an issue;
 closing review clean.
 
-**Design evaluation.** Goal: evidence before code that the synthesis meets this level's
+**Design evaluation.** (Goal and when it runs: superseded 2026-12-01, see Flowdown, design evaluation and cases.) Goal: evidence before code that the synthesis meets this level's
 requirements. Techniques: computed checks first (allocation, coverage, links; a
 script), `walking-scenarios` through parts and interfaces (forced per scenario at
 product level; below, the parent's scenarios that touch the part; a subagent per
@@ -1062,7 +1143,8 @@ both the test and the code, against P5.
 
 The contract for one leaf part:
 
-1. **In:** the part's requirements, proofs and cases (written at step 5), its
+1. **In:** the part's requirements, proofs and cases (written after the design
+   evaluation), its
    interfaces as the parent fixed them, and the decisions that set conventions.
 2. **A hook locks the cases;** the implementer cannot edit or delete them (P5).
 3. **The implementer writes code until the cases pass.** It builds nothing that no
@@ -1163,9 +1245,10 @@ Settles Q-1 and #2.
 - **Flow.** Every part runs the same five engine steps (corrected 2026-10-18: the
   product too, including cases). The increment step runs after the product's
   cases close, then the engine for each part in scope down to the stopping rule, then
-  build and verify.
-  A part may be built as soon as its own level reaches the stopping rule, without
-  waiting for its siblings (P14 holds per part; interfaces are fixed above).
+  build and verify. (The increment step's place: superseded 2026-12-01, see Flowdown, design evaluation and cases.)
+  ~~A part may be built as soon as its own level reaches the stopping rule, without
+  waiting for its siblings (P14 holds per part; interfaces are fixed above).~~ The
+  order in this bullet is superseded 2026-12-01, see Flowdown, design evaluation and cases.
 - **Done:** every in-scope requirement that is not deferred is verified at one commit,
   and the builder closes the increment, which creates the release.
 
