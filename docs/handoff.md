@@ -3,53 +3,57 @@
 Where things stand and what is next. Rewritten each session, committed last. What was done
 is in `git log`; what was agreed is in `docs/design-notes.md`.
 
-**State (2026-11-30):** the `splitting` step exists: skill
-(`skills/in-progress/splitting/`), reviewer (`agents/review-splitting.md`), router map
-(six steps), glossary terms, and the decision and part schemas with validator rules
-(#46: `ADR-` decision, `PRT-` part IDs, `steps.yaml` points to the split decision).
-Agreed and recorded in the design notes' parts section: hazards are not a splitting
-input; no proven or novel kind of child (the stop rule is the only test); one decision
-per part on split or stop, later changes to the cut are their own decisions; units may
-nest; no test-level names; "likely to change" also from design knowledge, and "no
-preference" is neither evidence nor agreement; no trust-boundary split criterion.
+**State (2026-12-01):** #57 is closed: new section "Flowdown, design evaluation and cases"
+in the design notes (a requirement lives at the lowest part that can fully prove it; a
+child writes its own; the parent sets interfaces and budget totals, children propose
+shares; one design evaluation over the tree in scope, then cases, then build; the
+increment step after the product's synthesis). Also agreed and recorded in the Parts
+section: **resolution** (a part's purpose sets its detail; what only comes up on the way
+waits for a child or, on a stop, for requirements and design) and **later steps check the
+split** (now in `requirements` and its reviewer). The router's staleness is per step.
+Skills and schemas do not yet follow #57: that is #86. Loop control after the evaluation
+is #85 (ideas only, deliberately not now).
 
-**Tests of splitting (#83, done).** Results in the README of each folder under
-`experiments/` (`2026-11-29-splitting-test/`, `2026-11-30-splitting-scale/`); run
-folders in `~/.cache/datum-experiments/`.
-- Small samples (3 of 7 run): bakery cut the same way 3 times (pair agreement 0.99).
-  Greenhouse stopped on "no preference" answers; clinic recorded `agreed` on one and made
-  Class I gaps without a yes. Both fixed (`6d31eac`); reruns split sensibly, the clinic
-  now `proposed` with 1 function changed instead of 11.
-- Large samples, one run each, before the fixes: transit child split in 5 (reference 7), recursion works;
-  Pendentive's top part split in 8, recovering 7 of its 11 systems unprompted.
-
-**Open:** #78 stays open until the logbook rerun tests recursion and the stop rule at
-the leaves. #46 stays open (trade studies, with synthesis). #84 (long decisions) is
-parked.
+**Logbook rerun (#78), `experiments/2026-11-30-logbook-rerun/`.** One run,
+`logbook-r1-22637c` in `~/.cache/datum-experiments/2026-11-30-logbook-rerun/`, paused
+after the product and one child (`account-access`). $16.76 recorded (a turn cut by the
+plan limit is not counted). `results/` is collected locally and **not committed**: scan it
+for personal details first. README "Result" not written yet.
+- Product: functional analysis and splitting closed; 5 children (records, rules,
+  logbook-export, account-access, device-sync). 30 functions at close, 35 after the child
+  reopened it.
+- **Resolution failed on the product:** recovery, change sign-in details, sign out, and
+  the locked-unsynced-flights behaviour reached its functions and a scenario. Cause not
+  traced: the #66 record asks for these things, so the simulated builder may have
+  pushed them in.
+- `account-access` stopped (10 functions; one decision, the sign-in service, touches
+  all). The judge: stop sound; both parts "partly" at their resolution.
+- The child reopened the product's functional analysis (contact email, saving after
+  deletion) with agreement, which is going back working. But it then edited the
+  product's `parts.yaml`, and the product's splitting was never reopened: a stale step
+  missed (in #86).
+- Recursion is not yet tested: the one child stopped at once.
 
 **Next:**
-1. **Functional analysis, `writing-functions`, grilling and the functional-analysis
-   reviewer:** apply the parts section (`writing-functions` still says splitting is
-   synthesis's job). Fold in #79 only where it touches the same text.
-2. **Rerun functional analysis plus splitting on the logbook** with a simulated builder
-   answering from Amit's #66 answers; compare with #66. `collect.py` is fixed.
-3. **Grill #57,** then requirements and its reviewer (#80 if it touches the same text);
-   then synthesis (#44).
+1. **Learn from the run** (Amit's choice, start here): read the product session's
+   transcript and `builder.jsonl` to trace who first raised the account detail (agent or
+   simulated builder), and whether `grilling` or the reviewer should have caught it.
+   Then decide whether the resolution wording or the rig needs a change. Write the
+   README result; commit `results/` after the scan.
+2. Decide whether to run a second child (`records` or `device-sync`) to test splitting
+   again and the end of recursion. Ask Amit with the expected cost first; he said to
+   stand by on the run.
+3. #86: apply #57 to the router, `requirements` and the schemas; then requirements and
+   its reviewer (#80, #79 where they touch the same text); then synthesis (#44).
 
 **Watch:**
-- Five old experiment fixtures fail the validator now: their `parts.yaml` predates part
-  IDs. They are records; leave them.
-- The skills grew with recent fixes. Trim after v0.1.0, not now.
-- The router names reviewers that do not exist yet (synthesis, design evaluation, cases,
-  build).
-- Synthesis must decide how nested units are stored.
+- `requirements` still calls itself step 2 and stops on requirements from a parent (#86).
+- Five old experiment fixtures fail the validator (`parts.yaml` predates part IDs). Leave them.
+- The router names reviewers that do not exist yet. Trim the skills after v0.1.0.
 
-**How to work:** before proposing a rule, a step's shape or a grilling question, read
-the design-notes sections it touches and build from them; mark only what is new. Use no
-term the notes or glossary do not define. Before writing a skill or agent, agree its
-method and sources and check the draft against the writing guide
-(`research/2026-10-18-stance.md` Q3). Tests run on Sonnet; state a test's expected cost
-and get Amit's go before every batch. "The builder" is the datum role; when the text
+**How to work:** before proposing a rule, read the design-notes sections it touches. Use no
+term the notes or glossary do not define. Tests run on Sonnet; state a test's expected
+cost and get Amit's go before every batch. "The builder" is the datum role; when the text
 means Amit, write Amit. Keep the deduper and the logbook out of skill examples. Scripts
-run with `uv run`, never `python3`. Give mechanical work to a cheaper subagent. Leave
-dates and schedule to Amit.
+run with `uv run`. Give mechanical work to a cheaper subagent. Leave dates and schedule
+to Amit.
