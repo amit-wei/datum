@@ -68,6 +68,8 @@ author fixed or rejected and why.
    rules out retrying or recovering.
 6. **Look for overbuilding:** a requirement that no function, hazard or constraint asks
    for, or a measure nobody gave a reason for.
+   Check the split decision too, as in the end condition: name anything in the
+   requirements that undermines it, as blocking unless it has gone back to splitting.
 7. **Run the validator,** `uv run "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py"`, and
    report its errors as blocking and its warnings as should fix.
 8. **List what goes to the builder:** you run before the builder is asked. Name every

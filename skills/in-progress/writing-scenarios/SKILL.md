@@ -17,7 +17,9 @@ can point at a use. Write scenarios for the product, before its functions.
 2. **Then the variations and failures that matter:** a different path to the same
    outcome, an input that is wrong, an outside system that is down, the user stopping
    halfway. Failure journeys are where error handling comes from; without them those
-   functions go missing.
+   functions go missing. Stay at the product's resolution (`writing-functions`): a
+   failure matters here when something the user wants from the product fails; how a
+   step on the way fails waits.
 3. **Stop** when every need is covered and the builder recognises the set as how the
    product will be used. More scenarios than that is overbuilding.
 

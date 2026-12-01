@@ -128,6 +128,23 @@ at a time and keeps the upper part's requirements high level
   at a part to the detail that a proof and a case at that part verify, and no further;
   what only a child's proof and case can verify is written in the child. The
   questions the builder is asked follow the same line. The skills name no depth scale.
+- **Resolution** (agreed 2026-12-01). A part's purpose sets how detailed its analysis
+  is; a detailed purpose gets detailed work. It holds what is wanted from the part
+  (below the product, what its parent needs from it). What only comes up while the part
+  is getting someone that (its steps, variants, failure handling) waits for a child
+  whose purpose it is; on a stop it goes to the part's own requirements and design. A
+  detail the builder volunteers early is recorded and not built on. Being seen from
+  outside is not the test: before a split, everything is. Ours, untested; the logbook
+  rerun tests it (account recovery failures must not reach the product's analysis).
+- **Later steps check the split** (agreed 2026-12-01). New information can undermine
+  split or stop while no splitting artifact changes, so staleness misses it. Every
+  step after splitting ends by checking what it learned against the split decision. On
+  a stop: does a candidate now pass a split test, or can the part no longer be built or
+  bought as one thing? On a split: does a child no longer pass, must two always change
+  together, or does something fit no child? If so it goes back to splitting, which
+  decides. An end condition, because a rule to go back without one did not happen
+  (Going back, #62). In `requirements` now; synthesis, design evaluation and build get
+  it when written.
 - **The split comes before the requirements.** Before a part is split, everything is
   verifiable at it (an account-recovery procedure can be observed from outside the
   product), so the criterion needs the children. Order per part: functional analysis;

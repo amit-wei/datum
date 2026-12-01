@@ -29,9 +29,10 @@ author fixed or rejected and why.
 ## How to review
 
 1. **Read the inputs before the outputs:** the elicitation records; for a part below
-   the product, the parent functions it `contributes_to`, the requirements in its
-   folder and the interfaces that name it; and anything elsewhere in the model that
-   links to the part or its functions (search for its IDs).
+   the product, its entry in the parent's `parts.yaml` (its purpose and the parent
+   functions it `contributes_to`), the requirements in its folder, the interfaces that
+   name it and the elicitation records of the parts above it; and anything elsewhere
+   in the model that links to the part or its functions (search for its IDs).
 2. **Check coverage from what must be covered, not from what exists.** Missing things
    leave no file, so start from each source and look for what has nothing attached:
    - every area that applies to the whole part (`grilling`) → an elicitation entry,
@@ -63,7 +64,11 @@ author fixed or rejected and why.
    requirement already answers.
 6. **Check each scenario** against the rules in `writing-scenarios`, and whether
    failure journeys exist for the failures that matter.
-7. **Look for overbuilding:** a function or scenario that nothing asks for.
+7. **Look for overbuilding and detail below the part's resolution:** a function or
+   scenario that nothing asks for; a function, scenario or scenario step, or a question
+   the agent asked, about something that only comes up while the part gets someone what
+   they want (`writing-functions`, At the part's resolution). A detail the builder
+   volunteered may stay in the elicitation record if nothing in this step builds on it.
 8. **Run the validator,** `uv run "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py"`, and report its errors as blocking
    and its warnings as should fix.
 9. **List what goes to the builder:** you run before the builder is asked. Name every

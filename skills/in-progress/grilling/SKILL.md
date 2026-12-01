@@ -12,7 +12,9 @@ the agent that does the work is the one that has to understand the builder.
 ## Before you ask
 
 1. Read the part's inputs in the model: for the product, what the builder has said so
-   far; for any other part, what the parent's synthesis gave it, and the earlier
+   far; for any other part, what the parent gave it (its entry in the parent's
+   `parts.yaml`, the requirements in its `requirements/` folder, the interfaces that
+   name it), the elicitation records of the parts above it, and the earlier
    elicitation records of this part.
 2. List what the inputs leave open. Drop anything the model, the code or research can
    answer: ask the builder only what only they know.
@@ -31,6 +33,12 @@ If nothing is open, say so with the reason, and ask the builder to confirm.
 - Ask about what the builder needs and why, not about solutions. A solution they name
   is a premise: ask what it is for, then keep the need and treat the solution as one
   option.
+- Ask only at this part's resolution: about what someone wants from the part, not what
+  only comes up while the part is getting it to them, its failure handling included
+  (`writing-functions`, At the part's resolution). That waits for a child whose purpose
+  it is, or for this part's requirements if it stops. If the builder volunteers such a
+  detail, record their answer so a later step can read it, and build no function,
+  scenario or follow-up question on it.
 - When the builder skips a question, ask it again briefly in the next round.
 - Expect reframes. When an answer changes the question, drop your list and redo it from
   the new picture.

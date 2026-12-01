@@ -1,6 +1,6 @@
 ---
 name: writing-functions
-description: Use when the things a part must do are not yet written or have to change - at the product from its scenarios, in any other part from the parent functions it contributes to - or when it is unclear whether something is a function at all. Produces FUN- files. Not for what must hold for a function, such as speed or limits (use writing-requirements), or for splitting a part into parts (use synthesis).
+description: Use when the things a part must do are not yet written or have to change - at the product from its scenarios, in any other part from the parent functions it contributes to - or when it is unclear whether something is a function at all. Produces FUN- files. Not for what must hold for a function, such as speed or limits (use writing-requirements), or for dividing a part into parts (use splitting).
 ---
 
 # Writing functions
@@ -53,7 +53,7 @@ functional-analysis step checks the functions against this file.
 |---|---|---|
 | "responds within 200 ms", "runs offline", "never loses data" | a property of a function | a requirement on that function |
 | "receive a query", "give the plan to the user" | something crossing a boundary | an interface (synthesis) |
-| "event bus", "store in SQLite", "cache results" | a mechanism | a decision in synthesis, or below the stopping rule |
+| "event bus", "store in SQLite", "cache results" | a mechanism | a decision in synthesis, or inside a part that stops |
 | "prevent accidental deletion", "guard the budget" | a guard against a harm | a requirement on the function it guards |
 | "create / read / update / delete a note" | operations, not goals | the goals behind them: "capture a thought", "correct a note" |
 | "provide", "support", "handle", "manage", "ensure" + noun | an empty verb hiding the real act | say what is actually done |
@@ -71,8 +71,16 @@ state are acts like any other: "archive old sessions" is a function.
   is a property or something inside a lower part.
 - **One act.** A name with "and", or longer than about ten words, is usually two
   functions.
-- **At its level.** Ask "why is this done?": the answer is the scenario or the parent
-  function. Ask "how?": the answer belongs to a lower part's functions, not here.
+- **At the part's resolution.** The part's purpose sets how detailed it is. Write what
+  the part does at the size of something someone wants from it (below the product, what
+  its parent needs from it). Ask: is this wanted from this part, or does it only come
+  up while the part is getting them something else? What only comes up on the way (its
+  steps, variants and failure handling) waits for a child whose purpose it is; if the
+  part stops, it goes to the part's own requirements and design. Being seen from
+  outside does not put a thing at this resolution. In a product that keeps a climber's
+  training history, getting that history on a new phone is wanted; refusing a used
+  recovery code only comes up on the way. A child whose purpose is account access
+  writes it. "How?" is never answered here.
 - **Needed.** Remove it and see whether a scenario step or a parent function loses its
   doer. If nothing does, delete it, or ask the builder.
 - **No values.** No numbers, units or "shall" in the definition; those are requirements.
@@ -104,7 +112,7 @@ page", which takes nothing.
 
 There is no single right set. Two people decompose the same parent differently; check
 the set by coverage and by these rules, not against an expected answer. If two
-decompositions would lead to different parts, that choice is a decision for synthesis.
+decompositions would lead to different parts, that choice belongs to splitting.
 
 ## The file
 

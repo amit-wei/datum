@@ -112,6 +112,11 @@ runs before anything else is written; the rest are due when the end condition ne
 - Every `TBD` has an issue that says how it will be settled.
 - Every gap found has an outcome: changed, left out with the builder's reason, or
   raised as an issue.
+- What this step learned has been checked against the part's split decision. On a stop:
+  does a possible child now pass a split test (`splitting`), or can the part no longer
+  be built or bought as one thing? On a split: does a child no longer pass, must two
+  always change together, or does something fit no child? If so, say why and take it
+  back to `splitting`, which decides; do not change the children here.
 - The validator is clean (no errors): `uv run "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py"`.
 - The closing review is clean, as in Order: each finding fixed, or rejected with a
   reason the reviewer accepts or the builder settles.

@@ -1,6 +1,6 @@
 ---
 name: functional-analysis
-description: Use when a part's functions are not yet known or have to change - a new product idea, a new capability the existing functions do not cover, or a part the parent's synthesis has just created. Engine step 1 of datum for every part; produces functions, scenarios, losses and hazards. Not for writing what must hold for a function (use requirements) or choosing parts (use synthesis).
+description: Use when a part's functions are not yet known or have to change - a new product idea, a new capability the existing functions do not cover, or a part the parent's splitting has just created. Engine step 1 of datum for every part; produces functions, scenarios, losses and hazards. Not for writing what must hold for a function (use requirements) or dividing the part into parts (use splitting).
 ---
 
 # Functional analysis (engine step 1)
@@ -39,15 +39,23 @@ The functions of this part, complete for its scope. A function says what the par
 never how. The scope of the product is the whole product; the scope of any other part
 is the current increment.
 
+Work at this part's resolution, which its purpose sets (`writing-functions`, At the
+part's resolution). If the purpose is detailed, so is the analysis. What only comes up
+while the part gets someone what they want from it waits for a child whose purpose it
+is; if the part stops, for its requirements and design.
+
 ## Inputs
 
 - **The product:** the builder's needs and constraints, drawn out by grilling into an
   elicitation record (`ELI-` in `.datum/model/product/analysis/`).
-- **Any other part:** what the parent's synthesis gave it: the parent functions it
-  `contributes_to`, the requirements written into its `requirements/` folder, and the
-  interfaces that name it; plus what grilling draws out.
+- **Any other part:** what the parent gave it: its entry in the parent's `parts.yaml`
+  (its purpose and the parent functions it `contributes_to`), the requirements the
+  parent's synthesis wrote into its `requirements/` folder, and the interfaces that
+  name it; plus what grilling draws out.
 - **Every part:** anything elsewhere in the model that links to this part's ID or its
-  functions. Search for them before writing; each is an obligation on this part.
+  functions. Search for them before writing; each is an obligation on this part. Below
+  the product, also read the elicitation records of the parts above it; what they say
+  about this part's purpose or functions holds here too.
 
 If an input from the parent part is infeasible, conflicts with another, or is missing,
 open an issue on the parent part and raise it with the builder; the parent's step makes
