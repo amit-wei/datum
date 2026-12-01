@@ -1,0 +1,358 @@
+# The owner's record for the simulated builder (see README, "The builder's brief").
+#
+# What the owner said in the #66 run (../2026-11-28-manual-run), distilled from its
+# elicitation records (results/product/.datum/model/product/analysis/ELI-*, already public)
+# and checked against the run's transcripts. One entry per point:
+#   id        stable entry id the builder cites in its `sources` (never in its reply)
+#   from      the #66 entry it comes from (ELI-xxxx#n), for tracing only
+#   asked     what the assistant asked or proposed then, shortened, in neutral words
+#   said      the owner's reply, verbatim (typos kept)
+#   accepted  true when the reply only agreed to the proposal in `asked`: the proposal
+#             is then the owner's answer on that point
+# Left out on purpose (README): numbers and limits agreed during requirements (sign-in
+# and recovery limits, timings, sizes), the reading of the flying rules, recovery
+# mechanics, the authority's contact address, and anything about the run itself.
+# Do not add anything the owner did not say. No personal information: the repository
+# is public.
+
+entries:
+  # ---------- What it is, for whom (first round)
+  - id: R01
+    from: ELI-H0GB#1
+    asked: "What do you want to build?"
+    said: "I want to make a flight logbook app for light aircraft and glider pilot, im not much of a pilot myself but i have pilot friends that are dissatisfied with paper solutions and existing solutions, saying they're too clunky."
+  - id: R02
+    from: ELI-H0GB#2
+    asked: "Proposed: it must make logging a flight quick, keep the history safe, and show totals."
+    said: "I agreed with your first \"it must\""
+    accepted: true
+  - id: R03
+    from: ELI-H0GB#3
+    asked: "Proposed: it must not lose or silently change records, or show wrong totals."
+    said: "and the \"it must not\" i guess its obvious but i want to avoid giving pilots the wrong info lmao so idk if tis complete."
+    accepted: true
+  - id: R04
+    from: ELI-H0GB#4
+    asked: "Who is this for, and what would count as success? Is it for your friends first, or to publish or sell?"
+    said: "I think it should be the mvp for my future business, but definitely safe enough for my friends to actually fly with it right now."
+  - id: R05
+    from: ELI-H0GB#5
+    asked: "What exactly is clunky about paper and the existing apps? Which apps have they tried?"
+    said: "no idea, thats what my friends say. I assume your guesses on simplicity are right but i rlly dont know the current solutions or what people are saying about it in detail"
+  - id: R06
+    from: ELI-H0GB#6
+    asked: "Do pilots need to share their logbook with others?"
+    said: "I also think the want to share stuff with flight instructors and the authorities? is that a thing idk."
+  - id: R07
+    from: ELI-H0GB#7
+    asked: "When, where and on what device would they log a flight? iPhone, Android or both?"
+    said: "they use both devices, but I think we could do a webapp for the mvp no? or is that unsafe?"
+  - id: R08
+    from: ELI-H0GB#8
+    asked: "Does the app need to be their official logbook, and in which country are they licensed?"
+    said: "I guess, my friends are european (netheralnds)"
+  - id: R09
+    from: ELI-H0GB#9
+    asked: "What is the worst thing the app could do to them?"
+    said: "i mean i guess the worst thing the app could do to them is make them crash one way or another no?"
+
+  # ---------- Second round
+  - id: R10
+    from: ELI-BS4R#1
+    asked: "Can you ask your pilot friends questions, and would they try early versions?"
+    said: "Not now unfortunately, but I can imagine that we should care about simplicity and functionality, without unnecessary features."
+  - id: R11
+    from: ELI-BS4R#2
+    asked: "Proposed: pilots can log a flight with no signal; entries save on the phone and are copied off it later."
+    said: "yes"
+    accepted: true
+  - id: R12
+    from: ELI-BS4R#3
+    asked: "Proposed: past flights come in as starting totals plus a file imported from the old app, without retyping every old flight. Is that enough?"
+    said: "I think so"
+    accepted: true
+  - id: R13
+    from: ELI-BS4R#4
+    asked: "While the app is new, should pilots keep their current logbook alongside it?"
+    said: "I want the app to be designed to be the real primary logbook."
+  - id: R14
+    from: ELI-BS4R#5
+    asked: "Proposed: you alone build and maintain it, on a small budget, with no fixed date."
+    said: "agreed with your guess."
+    accepted: true
+  - id: R15
+    from: "transcript, first session (not in an ELI record)"
+    asked: "May I create CLAUDE.md with the line that makes later sessions use datum?"
+    said: "feel free to create the claude.md"
+    accepted: true
+
+  # ---------- Focus and coverage, after research
+  - id: R16
+    from: ELI-FV4M#1
+    asked: "Proposed focus: a simple, dependable personal logbook for powered and glider flights, with quick entry, offline use and easy export; automatic flight tracking and club system connections wait."
+    said: "agreed"
+    accepted: true
+  - id: R17
+    from: ELI-FV4M#2
+    asked: "Proposed: the first version covers holders of LAPL(A), PPL(A) (single-engine and touring motor glider) and SPL; no microlights and no students without a licence."
+    said: "agreed"
+    accepted: true
+  - id: R18
+    from: ELI-FV4M#3
+    asked: "What should it say about being allowed to fly? Proposed: progress against each covered recency rule with the flights counted, never \"you're cleared to fly\", the stricter reading where a date rule is unclear. The alternative was totals only, which is simpler and safer from wrong rule calculations."
+    said: "id rather be useful and deal with the risk of wrong rule calculations than be timid about rule calculations and less useful."
+  - id: R19
+    from: ELI-FV4M#4
+    asked: "Proposed: sharing is a PDF export to send or print, signatures in ink, no instructor accounts or in-app signing; someone should ask the national aviation authority whether a digital logbook is accepted for gliders, in which layout, and how instructors sign. Shall I draft that message?"
+    said: "ok, sounds good, ill send the message, you needn't draft it."
+    accepted: true
+  - id: R20
+    from: ELI-FV4M#5
+    asked: "Proposed: old flights come in as starting totals plus a CSV import; recent flights are entered or imported one by one for the recency rules; flight-recorder (IGC) files and automatic tracking wait."
+    said: "okay but like is the csv a specific format all other apps are bound by?"
+    accepted: true
+  - id: R21
+    from: ELI-KHF8#1
+    asked: "Proposed meaning of useful rule results: met or not met per covered rule, with the date or what is missing and the flights counted; say when information is missing; the stricter reading of unclear date rules, explained; no overall \"cleared to fly\"."
+    said: "idek dude agreed on your thing."
+    accepted: true
+  - id: R22
+    from: ELI-KHF8#2
+    asked: "Proposed addition: pilots enter expiry dates for their medical, ratings and language proficiency and get warnings."
+    said: "idek dude agreed on your thing."
+    accepted: true
+  - id: R23
+    from: ELI-KHF8#3
+    asked: "Proposed: CSV import by column matching, with a preview, unreadable rows flagged and totals to compare before anything is saved."
+    said: "idek dude agreed on your thing."
+    accepted: true
+  - id: R24
+    from: ELI-KHF8#4
+    asked: "Should open questions be tracked as GitHub issues?"
+    said: "dont worry about github for now."
+
+  # ---------- Suggestions on the four whole-product areas
+  - id: R25
+    from: ELI-H7X3#1
+    asked: "Proposed: designed mainly for iPhone and Android phones, also working in a computer browser for imports and exports."
+    said: "yes"
+    accepted: true
+  - id: R26
+    from: ELI-H7X3#2
+    asked: "Proposed: after a lost or broken phone, pilots get their synced records back on a new phone; the app shows which records have not synced."
+    said: "yes"
+    accepted: true
+  - id: R27
+    from: ELI-H7X3#3
+    asked: "Proposed: others cannot see a pilot's logbook unless the pilot shares it; pilots can download their data and delete their account; exposing private data is something that must never happen."
+    said: "sure"
+    accepted: true
+  - id: R28
+    from: ELI-H7X3#4
+    asked: "Proposed: English first, Dutch possibly later; no special accessibility needs known."
+    said: "sure"
+    accepted: true
+  - id: R29
+    from: ELI-H7X3#5
+    asked: "Proposed: a logbook refused at an official check is another harm to prevent; acceptance cannot be guaranteed."
+    said: "yes"
+    accepted: true
+  - id: R30
+    from: ELI-H7X3#6
+    asked: "Proposed: you maintain it, and an update must never damage existing records."
+    said: "yes"
+    accepted: true
+  - id: R31
+    from: ELI-C382#11
+    asked: "Does this summary stand: a simple primary logbook for LAPL(A), PPL(A) and SPL pilots in the Netherlands, the first version of your business; quick logging with or without signal; past flights by starting totals and CSV; totals; per-rule met or not met with reasons; warnings from entered expiry dates; PDF export. Out: microlights, unlicensed students, automatic tracking, club connections, IGC files, instructor accounts, in-app signing, an overall cleared-to-fly result. Never: lose or silently change records; give wrong totals, rule results or expiry warnings."
+    said: "ys"
+    accepted: true
+
+  # ---------- Journeys and the choices made while drafting them
+  - id: R32
+    from: ELI-PX7E#1
+    asked: "Do the drafted user journeys match how people will use the app?"
+    said: "yeah i agree. I cant guarantee that these are all the possible user journeys but that's what you are for I guess."
+    accepted: true
+  - id: R33
+    from: ELI-PX7E#1
+    asked: "Proposed: pilots need an account, to keep a private, recoverable logbook."
+    said: "yeah i agree."
+    accepted: true
+  - id: R34
+    from: ELI-PX7E#1
+    asked: "Proposed: earlier versions of entries, removed entries included, are kept until the account is deleted."
+    said: "yeah i agree."
+    accepted: true
+  - id: R35
+    from: ELI-PX7E#1
+    asked: "Proposed: expiry warnings show when the app is opened; no email or phone notifications in the first version."
+    said: "yeah i agree."
+    accepted: true
+  - id: R36
+    from: ELI-PX7E#1
+    asked: "Proposed: several short flights are never combined into one entry."
+    said: "yeah i agree."
+    accepted: true
+
+  # ---------- Gaps found after the journeys (one "yes" to all six)
+  - id: R37
+    from: ELI-J7WZ#1
+    asked: "Add browsing and finding past flights?"
+    said: "yes."
+    accepted: true
+  - id: R38
+    from: ELI-J7WZ#2
+    asked: "Add changing licences, ratings, expiry dates and starting totals, keeping earlier starting totals visible?"
+    said: "yes."
+    accepted: true
+  - id: R39
+    from: ELI-J7WZ#3
+    asked: "Add recovering access to an account?"
+    said: "yes."
+    accepted: true
+  - id: R40
+    from: ELI-J7WZ#4
+    asked: "Add signing out, with a warning about unsynced flights, which must not be silently lost?"
+    said: "yes."
+    accepted: true
+  - id: R41
+    from: ELI-J7WZ#5
+    asked: "Add undoing a whole import?"
+    said: "yes."
+    accepted: true
+  - id: R42
+    from: ELI-J7WZ#6
+    asked: "Add restoring a removed flight?"
+    said: "yes."
+    accepted: true
+
+  # ---------- Decisions after the first review and the privacy research
+  - id: R43
+    from: ELI-C382#1
+    asked: "Proposed: starting totals get an as-of date; flights up to it count toward the rules but are not added to the totals again."
+    said: "sure"
+    accepted: true
+  - id: R44
+    from: ELI-C382#2
+    asked: "Proposed: the pilot marks training and checks as signed; until then they do not count where a signature is required, and the app says why; the app cannot verify a signature."
+    said: "sure"
+    accepted: true
+  - id: R45
+    from: ELI-C382#3
+    asked: "Proposed rules covered: LAPL(A) and SPL recent experience, including touring motor gliders and launch methods; PPL(A) single-engine and touring motor glider rating renewal by experience; passenger rules, including night and one-time requirements. Left out for now: towing, cloud flying, mountain flying, engine variants."
+    said: "sure idk rules"
+    accepted: true
+  - id: R46
+    from: ELI-C382#4
+    asked: "Proposed: pilots can enter and change their name and address."
+    said: "yes"
+    accepted: true
+  - id: R47
+    from: ELI-C382#5
+    asked: "Proposed additions: view and remove licences, ratings, expiry dates and starting totals; change sign-in details; see past imports and restore entries removed by undoing one; keep the version rejected when two devices conflict; warn about likely duplicate flights on import. Simulator sessions left out."
+    said: "sure"
+    accepted: true
+  - id: R48
+    from: ELI-C382#6
+    asked: "Proposed privacy: the medical date is optional, with separate consent that can be withdrawn, which erases it; account holders are at least 16; the privacy notice can be read without an account; for now you handle other privacy requests by email."
+    said: "sure"
+    accepted: true
+  - id: R49
+    from: ELI-C382#7
+    asked: "Proposed: pilots can set up the app themselves, without your help."
+    said: "yes"
+    accepted: true
+  - id: R50
+    from: ELI-C382#8
+    asked: "Proposed: what must happen on failures (full storage, repeated sync or update failures, losing the online copy) is defined in the next step; flying-rule changes arrive through app updates, and the app shows how current its rules are."
+    said: "yes"
+    accepted: true
+  - id: R51
+    from: ELI-C382#9
+    asked: "Keep \"a pilot flies when not permitted to\" on the list of what must never happen?"
+    said: "yes"
+    accepted: true
+  - id: R52
+    from: ELI-C382#10
+    asked: "Track the open questions in the project files?"
+    said: "yes"
+    accepted: true
+  - id: R53
+    from: ELI-C382#12
+    asked: "Where will the business be based: the Netherlands, another EU country or outside the EU?"
+    said: "don't worry about the busienss your the product person."
+
+  # ---------- Final walk-through of functional analysis (one reply to all)
+  - id: R54
+    from: ELI-W9NN#1
+    asked: "Proposed: editing a signed entry removes its signed mark, and the app says why."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R55
+    from: ELI-W9NN#2
+    asked: "Proposed: imported training flights and checks start unsigned; the pilot marks each one."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R56
+    from: ELI-W9NN#3
+    asked: "Proposed: likely duplicate rows are left out of an import by default; the pilot can include single rows."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R57
+    from: ELI-W9NN#4
+    asked: "Proposed: flights on the starting-total date are treated as already included in the totals, and the pilot is told when choosing the date."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R58
+    from: ELI-W9NN#5
+    asked: "Proposed: changing sign-in details ends other devices' access once they connect."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R59
+    from: ELI-W9NN#6
+    asked: "Proposed: while a sync conflict is unresolved, affected rule results are withheld, and affected totals, warnings and PDFs are clearly marked."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R60
+    from: ELI-W9NN#7
+    asked: "Proposed: earlier versions and import history are kept until the account is deleted; the medical date is still erased when consent is withdrawn."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R61
+    from: ELI-W9NN#8
+    asked: "Proposed: creating or deleting an account, signing in on a new device, and changing or recovering sign-in details need a connection; a failure is shown clearly."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R62
+    from: ELI-W9NN#9
+    asked: "Proposed: no manual account recovery in the first version, accepting that a pilot could lose online access to their logbook for good."
+    said: "agree all. close and commit."
+    accepted: true
+  - id: R63
+    from: ELI-W9NN#10
+    asked: "Here is the finished step: the journeys, the functions, what must never happen and the risks. If it looks right, agree, and I close the step and commit."
+    said: "agree all. close and commit."
+    accepted: true
+
+  # ---------- Function-level points the owner agreed to later, during requirements
+  - id: R64
+    from: ELI-SCJS#6
+    asked: "Proposed additions: confirm the pilot's identity again before deleting an account; another device can save its unsynced records after the account was deleted; during import the pilot can say how to read an unclear date or time format, or give one value for a missing column; the pilot can state that a one-off passenger condition is met."
+    said: "yes all 4."
+    accepted: true
+  - id: R65
+    from: ELI-PSRH#1
+    asked: "Proposed: a means of contact (an email address) is required at sign-up, so recovery and security notices go only to a contact set up beforehand; changing it needs identity confirmation, with a notice to the old contact."
+    said: "yes agere"
+    accepted: true
+  - id: R66
+    from: ELI-DZR1#1
+    asked: "Proposed: the contact address must be confirmed before the app uses it, at sign-up and when it changes; setup details show the current address."
+    said: "yes"
+    accepted: true
+  - id: R67
+    from: ELI-KKPH#4
+    asked: "Proposed: after data is erased on a privacy request, the affected pilot's app shows which records changed and what kind of information was removed."
+    said: "yes"
+    accepted: true
