@@ -68,8 +68,8 @@ description: Use when starting, resuming or steering work on a product built wit
 4. **Otherwise find the work.** For every part, read `steps.yaml` and compute what is
    open or stale:
    - A step is open when it is not in `steps.yaml`.
-   - A step is stale when its part's files changed after its `closed_at` commit
-     (`git diff --name-only <closed_at> -- .datum/model/<part>/`); every later step of that
+   - A step is stale when a file it produces (the map below) changed after its `closed_at`
+     commit (`git diff --name-only <closed_at> -- .datum/model/<part>/`); every later step of that
      part is then stale too, and so is every part whose files link to a changed ID.
    - Pick the highest stale or open part (closest to `.datum/model/product/`), at its earliest
      such step, in the order of the map below.
