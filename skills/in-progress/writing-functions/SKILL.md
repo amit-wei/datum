@@ -19,8 +19,8 @@ functional-analysis step checks the functions against this file.
   `parent: <that FUN>`.
 - **Then read the set through three lenses** to find what is missing. Each lens is
   something to build from the model, with questions to answer while you build it. A
-  gap found here is not yet a function: every function must still pass the **Needed**
-  rule.
+  gap found here is not yet a function: every function must still pass the rules
+  below, **At the part's resolution** and **Needed** among them.
   1. **Scenarios.** Walk each scenario again as each person who uses or looks after the
      part: the main user, and anyone else (a maintainer, an admin, a neighbour part).
      At each step, ask: which function does it, and what does this person need here
@@ -75,12 +75,16 @@ state are acts like any other: "archive old sessions" is a function.
   the part does at the size of something someone wants from it (below the product, what
   its parent needs from it). Ask: is this wanted from this part, or does it only come
   up while the part is getting them something else? What only comes up on the way (its
-  steps, variants and failure handling) waits for a child whose purpose it is; if the
-  part stops, it goes to the part's own requirements and design. Being seen from
-  outside does not put a thing at this resolution. In a product that keeps a climber's
-  training history, getting that history on a new phone is wanted; refusing a used
-  recovery code only comes up on the way. A child whose purpose is account access
-  writes it. "How?" is never answered here.
+  steps, variants and failure handling) is below the part's resolution. Being seen from
+  outside does not put a thing at this resolution. Detail below it is never built here,
+  whoever raises it: a lens, a reviewer, you, or the builder, volunteered or asked for.
+  Record it in the elicitation record for the part whose purpose it is: a child, or on a
+  stop the part's own requirements and design. Tell the builder where it went. In a
+  product that keeps a climber's training history, keeping the history the climber's
+  own and getting it back on a new phone are wanted from the product. Signing in,
+  signing out and recovering access are how a part gets that: they belong to a child
+  whose purpose is account access, even when the builder asks for them at the product.
+  "How?" is never answered here.
 - **Needed.** Remove it and see whether a scenario step or a parent function loses its
   doer. If nothing does, delete it, or ask the builder.
 - **No values.** No numbers, units or "shall" in the definition; those are requirements.

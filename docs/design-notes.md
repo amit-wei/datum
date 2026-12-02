@@ -135,8 +135,15 @@ at a time and keeps the upper part's requirements high level
   is; a detailed purpose gets detailed work. It holds what is wanted from the part
   (below the product, what its parent needs from it). What only comes up while the part
   is getting someone that (its steps, variants, failure handling) waits for a child
-  whose purpose it is; on a stop it goes to the part's own requirements and design. A
-  detail the builder volunteers early is recorded and not built on. Being seen from
+  whose purpose it is; on a stop it goes to the part's own requirements and design. ~~A
+  detail the builder volunteers early is recorded and not built on.~~ (Superseded
+  2026-12-02, #87: one rule for every step and check. Detail below the part's
+  resolution is recorded and placed with the part whose purpose it is, never built
+  here, whoever raises it: a lens, a reviewer, the agent or the builder, volunteered or
+  asked for. The agent tells the builder where it went. Written once, in
+  `writing-functions`; the other skills refer to it. Why: in the logbook rerun the
+  lenses, the reviewer's hazard check and the builder's "add signing out" each pulled
+  account mechanics into the product, and only volunteered detail was covered.) Being seen from
   outside is not the test: before a split, everything is. Ours, untested; the logbook
   rerun tests it (account recovery failures must not reach the product's analysis).
 - **Later steps check the split** (agreed 2026-12-01). New information can undermine
@@ -983,9 +990,15 @@ One mechanism, no explicit "reopen" command:
 4. The builder re-closes each stale step after a review loop over what changed and what
    links to it. A revisit that changes nothing closes quickly.
 
-- **Across levels, problems go up, changes do not.** A level that finds an input
+- **Across levels, problems go up, changes do not.** ~~A level that finds an input
   infeasible or conflicting raises it (an issue and a grilling trigger); the parent's
-  step makes the change, under its own review loop.
+  step makes the change, under its own review loop.~~ (Superseded 2026-12-02, #87: a
+  step changes only its own part's files. A gap in another part, above, below or
+  beside, is raised with that part (an issue and a grilling trigger), and that part's
+  step makes the change, under its own review loop. One bullet of the stance. Why: in
+  the logbook rerun a child added functions to the product and edited the product's
+  `parts.yaml` in its own closing commit, so the product's splitting was never
+  reopened. Enforcing it in code is #88.)
 - **Across increments:** a later increment can make built items stale; their verdicts
   are then computed as unverified (P4). Rework that blocks the current increment joins
   its milestone; otherwise it is an issue for a later increment.
@@ -1003,8 +1016,9 @@ One mechanism, no explicit "reopen" command:
     function, wording).
   Either way the change goes in the earlier step's artifacts, which makes that step
   stale (point 2), and the later step never writes around the gap. The rule is one
-  bullet of the stance, so every step carries it in the same words; a step's Inputs
-  paragraph keeps only gaps in the parent part (problems go up). Why: in the
+  bullet of the stance, so every step carries it in the same words; ~~a step's Inputs
+  paragraph keeps only gaps in the parent part (problems go up)~~ (superseded
+  2026-12-02, #87: a gap in another part is a stance bullet too, see above). Why: in the
   requirements retest (#62) the N1 home town could be set but not seen, and the
   requirements step had a rule to send gaps back but no end condition that made it
   happen (`research/2026-11-15-functional-completeness.md` §2.3).
