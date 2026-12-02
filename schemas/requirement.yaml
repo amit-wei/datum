@@ -30,8 +30,8 @@ properties:
   of:                                                # the function or interface it constrains
     anyOf:
       - {$ref: "_common.yaml#/$defs/FUN"}            # a function of this part
-      - {$ref: "_common.yaml#/$defs/IFC"}            # an interface; a child writes its side of one its parent defined
-  parent: {$ref: "_common.yaml#/$defs/REQ"}          # the requirement it helps satisfy
+      - {$ref: "_common.yaml#/$defs/IFC"}            # an interface that names this part in between
+  parent: {$ref: "_common.yaml#/$defs/REQ"}          # the requirement of the part above it helps satisfy
   answers:                                           # the hazards it answers
     type: array
     minItems: 1
