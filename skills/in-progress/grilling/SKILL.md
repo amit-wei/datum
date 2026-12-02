@@ -32,12 +32,8 @@ If nothing is open, say so with the reason, and ask the builder to confirm.
 - Ask about what the builder needs and why, not about solutions. A solution they name
   is a premise: ask what it is for, then keep the need and treat the solution as one
   option.
-- Ask only at this part's resolution: about what someone wants from the part, not what
-  only comes up while the part is getting it to them, its failure handling included
-  (`writing-functions`, At the part's resolution). That waits for a child whose purpose
-  it is, or for this part's requirements if it stops. If the builder volunteers such a
-  detail, record their answer so a later step can read it, and build no function,
-  scenario or follow-up question on it.
+- Ask only at this part's resolution (`writing-functions`, At the part's resolution),
+  which also says where detail below it goes.
 - When the builder skips a question, ask it again briefly in the next round.
 - Expect reframes. When an answer changes the question, drop your list and redo it from
   the new picture.

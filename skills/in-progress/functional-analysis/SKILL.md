@@ -20,6 +20,9 @@ description: Use when a part's functions are not yet known or have to change - a
   goals), ask before you write it.
 - When a fact is missing, say so and what depends on it; do not fill it with a
   plausible value. When a choice rests on an assumption, say where it stops holding.
+- A step changes only its own part's files. A gap in another part is raised with that
+  part: open an issue on it and raise it with the builder; that part's step makes the
+  change.
 - When you find something missing or wrong in an earlier step's artifacts (a gap),
   change it there instead of writing around it. If the change only brings the model in
   line with what is agreed (Class II), make it and say so. If it adds scope or changes
@@ -39,10 +42,8 @@ The functions of this part, complete for its scope. A function says what the par
 never how. The scope of the product is the whole product; the scope of any other part
 is the current increment.
 
-Work at this part's resolution, which its purpose sets (`writing-functions`, At the
-part's resolution). If the purpose is detailed, so is the analysis. What only comes up
-while the part gets someone what they want from it waits for a child whose purpose it
-is; if the part stops, for its requirements and design.
+Work at this part's resolution (`writing-functions`, At the part's resolution) in
+every technique and check.
 
 ## Inputs
 
@@ -55,10 +56,6 @@ is; if the part stops, for its requirements and design.
   functions. Search for them before writing; each is an obligation on this part. Below
   the product, also read the elicitation records of the parts above it; what they say
   about this part's purpose or functions holds here too.
-
-If an input from the parent part is infeasible, conflicts with another, or is missing,
-open an issue on the parent part and raise it with the builder; the parent's step makes
-the change. A gap in this part's own artifacts follows the stance.
 
 ## Outputs
 

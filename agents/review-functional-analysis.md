@@ -68,10 +68,10 @@ author fixed or rejected and why.
 6. **Check each scenario** against the rules in `writing-scenarios`, and whether
    failure journeys exist for the failures that matter.
 7. **Look for overbuilding and detail below the part's resolution:** a function or
-   scenario that nothing asks for; a function, scenario or scenario step, or a question
-   the agent asked, about something that only comes up while the part gets someone what
-   they want (`writing-functions`, At the part's resolution). A detail the builder
-   volunteered may stay in the elicitation record if nothing in this step builds on it.
+   scenario that nothing asks for; anything built or asked here on detail below the
+   part's resolution, whoever raised it (`writing-functions`, At the part's resolution).
+   The rule holds for your own steps above too: an empty cell, an event or a hazard
+   below the resolution is not a gap here.
 8. **Run the validator,** `uv run "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py"`, and report its errors as blocking
    and its warnings as should fix.
 9. **List what goes to the builder:** you run before the builder is asked. Name every

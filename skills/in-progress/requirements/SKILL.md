@@ -20,6 +20,9 @@ description: Use when a part's functions are written and what must hold for them
   goals), ask before you write it.
 - When a fact is missing, say so and what depends on it; do not fill it with a
   plausible value. When a choice rests on an assumption, say where it stops holding.
+- A step changes only its own part's files. A gap in another part is raised with that
+  part: open an issue on it and raise it with the builder; that part's step makes the
+  change.
 - When you find something missing or wrong in an earlier step's artifacts (a gap),
   change it there instead of writing around it. If the change only brings the model in
   line with what is agreed (Class II), make it and say so. If it adds scope or changes
@@ -55,10 +58,6 @@ The parent does not write this part's requirements, and how this part meets what
 owes is this part's choice. Write this part's own requirements, with `parent:` on those
 that help satisfy a parent requirement, and this part's side of each interface that
 names it, with `of:` the interface.
-
-If an input from the parent part is infeasible, conflicts with another, or is missing,
-open an issue on the parent part and raise it with the builder; the parent's step makes
-the change. A gap in this part's own artifacts follows the stance.
 
 ## Outputs
 
