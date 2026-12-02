@@ -45,6 +45,11 @@ of writing a requirement around it.
    no function explains ("runs without a network connection") is a requirement with
    `source: builder`. A choice of technology is not: write it into the issue or the
    elicitation record as a preference, for synthesis to decide.
+6. **Below the product, each parent requirement and interface** that reaches this part
+   (`requirements`, Inputs). What must this part hold for the parent's requirement to
+   be met? Write it with `parent:` the parent's requirement, and `of:` this part's
+   function where one does it. For an interface, what must this part do at its side:
+   write it with `of:` the interface.
 
 One requirement for each condition that has its own response: they are proved one by
 one.
@@ -116,11 +121,12 @@ echo "REQ-$(LC_ALL=C tr -dc '0-9A-HJKMNP-TV-Z' </dev/urandom | head -c 4)"
 ```
 
 Fields: `id`, `status` (`draft` until the builder agrees), `pattern`, `statement`, at
-least one reason to exist (`of` a function of this part, `answers` hazards of this part,
-or `source: builder`), `measure` when there is a number (`metric` in snake_case, an
-optional `definition` of exactly what is measured, `unit`, and `bounds`, each a
-`statistic` from value, mean, p50, p90, p95, p99, max, min, proportion, rate, an `op`
-and a `value` or `TBD`), and `rationale` as above.
+least one reason to exist (`of` a function of this part, or an interface of this part or
+of the part above that names it; `parent` a requirement of the part above; `answers`
+hazards of this part; or `source: builder`), `measure` when there is a number (`metric`
+in snake_case, an optional `definition` of exactly what is measured, `unit`, and
+`bounds`, each a `statistic` from value, mean, p50, p90, p95, p99, max, min, proportion,
+rate, an `op` and a `value` or `TBD`), and `rationale` as above.
 
 Four examples, for illustration only. The second and third answer one hazard,
 HAZ-6VJR: "the part proposes a load the climber's body cannot take".

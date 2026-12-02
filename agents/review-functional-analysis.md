@@ -30,9 +30,10 @@ author fixed or rejected and why.
 
 1. **Read the inputs before the outputs:** the elicitation records; for a part below
    the product, its entry in the parent's `parts.yaml` (its purpose and the parent
-   functions it `contributes_to`), the requirements in its folder, the interfaces that
-   name it and the elicitation records of the parts above it; and anything elsewhere
-   in the model that links to the part or its functions (search for its IDs).
+   functions it `contributes_to`), the parent's requirements `of` those functions, the
+   interfaces that name it and the elicitation records of the parts above it; and
+   anything elsewhere in the model that links to the part or its functions (search for
+   its IDs).
 2. **Check coverage from what must be covered, not from what exists.** Missing things
    leave no file, so start from each source and look for what has nothing attached:
    - every area that applies to the whole part (`grilling`) → an elicitation entry,

@@ -26,8 +26,10 @@ author fixed or rejected and why.
 ## How to review
 
 1. **Read the inputs before the outputs:** the part's functions, its hazards and the
-   losses they lead to, the elicitation records, and anything elsewhere in the model
-   that links to the part or its functions (search for its IDs).
+   losses they lead to, the elicitation records; below the product, the parent's
+   requirements `of` the functions the part `contributes_to` and the interfaces that
+   name it, with their requirements; and anything elsewhere in the model that links to
+   the part or its functions (search for its IDs).
 2. **Check coverage from what must be covered, not from what exists.** Missing things
    leave no file, so start from each source and look for what has nothing attached:
    - every function → at least one requirement `of` it, for its result, and one for
@@ -45,6 +47,10 @@ author fixed or rejected and why.
      `out_of_scope` with a reason that holds, or a technology choice left to synthesis
    - every requirement → at least one proof
    - every `TBD` → an open issue that says how it will be settled
+   - below the product, every parent requirement `of` a function the part contributes
+     to, and every interface that names it → requirements of this part with `parent:`
+     it or `of:` the interface, or a reason in the builder's batch that it asks nothing
+     of this part
 3. **Check each requirement** against the rules in `writing-requirements`: what is and
    is not a requirement, needed, one "shall", the EARS pattern named and actually used,
    stands alone (no pronouns or escape clauses), verifiable
@@ -66,8 +72,8 @@ author fixed or rejected and why.
    responses; two that cannot both hold; a response to one failure that breaks another
    requirement; a measure that another requirement makes impossible; a guarantee that
    rules out retrying or recovering.
-6. **Look for overbuilding:** a requirement that no function, hazard or constraint asks
-   for, or a measure nobody gave a reason for.
+6. **Look for overbuilding:** a requirement that no function, hazard, constraint,
+   parent requirement or interface asks for, or a measure nobody gave a reason for.
    Check the split decision too, as in the end condition: name anything in the
    requirements that undermines it, as blocking unless it has gone back to splitting.
 7. **Run the validator,** `uv run "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py"`, and
