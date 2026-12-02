@@ -94,10 +94,10 @@ users, to find what must be kept when the part is closed.
 - **An item is a thing someone would name:** "an expense", "the trip's people". Say
   what it holds when the name does not. No type, format or storage: those are
   synthesis.
-- **An input says where it comes `from`:** a function of this part, by its ID, or who or
-  what outside the part gives it, by the name the scenarios or interfaces use.
-- **An output says who it goes `to`:** the functions of this part that take it, by ID,
-  and anyone or anything outside the part that receives it.
+- **An input says where it comes `from`, and an output who it goes `to`, by ID:** a
+  function of this part (`FUN-`), or the part (`PRT-`) or external (`EXT-`) at the
+  other end. What crosses and in what form is in the interface and the requirements
+  on each side.
 - **A flow is written at both ends.** An input from a function is an output of that
   function, and the other way round. The validator checks this.
 - **Every output has a user.** An output nobody uses is overbuilding, or a sign of a

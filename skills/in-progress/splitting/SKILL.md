@@ -45,8 +45,7 @@ synthesis.
 - The part's functions (`functions/`), with their inputs and outputs.
 - The elicited constraints in the part's `ELI-` records.
 - **Any part but the product:** what the parent gave it: the parent functions it
-  `contributes_to`, the parent's requirements `of` those functions, the interfaces
-  that name it.
+  `contributes_to`, and the parent's model.
 
 ## Outputs
 

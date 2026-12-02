@@ -26,9 +26,8 @@ author fixed or rejected and why.
 ## How to review
 
 1. **Read the inputs before the outputs:** the part's functions, its hazards and the
-   losses they lead to, the elicitation records; below the product, the parent's
-   requirements `of` the functions the part `contributes_to` and the interfaces that
-   name it, with their requirements; and anything elsewhere in the model that links to
+   losses they lead to, the elicitation records, the parent's model as far as the
+   part's requirements draw on it, and anything elsewhere in the model that links to
    the part or its functions (search for its IDs).
 2. **Check coverage from what must be covered, not from what exists.** Missing things
    leave no file, so start from each source and look for what has nothing attached:
@@ -47,10 +46,6 @@ author fixed or rejected and why.
      `out_of_scope` with a reason that holds, or a technology choice left to synthesis
    - every requirement → at least one proof
    - every `TBD` → an open issue that says how it will be settled
-   - below the product, every parent requirement `of` a function the part contributes
-     to, and every interface that names it → requirements of this part with `parent:`
-     it or `of:` the interface, or a reason in the builder's batch that it asks nothing
-     of this part
 3. **Check each requirement** against the rules in `writing-requirements`: what is and
    is not a requirement, needed, one "shall", the EARS pattern named and actually used,
    stands alone (no pronouns or escape clauses), verifiable

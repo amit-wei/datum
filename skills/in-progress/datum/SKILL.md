@@ -35,17 +35,19 @@ description: Use when starting, resuming or steering work on a product built wit
 
 ## The model on disk
 
-- Everything is under `.datum/model/`. The product is the top part, `.datum/model/product/`; every other part has
-  its own folder below its parent, named in the parent's `parts.yaml`.
-- A part holds `functions/`, `requirements/`, `proofs/`, `interfaces/`, `externals/`,
-  `decisions/` and `analysis/` (elicitation records `ELI-`, scenarios `SCN-`, losses `LOS-`, hazards
-  `HAZ-`, spike results `SPK-`, research `RES-`), one YAML file per artifact, named by its ID.
+- Everything is under `.datum/model/`. Every part has an entry, with its `PRT-` ID, in
+  its parent's `parts.yaml`, and its own folder below its parent's. The top part, the
+  product, is the one entry of `.datum/model/parts.yaml`; its folder is
+  `.datum/model/product/`.
+- A part holds `parts.yaml` (its children), `functions/`, `requirements/`, `proofs/`,
+  `interfaces/`, `externals/`, `decisions/` and `analysis/` (elicitation records
+  `ELI-`, scenarios `SCN-`, losses `LOS-`, hazards `HAZ-`, spike results `SPK-`,
+  research `RES-`), one YAML file per artifact, named by its ID.
 - An ID is a type prefix and 4 Crockford base32 characters (`REQ-7K3Q`). Links name IDs,
   never paths.
 - `.datum/model/<part>/steps.yaml` records the engine steps the builder has closed, e.g.
   `functional-analysis: {closed_at: "<commit>"}`; splitting is recorded as
   `splitting: {closed_at: "<commit>", decision: ADR-…}`.
-- A part's children are listed in its `parts.yaml`, one entry each with a `PRT-` ID.
 - States a person decides: `draft`, `agreed`, `retired`. Everything else is computed.
 - An increment's scope (function IDs, and deferrals with their reasons) is in the
   description of its GitHub milestone. Open questions and work are GitHub issues; they
