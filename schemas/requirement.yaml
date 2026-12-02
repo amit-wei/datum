@@ -26,8 +26,12 @@ properties:
             statistic: {enum: [value, mean, p50, p90, p95, p99, max, min, proportion, rate]}
             op: {enum: ["<=", "<", ">=", ">", "=="]}
             value: {$ref: "_common.yaml#/$defs/tbd_number"}
-  # Reasons to exist: at least one. parent, justified_by and of an interface come with synthesis.
-  of: {$ref: "_common.yaml#/$defs/FUN"}              # the function it constrains
+  # Reasons to exist: at least one. justified_by comes with synthesis.
+  of:                                                # the function or interface it constrains
+    anyOf:
+      - {$ref: "_common.yaml#/$defs/FUN"}            # a function of this part
+      - {$ref: "_common.yaml#/$defs/IFC"}            # an interface of this part, or one of the part above that names this part
+  parent: {$ref: "_common.yaml#/$defs/REQ"}          # the requirement it helps satisfy: of the part above, or a budget total of this part
   answers:                                           # the hazards it answers
     type: array
     minItems: 1
@@ -36,5 +40,6 @@ properties:
   rationale: {$ref: "_common.yaml#/$defs/text"}      # why it is needed and what it assumes; never restates links
 anyOf:
   - required: [of]
+  - required: [parent]
   - required: [answers]
   - required: [source]
