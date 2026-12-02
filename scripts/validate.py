@@ -170,6 +170,13 @@ def main():
         if link in arts and part_of(arts[link][1]) != part_of(f):
             errs.append(f"{rel(f)}: {link} is not a {kind} of this part")
 
+    # A part's ID is its entry in the parts.yaml of the folder above it.
+    part_id = {
+        home(f) / x["folder"]: i
+        for i, (x, f) in arts.items()
+        if i.startswith("PRT") and isinstance(x.get("folder"), str)
+    }
+
     for i, (d, f) in arts.items():
         if i.startswith("FUN"):
             p = d.get("parent")
@@ -194,6 +201,11 @@ def main():
             of = d.get("of")
             if isinstance(of, str) and of.startswith("FUN-"):
                 same_part(f, of, "function")
+            elif of in arts and part_id.get(part_of(f)) not in (arts[of][0].get("between") or []):
+                errs.append(f"{rel(f)}: {of} does not name this part")
+            p = d.get("parent")
+            if p in arts and part_of(arts[p][1]) != part_of(f).parent:
+                errs.append(f"{rel(f)}: parent {p} is not a requirement of the part above")
             for h in d.get("answers") or []:
                 same_part(f, h, "hazard")
             text = d.get("statement")
@@ -216,6 +228,9 @@ def main():
                 src = x.get("from") if isinstance(x, dict) else None
                 if isinstance(src, str) and src not in ends:
                     errs.append(f"{rel(f)}: item from {src}, which is not one of its ends")
+            p = d.get("parent")
+            if p in arts and part_of(arts[p][1]) != part_of(f).parent:
+                errs.append(f"{rel(f)}: parent {p} is not an interface of the part above")
         elif i.startswith("PRT"):
             for x in d.get("contributes_to") or []:
                 if x in arts and home(arts[x][1]) != home(f):
