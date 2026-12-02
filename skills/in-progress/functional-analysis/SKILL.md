@@ -49,9 +49,8 @@ is; if the part stops, for its requirements and design.
 - **The product:** the builder's needs and constraints, drawn out by grilling into an
   elicitation record (`ELI-` in `.datum/model/product/analysis/`).
 - **Any other part:** what the parent gave it: its entry in the parent's `parts.yaml`
-  (its purpose and the parent functions it `contributes_to`), the requirements the
-  parent's synthesis wrote into its `requirements/` folder, and the interfaces that
-  name it; plus what grilling draws out.
+  (its purpose and the parent functions it `contributes_to`), the parent's requirements
+  `of` those functions, and the interfaces that name it; plus what grilling draws out.
 - **Every part:** anything elsewhere in the model that links to this part's ID or its
   functions. Search for them before writing; each is an obligation on this part. Below
   the product, also read the elicitation records of the parts above it; what they say

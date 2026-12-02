@@ -13,9 +13,9 @@ the agent that does the work is the one that has to understand the builder.
 
 1. Read the part's inputs in the model: for the product, what the builder has said so
    far; for any other part, what the parent gave it (its entry in the parent's
-   `parts.yaml`, the requirements in its `requirements/` folder, the interfaces that
-   name it), the elicitation records of the parts above it, and the earlier
-   elicitation records of this part.
+   `parts.yaml`, the parent's requirements `of` the functions it `contributes_to`, the
+   interfaces that name it), the elicitation records of the parts above it, and the
+   earlier elicitation records of this part.
 2. List what the inputs leave open. Drop anything the model, the code or research can
    answer: ask the builder only what only they know.
 3. At the start of a part, write your current picture of the part in a few lines: what
@@ -71,7 +71,7 @@ Before the first round at a part ends, cover each of these areas:
 
 Write an entry for every area, "none" included, so a skipped area shows. Below the
 product, ask only what the parent's requirements and interfaces leave open, and say in
-the entry what was flowed down from where.
+the entry which parent requirement or interface settled what.
 
 ## Ending
 
