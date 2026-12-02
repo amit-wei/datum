@@ -35,6 +35,7 @@ requirements, 177 interface rows, 198 decisions, 117 open questions, and no code
 | P12 | Architecture has two views: logical (parts, interfaces) and deployment (units that run separately, each listing the parts it hosts). One unit by default; every extra unit needs a decision that cites the requirement forcing the boundary (`research/2026-10-16-pendentive-audit.md`, L1) | agreed |
 | P13 | Each engine step draws on a menu of techniques. Conditions (level among them) make a technique encouraged, forced or banned. Forced only when it must run before something else is written (grilling before anything, scenarios before functions); work due only by closing is left to the end condition, which names the technique (2026-11-09, #25). First entries: end-to-end user scenarios, forced in functional analysis at product level; spikes (see the engine) | agreed in concept |
 | P14 | No code for a part until it is analysed down to the stopping rule. Depth only for the increment's parts (P7); nothing modelled below the stopping rule (no file-level components) | agreed |
+| P15 | An answer is one rule that holds for every case, or no rule: no carve-outs ("or" branches, exceptions for the top part) | agreed (2026-12-02, #86) |
 
 ## The level engine (draft, under discussion)
 
@@ -258,10 +259,14 @@ at a time and keeps the upper part's requirements high level
     interface included. The builder can send a poor one back to synthesis (Going back).
   - A budget total is a parent performance requirement. No new type.
 - **Children propose the split of a budget.** Each researches what it needs and proposes
-  a share with evidence; they negotiate, by messages or by rounds through files. The
+  a share with evidence; they negotiate, by messages or by rounds through files. ~~The
   agreed split is recorded at the parent, as derived requirements on interfaces
   (`of: IFC`, `parent:` the total, justified by a decision), because it touches several
-  children. If they cannot agree or meet the total, the parent resolves it or changes
+  children.~~ (Superseded 2026-12-02, #86: each child writes its own agreed share as a
+  requirement with `parent:` the total, and `of: IFC` where the share is on an
+  interface; the parent keeps the total, its Analysis proof and the decision that
+  records the split. Why: a requirement lives at the lowest part that can fully prove
+  it, and a share is proved at its child. How the children negotiate is TBD.) If they cannot agree or meet the total, the parent resolves it or changes
   the design or the total. So children that share a budget each get to propose before
   any of them closes its design. Why: the parent does not know its children well
   enough to choose the shares well. Every budget total has an Analysis proof that
@@ -278,7 +283,8 @@ at a time and keeps the upper part's requirements high level
   checking that step's work. The validator runs at any time. Why: a round after every
   split plus a tree round is double work and risks never ending. Accepted cost: a gap
   near the top may show only after the work below it is designed. What happens after
-  its findings is open (#85).
+  its findings is open (#85). It starts when every part in scope has closed synthesis
+  (agreed 2026-12-02, #86).
 - **Order:** design complete, then the design evaluation, then cases, then build, then
   prove, building and proving from the leaves up. Cases for different parts may be
   written in parallel; a part's cases are ready before its code. No leaf is built before
@@ -299,11 +305,18 @@ at a time and keeps the upper part's requirements high level
   and interface. Supersedes the place after the product's cases (Increments, Flow).
 - **A shared budget with no natural interface** (install size, memory): the shared
   thing is an external (the device's storage), each child has an interface to it, and each
-  share is a requirement on that interface (`of: IFC`, `parent:` the total). No new type.
+  share is a requirement on that interface (`of: IFC`, `parent:` the total), written by
+  the child (2026-12-02, #86). No new type.
   Agreed 2026-12-01 "for now": revisit if it feels forced in a real case.
-- **Not yet in the skills** (the router's map and order, `requirements`, which still
+- **A part reads all of its parent** (agreed 2026-12-02, #86): whatever of the parent's
+  model it needs, not only what its `contributes_to` links reach. No extra coverage
+  rule for the parent's requirements: each requirement needs a proof at its own part,
+  which covers it.
+- ~~**Not yet in the skills** (the router's map and order, `requirements`, which still
   stops on requirements from a parent) or schemas (interfaces, `parent: REQ`,
-  `of: IFC`).
+  `of: IFC`).~~ In the router, `requirements` and the schemas since 2026-12-02
+  (#86). Not yet: synthesis, design evaluation and cases, which are not written (#44,
+  #48, #49).
 
 ## Verification (draft)
 
@@ -689,6 +702,12 @@ Each link is stored once, in one direction; the reverse is computed (search or a
 command), never stored.
 
 - **Containment comes from the folder.** A part is an entry in its parent's `parts.yaml`; its own artifacts live in its folder. A part has no `parent` field.
+  The top part too (agreed 2026-12-02, #86): it is the one entry of
+  `.datum/model/parts.yaml`, so it has a `PRT-` ID. The product's functional analysis
+  writes that entry.
+- **A function's `from` and `to` name an ID** (agreed 2026-12-02, #86): a function of
+  this part, or the part (`PRT-`) or external (`EXT-`) at the other end. What crosses
+  and in what form is in the interface and the requirements on each side.
 - **Functions belong to the part they describe.** A part's own functions are written by
   that part's functional analysis, one level down, each with `parent: FUN` (functional
   decomposition). A function may store `serves:`, the scenarios it serves (a gate
@@ -727,6 +746,10 @@ command), never stored.
   of the part whose synthesis defined them. A refining interface stores `parent: IFC`.
   A requirement's `of:` may name a function or an interface. A unified interface style
   is a decision at the higher level that the children follow.
+- **Reference rules, one rule each** (agreed 2026-12-02, #86, P15): `of: IFC` names an
+  interface whose `between` includes this part; `parent: REQ` names a requirement of
+  the part directly above; an interface's `parent: IFC` names an interface of the part
+  directly above; an external end only has to resolve.
 - **Units:** every part with no children in the model stores `units:`; a parent's units
   are computed from its children. A unit stores `justified_by: ADR`, except the default
   unit.
@@ -773,6 +796,8 @@ them.
 - **Part entries** (2026-11-28, #46) hold `id`, `status`, `folder`, `purpose` (the
   decision the part hides or the model it holds) and `contributes_to`; the earlier
   `name` is dropped, as `folder` is the name. Schema: `schemas/parts.yaml`.
+  `contributes_to` is optional (2026-12-02, #86): the top part contributes to nothing
+  above it, and splitting's end condition asks it of every child.
 - **Decisions** hold ~~the trade study as `options`~~ `decision` (the choice, stated
   once), `reason`, and the trade study as `alternatives: [{option, why_not}]` (revised
   2026-11-28, #46; schema `schemas/decision.yaml`); `accepts:` requires `consequence:`
@@ -945,6 +970,10 @@ One mechanism, no explicit "reopen" command:
    agreement.
 2. Staleness is computed: a step whose artifacts changed after its closing commit, every
    later step of that part, and every part whose inputs link to the changed artifact.
+   A step is also stale when an earlier step's artifacts changed after its own closing
+   commit, so closing the earlier step again does not clear it (agreed 2026-12-02, #86:
+   in the logbook rerun the product's functional analysis closed again and its
+   splitting was never reopened).
 3. The router sends work to the highest stale part first, at its earliest stale step.
 4. The builder re-closes each stale step after a review loop over what changed and what
    links to it. A revisit that changes nothing closes quickly.
