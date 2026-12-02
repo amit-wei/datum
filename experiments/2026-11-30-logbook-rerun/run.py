@@ -24,8 +24,10 @@ Options (defaults in brackets):
 A run is a list of phases, one per (part, step): the product's functional analysis, the
 product's splitting, then, for each child in parts.yaml (depth first), its functional
 analysis and its splitting, and so on down to --max-depth. A phase:
-  1. If the step is already in the part's steps.yaml, it is skipped (done in an earlier
-     phase or an earlier invocation).
+  1. If the step is closed in the part's steps.yaml and not stale, it is skipped (done in
+     an earlier phase or an earlier invocation). Stale follows the router's rule: a file
+     the step or an earlier step of the part produces changed after the step's
+     closed_at, or the part's files link to an ID whose file changed after it.
   2. A new session (`claude -p`, the plugin built at launch, Sonnet) gets the phase's
      prompt: the #66 opening line for the product's functional analysis, "continue with
      datum" for the product's splitting (the router picks the step, as in #66), and
@@ -35,7 +37,7 @@ analysis and its splitting, and so on down to --max-depth. A phase:
   3. The agent's final message goes to the simulated builder (builder.md + record.yaml,
      a tool-less Sonnet call). If it puts anything to the builder, the reply resumes the
      same session; otherwise the session ends.
-  4. The phase ends when the step is closed in steps.yaml and the session has ended. A
+  4. The phase ends when the step is closed and not stale and the session has ended. A
      session that ends with the step still open is followed by a fresh session with a
      continue prompt (lesson from #66: the next session picks up from the files), up to
      --max-sessions. A step still open then is "stalled": the branch below that part is
@@ -44,10 +46,10 @@ Stops: the run budget (the whole run stops), the phase budget, --max-rounds and
 --max-sessions (the phase stops), --max-turns and --timeout (per invocation).
 
 A failed call (usage limit, API error, timeout) stops the run with status "failed". Run
-the same command again to continue: closed steps are skipped, and the open step starts a
-fresh session with its continue prompt. Spending carries over (result.json). A run that
-left parts out (--max-depth, --parts) is "paused" and one that is "out of budget" can be
-continued the same way, with a higher cap. `--max-depth 0` runs the product alone.
+the same command again to continue: closed steps that are not stale are skipped, and an
+open or stale step starts a fresh session with its continue prompt. Spending carries over
+(result.json). A run that left parts out (--max-depth, --parts) is "paused" and one that
+is "out of budget" can be continued the same way, with a higher cap. `--max-depth 0` runs the product alone.
 
 Cost: `total_cost_usd` in a resumed session is the session's running total, not the
 turn's (the 2026-11-29 and 2026-11-30 rigs summed it per turn and so overcounted). Here
@@ -62,6 +64,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -83,6 +86,13 @@ FIRST_PROMPT = ("/datum:datum I want to make a flight logbook app for light airc
                 "im not much of a pilot myself but i have pilot friends that are dissatisfied with paper "
                 "solutions and existing solutions, saying they're too clunky.")
 STEPS = ("functional-analysis", "splitting")
+# What each step produces, as paths inside its part's folder (the router's map).
+PRODUCES = {
+    "functional-analysis": ("functions/", "externals/", "analysis/SCN-", "analysis/LOS-", "analysis/HAZ-"),
+    "splitting": ("parts.yaml", "decisions/"),
+}
+TYPE_DIRS = ("functions", "requirements", "proofs", "interfaces", "externals", "decisions", "analysis")
+ID = re.compile(r"^[A-Z]{3}-[0-9A-HJKMNP-TV-Z]{4}$")
 
 
 class Failed(Exception):
@@ -144,6 +154,39 @@ def load(path):
 
 def steps_of(product, part):
     return load(os.path.join(product, part, "steps.yaml"))
+
+
+def done(product, part, step):
+    """The step is closed and not stale, by the router's rule."""
+    closed = steps_of(product, part).get(step)
+    commit = closed.get("closed_at") if isinstance(closed, dict) else None
+    if not commit:
+        return False
+    proc = subprocess.run(["git", "diff", "--name-only", str(commit), "--", ".datum/model/"],
+                          cwd=product, capture_output=True, text=True)
+    if proc.returncode:
+        return False
+    changed = proc.stdout.split()
+    home = os.path.normpath(part) + "/"
+    own = [c[len(home):] for c in changed if c.startswith(home)]
+    # A file this step or an earlier step of the part produces changed after closing.
+    for s in STEPS[:STEPS.index(step) + 1]:
+        if any(c.startswith(PRODUCES[s]) for c in own):
+            return False
+    # The part's own files link to an ID whose file changed after closing.
+    ids = {os.path.splitext(os.path.basename(c))[0] for c in changed if not c.startswith(home)}
+    ids = {i for i in ids if ID.match(i)}
+    files = [os.path.join(product, part, "parts.yaml")]
+    for d in TYPE_DIRS:
+        files += glob.glob(os.path.join(product, part, d, "*.yaml"))
+    for f in files:
+        try:
+            text = open(f).read()
+        except OSError:
+            continue
+        if any(i in text for i in ids):
+            return False
+    return True
 
 
 def children_of(product, part):
@@ -229,7 +272,7 @@ def run_phase(ctx, part, step, depth):
     entry = {"phase": phase_id, "part": part, "step": step, "depth": depth, "sessions": 0,
              "replies": 0, "cost_usd": 0.0, "stops": []}
     ctx["phases"].append(entry)
-    if step in steps_of(product, part):
+    if done(product, part, step):
         entry["status"] = "skipped: closed already"
         return True
     rules = open(os.path.join(HERE, "builder.md")).read()
@@ -274,7 +317,7 @@ def run_phase(ctx, part, step, depth):
                     break
                 message = answer["reply"]
                 entry["replies"] += 1
-            if step in steps_of(product, part):
+            if done(product, part, step):
                 entry["status"] = "closed"
                 return True
             if phase_cost >= args.phase_budget:
