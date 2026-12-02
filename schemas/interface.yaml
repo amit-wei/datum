@@ -1,0 +1,32 @@
+title: interface
+type: object
+additionalProperties: false
+required: [id, status, between, items]
+properties:
+  id: {$ref: "_common.yaml#/$defs/IFC"}
+  status: {$ref: "_common.yaml#/$defs/status"}
+  between:                                           # its two ends: parts, or a part and an external
+    type: array
+    minItems: 2
+    maxItems: 2
+    uniqueItems: true
+    items: {$ref: "#/$defs/end"}
+  parent: {$ref: "_common.yaml#/$defs/IFC"}          # the interface of the part above that it refines
+  items:                                             # what crosses it
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, from]
+      properties:
+        name: {$ref: "_common.yaml#/$defs/text"}     # a thing someone would name
+        holds: {$ref: "_common.yaml#/$defs/text"}    # what it contains
+        from: {$ref: "#/$defs/end"}                  # the end that sends it; one of between
+  # Its requirements point at it with of: IFC. The callable form (operations, data
+  # formats, errors) and each item's control, feedback or data come with synthesis.
+$defs:
+  end:
+    anyOf:
+      - {$ref: "_common.yaml#/$defs/PRT"}
+      - {$ref: "_common.yaml#/$defs/EXT"}

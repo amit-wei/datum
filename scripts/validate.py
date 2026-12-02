@@ -22,7 +22,7 @@ ID = r"[A-Z]{3}-[0-9A-HJKMNP-TV-Z]{4}"
 LINK = re.compile(rf"^({ID})(?:#([1-9][0-9]*))?$")
 BY_PREFIX = {
     "FUN": "function", "SCN": "scenario", "ELI": "elicitation", "LOS": "loss", "HAZ": "hazard",
-    "REQ": "requirement", "PRF": "proof", "ADR": "decision",
+    "REQ": "requirement", "PRF": "proof", "ADR": "decision", "IFC": "interface", "EXT": "external",
 }
 UNCHECKED = {"SPK", "RES"}  # no schema yet: their step brings one; their IDs still resolve
 
@@ -117,7 +117,7 @@ def main():
             where = "/".join(str(p) for p in e.absolute_path)
             msg = e.message
             if e.validator == "anyOf" and not where and kind == "requirement":
-                msg = "no reason to exist: needs of, answers or source"
+                msg = "no reason to exist: needs of, parent, answers or source"
             errs.append(f"{rel(f)}: {where + ': ' if where else ''}{msg}")
         if not isinstance(d, dict):
             continue
@@ -170,6 +170,13 @@ def main():
         if link in arts and part_of(arts[link][1]) != part_of(f):
             errs.append(f"{rel(f)}: {link} is not a {kind} of this part")
 
+    # A part's own ID is its entry in its parent's parts.yaml; the top part has none.
+    part_id = {
+        home(f) / x["folder"]: i
+        for i, (x, f) in arts.items()
+        if i.startswith("PRT") and isinstance(x.get("folder"), str)
+    }
+
     for i, (d, f) in arts.items():
         if i.startswith("FUN"):
             p = d.get("parent")
@@ -191,7 +198,18 @@ def main():
                         if not any(o.get("from") == i for o in ins if isinstance(o, dict)):
                             errs.append(f"{rel(f)}: output to {dst}, which has no input from {i}")
         elif i.startswith("REQ"):
-            same_part(f, d.get("of"), "function")
+            of = d.get("of")
+            if isinstance(of, str) and of.startswith("FUN-"):
+                same_part(f, of, "function")
+            elif of in arts and part_of(arts[of][1]) != part_of(f):
+                # The child writes its own side of an interface its parent defined.
+                if part_of(arts[of][1]) != part_of(f).parent:
+                    errs.append(f"{rel(f)}: {of} is not an interface of this part or the part above")
+                elif part_id.get(part_of(f)) not in (arts[of][0].get("between") or []):
+                    errs.append(f"{rel(f)}: {of} does not name this part")
+            p = d.get("parent")
+            if p in arts and part_of(arts[p][1]) not in (part_of(f), part_of(f).parent):
+                errs.append(f"{rel(f)}: parent {p} is not a requirement of this part or the part above")
             for h in d.get("answers") or []:
                 same_part(f, h, "hazard")
             text = d.get("statement")
@@ -207,6 +225,20 @@ def main():
                 warns.append(f"{rel(f)}: pattern none: check whether an EARS pattern fits")
         elif i.startswith("PRF"):
             same_part(f, d.get("covers"), "requirement")
+        elif i.startswith("IFC"):
+            ends = d.get("between") if isinstance(d.get("between"), list) else []
+            for x in d.get("items") or []:
+                src = x.get("from") if isinstance(x, dict) else None
+                if isinstance(src, str) and src not in ends:
+                    errs.append(f"{rel(f)}: item from {src}, which is not one of its ends")
+            for x in ends:
+                # An external is defined in this part or a part above it.
+                if isinstance(x, str) and x.startswith("EXT-") and x in arts:
+                    if part_of(arts[x][1]) not in (part_of(f), *part_of(f).parents):
+                        errs.append(f"{rel(f)}: {x} is not an external of this part or a part above")
+            p = d.get("parent")
+            if p in arts and part_of(arts[p][1]) != part_of(f).parent:
+                errs.append(f"{rel(f)}: parent {p} is not an interface of the part above")
         elif i.startswith("PRT"):
             for x in d.get("contributes_to") or []:
                 if x in arts and home(arts[x][1]) != home(f):
@@ -217,6 +249,17 @@ def main():
                 t = LINK.match(x).group(1)
                 if t in arts and home(arts[t][1]) != home(f):
                     errs.append(f"{rel(f)}: {x} is not in this part")
+
+    # A requirement's parents end somewhere: following parent never returns to it.
+    for i, (d, f) in sorted(arts.items()):
+        if not i.startswith("REQ"):
+            continue
+        seen, p = {i}, d.get("parent")
+        while p in arts and p not in seen:
+            seen.add(p)
+            p = arts[p][0].get("parent")
+        if p == i:
+            errs.append(f"{rel(f)}: parent loops back to {i}")
 
     # Decisions: one new entry replaces one old one.
     replaced = {}
