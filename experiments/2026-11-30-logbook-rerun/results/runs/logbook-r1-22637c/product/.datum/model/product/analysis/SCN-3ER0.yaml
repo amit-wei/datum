@@ -1,0 +1,21 @@
+id: SCN-3ER0
+status: agreed
+name: Sign out of a device
+kind: variation
+trigger: The pilot wants to end access on a phone or computer.
+steps:
+- n: 1
+  by: user
+  what: Asks to sign out.
+- n: 2
+  by: product
+  what: Warns about any flights or changes not yet synced, so that none is silently lost.
+- n: 3
+  by: user
+  what: Decides whether to go on.
+- n: 4
+  by: product
+  what: Signs the pilot out.
+outcome: The pilot is signed out, with nothing silently lost, or stays signed in.
+needs:
+- ELI-3PPE#4

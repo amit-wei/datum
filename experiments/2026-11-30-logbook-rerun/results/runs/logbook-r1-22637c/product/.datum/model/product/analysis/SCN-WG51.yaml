@@ -1,0 +1,29 @@
+id: SCN-WG51
+status: agreed
+name: Undo a CSV import
+kind: failure
+trigger: The pilot finds that a confirmed import was wrong.
+steps:
+- n: 1
+  by: user
+  what: Asks to see past imports.
+- n: 2
+  by: product
+  what: Shows past imports.
+- n: 3
+  by: user
+  what: Chooses an import to undo.
+- n: 4
+  by: product
+  what: Removes that import's entries and updates totals and rule results.
+- n: 5
+  by: user
+  what: If needed, chooses entries removed by the undo to restore.
+- n: 6
+  by: product
+  what: Restores them.
+outcome: The import's entries are out of the logbook, except those the pilot restored.
+needs:
+- ELI-3PPE#3
+- ELI-3PPE#8
+- ELI-SKYK#5

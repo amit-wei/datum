@@ -1,0 +1,43 @@
+id: FUN-KZ19
+status: agreed
+name: Open the pilot's private logbook
+definition: Gives a pilot access to their own logbook on a phone or in a browser, setting up their account
+  the first time, with a contact email the pilot confirms before it is used.
+serves:
+- SCN-361F#2
+inputs:
+- name: email confirmation
+  holds: what shows the contact email is the pilot's
+  from: pilot
+- name: changed contact
+  from: FUN-Y4W0
+- name: account details
+  holds: what identifies the pilot when they create the account or sign in, with a contact email at creation
+  from: pilot
+- name: changed account
+  from: FUN-M4EE
+- name: recovered account
+  from: FUN-W14Q
+outputs:
+- name: confirmation request
+  holds: asking the pilot to confirm the contact email, sent to it
+  to:
+  - pilot
+- name: pilot identity
+  holds: whose logbook this is
+  to:
+  - FUN-Y4W0
+  - FUN-SVAR
+  - FUN-70CR
+  - FUN-RGG3
+  - FUN-7P67
+  - FUN-X8F3
+- name: account
+  to:
+  - FUN-Y4W0
+  - FUN-SVAR
+  - FUN-7P67
+  - FUN-X8F3
+  - FUN-M4EE
+  - FUN-W14Q
+  holds: the pilot's account data, the contact email included

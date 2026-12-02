@@ -1,0 +1,43 @@
+id: FUN-W14Q
+status: agreed
+name: Recover access to the account
+definition: Gives a pilot who cannot sign in access to their account again, with no manual help. Its messages go only to the contact email confirmed beforehand. If it changes the
+  sign-in details, warns that this ends other devices' access once they connect and locks their unsynced flights until
+  a sign-in with the new details.
+serves:
+- SCN-695P#2
+inputs:
+- name: recovered account
+  from: FUN-W14Q
+- name: changed contact
+  from: FUN-Y4W0
+- name: recovery request
+  holds: what shows the account is theirs
+  from: pilot
+- name: account
+  from: FUN-KZ19
+- name: changed account
+  from: FUN-M4EE
+outputs:
+- name: locked flights warning
+  holds: when the sign-in details change, that flights not yet synced on other devices stay locked there until a
+    sign-in with the new details
+  to:
+  - pilot
+- name: recovered account
+  holds: the account as recovery leaves it, with any new sign-in details
+  to:
+  - FUN-W14Q
+  - FUN-KZ19
+  - FUN-M4EE
+  - FUN-Y4W0
+  - FUN-SVAR
+  - FUN-X8F3
+  - FUN-7P67
+- name: recovery message
+  holds: sent only to the confirmed contact email
+  to:
+  - pilot
+- name: recovered access
+  to:
+  - pilot

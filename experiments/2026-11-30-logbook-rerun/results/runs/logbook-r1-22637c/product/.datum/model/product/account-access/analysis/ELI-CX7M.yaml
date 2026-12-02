@@ -1,0 +1,46 @@
+id: ELI-CX7M
+date: '2026-12-01'
+entries:
+- n: 1
+  question: Does "the setup details show the current address" mean the contact email?
+  answer: Yes, I meant the contact email.
+  need: true
+- n: 2
+  question: 'Can unsynced records also be saved on the device where deletion is asked for? [Delegated to the agent.
+    Agent''s choice: yes.]'
+  answer: No preference, you decide.
+  need: true
+  constraint: true
+- n: 3
+  question: Can a signed-out or locked device with unsynced flights also save them after the account is deleted? (Asked
+    with the note that signing in can no longer unlock them, and that how the pilot finds out and saves them still
+    needs designing.)
+  answer: Yes, another device should be able to save its unsynced records after the account is deleted.
+  need: true
+  constraint: true
+- n: 4
+  question: 'Does changing the sign-in details also need identity confirmation? [For sign-in details in general,
+    delegated to the agent. Agent''s choice: yes. For the contact email, the builder''s own answer; that it also
+    holds where the email is used to sign in is the agent''s reading.]'
+  answer: 'For sign-in details in general: no preference, you decide. Changing the contact email does need identity
+    confirmation, with a notice to the old address.'
+  need: true
+  constraint: true
+- n: 5
+  question: Was "no email or phone notifications in the first version" only about expiry warnings, not account emails?
+  answer: Recovery and security notices do go to the contact email set up beforehand. The "no email or phone
+    notifications" point was about expiry warnings.
+  need: true
+  constraint: true
+- n: 6
+  question: 'Are the limits that the earlier "you decide" did not cover right (simplicity; updates never damaging
+    records; quick use at an airfield, readable in bright sunlight)? [On airfield use, delegated to the agent.
+    Agent''s choice: carry it over.]'
+  answer: 'We should care about simplicity and functionality, without unnecessary features, and an update must never
+    damage existing records. On quick airfield use, including in bright sunlight: no preference, you decide.'
+  constraint: true
+- n: 7
+  question: 'Agree this version of account-access, then reopen the product''s functional analysis before closing this
+    part? [Delegated to the agent. Agent''s choice: commit this part as a draft with its step open and reopen the
+    product''s functional analysis. Not recorded as the builder''s agreement; the part''s files stay draft.]'
+  answer: 'On agreeing this version and then reopening the product''s functional analysis: no preference, you decide.'

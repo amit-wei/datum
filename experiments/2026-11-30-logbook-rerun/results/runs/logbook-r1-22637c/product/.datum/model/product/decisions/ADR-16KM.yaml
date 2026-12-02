@@ -1,0 +1,96 @@
+id: ADR-16KM
+status: agreed
+decision: 'The product splits into five children: records, rules, logbook export, account access and device
+  sync.'
+reason: |-
+  Records passes the model test on 'removed': a removed entry is out of the logbook but kept and restorable (FUN-P1XS, FUN-YGQ2), while in account deletion, to which account access contributes, removing the account and its data is permanent (FUN-X8F3). Records also contributes to FUN-X8F3, where its data goes for good; history is kept only until then (ELI-SKYK#4).
+  Rules passes the model test: a flight that counts, met, not met and can't determine are its words. A flight before the as-of date counts toward the rules but is not added to the totals again (ELI-GFFG#1), so counting toward a rule differs from FUN-VAQK's totals. The builder expects rule changes through app updates (ELI-3PPE#5; covered rules in ELI-3PPE#1). The change test holds only for how rules are judged: a rule change that needs a new recorded detail also changes FUN-JH6J or FUN-0YMS, and possibly other records functions.
+  Logbook export passes the change test for FUN-15EX's page layout: the authority's answer is outstanding (ELI-GFFG#14), and the single glider layout is unconfirmed (ELI-GFFG#16, the agent's choice after delegation). A layout that needs a new recorded detail also changes records. The acceptance notice (FUN-M0TV) waits on the same answer but is not page layout: it also tells the pilot to keep the paper glider logbook, so it stays with the logbook in records.
+  Account access and device sync each pass the change test by hiding an outside service that may be bought. That these are likely to change is design knowledge, not something the builder said. Locked unsynced flights after a change of sign-in details (ELI-SKYK#2, delegated) and the sign-out warning (ELI-3PPE#4) need both. If one bought service ends up doing both sign-in and sync, the two children still hide different choices (who may get in; how copies stay in step), to be rechecked in synthesis.
+  Conflicting changes from two devices (ELI-RRFJ#2) cross the cuts. Device sync finds them and carries every version (FUN-RGG3, FUN-70CR). Records holds the versions and the pilot's choice, shows them (FUN-DYKY, FUN-8C79; ELI-5QS8#1) and marks its own totals, warnings, previews and views. Rules withholds affected results and logbook export marks the PDF. So each of these needs to know which entries are in conflict. What counts as a conflict (ELI-RRFJ#10) and what counts as affected (ELI-RRFJ#7) are open; recheck the records and device sync boundary when they are settled.
+  Account access does not contribute to FUN-RS1E for now. Whether a privacy request can erase account data is open (ELI-RRFJ#4); if it can, account access also contributes. Recheck when privacy law is researched.
+  One builder on a small budget (ELI-GFFG#10) rules out cutting by team and weighs against any child that hides no choice or vocabulary.
+alternatives:
+- option: Stay one part
+  why_not: Candidates pass the tests; rule readings, the export layout and outside services would be mixed
+    with the record model.
+- option: A CSV import child
+  why_not: The accepted import is a CSV with pilot column matching (ELI-C4TX#2). Leaving app-specific imports out was the agent's choice after the builder delegated it (ELI-C4TX#2, ELI-GFFG#3), so it is not evidence that formats will stay the same. From design knowledge, files from outside tools vary, but column matching absorbs that today, and no source's own format is hidden. Preview, double-count protection, undo and past imports (FUN-JF2Q, FUN-BHAB, FUN-96JH) work on entries and the import record. Revisit if app-specific imports are added; reading a source's format could then be a decision worth hiding.
+- option: A privacy and data rights child (erasure, consent, data copy, account deletion)
+  why_not: Privacy law is not researched, and who makes a request, how it arrives, who carries it out and how consent is asked are open (ELI-SKYK#4); that EU data protection law applies is the agent's assumption (ELI-C4TX#6). A privacy policy change could reach FUN-RS1E, FUN-BJ2C and FUN-FK2F, but also consent captured with qualifications (FUN-0YMS), what the data copy holds (FUN-7P67), what account deletion removes (FUN-X8F3), and how erasure reaches history in records and copies on other devices. Erasure also has to reach conflicting and rejected versions across records and device sync (FUN-BJ2C, FUN-8C79, FUN-70CR). That consent withdrawal erases the medical date even where versions are kept is the builder's statement (ELI-5QS8#4); applying a privacy erasure to conflicting and rejected versions was the agent's choice after delegation. A child could not hold those changes without changing records and device sync too. This is a judgement from design knowledge; revisit if the research shows a policy that can change on its own.
+- option: A conflict handling child
+  why_not: The versions and the choice between them are part of an entry's history, which records holds, and finding conflicts depends on how copies are kept in step, which device sync hides. This is a judgement from design knowledge.
+- option: A signing child
+  why_not: In-app signing and instructor accounts are excluded (ELI-SNBG#5, ELI-3PPE#6). The signed mark belongs to an entry and editing the entry removes it (FUN-P1XS, FUN-4E86, FUN-BBHP). How instructors must sign is open with the authority (ELI-GFFG#14; adding the visible sign-offs point to the authority question was the agent's choice after delegation, ELI-SKYK#7); revisit on the answer.
+- option: An expiry warning or totals child, or both inside rules
+  why_not: Entered dates and sums of recorded time carry no vocabulary or changing choice of their own,
+    and do not change when a regulation is reread.
+- option: Account access and device sync as one child
+  why_not: 'They hide different choices: how a pilot is identified, and how copies are kept in step. Either
+    can change without the other.'
+- option: Phone app, browser app and server
+  why_not: 'A cut by technology: these are units, chosen in synthesis.'
+- option: Entry, checking, storage and display
+  why_not: 'A cut along processing steps: each would change with any change to the data.'
+drivers:
+- FUN-0YMS
+- FUN-15EX
+- FUN-3B9F
+- FUN-4E86
+- FUN-70CR
+- FUN-7P67
+- FUN-96JH
+- FUN-9FHY
+- FUN-9XPR
+- FUN-BBHP
+- FUN-BHAB
+- FUN-BJ2C
+- FUN-FK2F
+- FUN-JF2Q
+- FUN-JH6J
+- FUN-KZ19
+- FUN-M0TV
+- FUN-M4EE
+- FUN-P1XS
+- FUN-P2GE
+- FUN-RGG3
+- FUN-RMRG
+- FUN-RS1E
+- FUN-RW4D
+- FUN-S0M6
+- FUN-VAQK
+- FUN-W14Q
+- FUN-X8F3
+- FUN-Y53B
+- FUN-YGQ2
+- FUN-DYKY
+- FUN-8C79
+- ELI-3PPE#1
+- ELI-3PPE#4
+- ELI-3PPE#5
+- ELI-3PPE#6
+- ELI-SNBG#5
+- ELI-SNBG#8
+- ELI-GFFG#1
+- ELI-GFFG#3
+- ELI-GFFG#4
+- ELI-GFFG#10
+- ELI-GFFG#14
+- ELI-GFFG#16
+- ELI-SKYK#2
+- ELI-SKYK#4
+- ELI-SKYK#7
+- ELI-C4TX#2
+- ELI-C4TX#6
+- ELI-RRFJ#2
+- ELI-RRFJ#10
+- ELI-5QS8#1
+- ELI-5QS8#2
+- ELI-5QS8#3
+- ELI-5QS8#4
+- ELI-RRFJ#4
+- ELI-RRFJ#7
+evidence:
+- RES-6S8N
+- RES-DRS1
+- RES-RJPK

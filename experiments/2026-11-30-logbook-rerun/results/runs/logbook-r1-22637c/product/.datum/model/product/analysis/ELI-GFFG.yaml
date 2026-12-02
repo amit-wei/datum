@@ -1,0 +1,112 @@
+id: ELI-GFFG
+date: 2026-12-01
+entries:
+- n: 1
+  question: What history do pilots bring with them?
+  answer: 'Past flights come in as starting totals plus a CSV import, without retyping every old flight.
+    The totals have an as-of date: flights up to it count toward the rules but aren''t added to the totals
+    again. Recent flights are entered or imported one by one for the recency rules. For the CSV, you match
+    the columns, see a preview, unreadable rows get flagged, and you compare totals before anything is
+    saved.'
+  need: true
+  constraint: true
+- n: 2
+  question: Do IGC files and automatic flight tracking belong in the first version?
+  answer: IGC files and automatic tracking wait.
+  need: true
+  out_of_scope: The builder says they wait.
+- n: 3
+  question: 'Do app-specific imports belong in the first version? [Delegated to the agent where the answer
+    says so. Agent''s choice, not the builder''s words: Not in the first version. CSV column matching
+    only, until a real sample export is available.]'
+  answer: No preference, you decide.
+  need: true
+  out_of_scope: Agent's decision, delegated by the builder; no real sample export has been inspected.
+- n: 4
+  question: What must the copy of the logbook achieve, and on what devices?
+  answer: Pilots can log with no signal. If a phone is lost or broken, they get their synced records back
+    on a new phone, and the app shows which records haven't synced. They need an account for a private,
+    recoverable logbook. It's mainly for iPhone and Android phones, and also works in a computer browser
+    for imports and exports.
+  need: true
+  constraint: true
+- n: 5
+  question: 'Can pilots enter and edit flights in the browser too? [Delegated to the agent where the answer
+    says so. Agent''s choice, not the builder''s words: Yes, so that mistakes noticed during a computer
+    import or export can be corrected there. Phones stay the main design target.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 6
+  question: What are the expiry warnings about, and how do they reach the pilot?
+  answer: Pilots enter expiry dates for their medical, ratings and language proficiency and get warnings.
+    The recency rules show met or not met for each covered rule, with the date or what's missing and the
+    flights counted. Warnings show when the app is opened. No email or phone notifications in the first
+    version.
+  need: true
+  constraint: true
+- n: 7
+  question: What must never happen?
+  answer: Losing or silently changing records and showing wrong totals must never happen. Neither must
+    exposing private data, or a pilot flying when not permitted to. Wrong rule results and expiry warnings
+    are on that list too, and a refused logbook is a harm to prevent.
+  loss: true
+- n: 8
+  question: Which harm is worst?
+  answer: The worst thing the app could do is make them crash one way or another.
+  loss: true
+- n: 9
+  question: 'Is someone else changing a pilot''s logbook, or anything else, on that list? [Delegated to
+    the agent where the answer says so. Agent''s choice, not the builder''s words: Someone else changing
+    a pilot''s logbook is on the list. Nothing else added.]'
+  answer: No preference, you decide.
+  loss: true
+- n: 10
+  question: Who builds and runs it, with what limits?
+  answer: I alone build and maintain it, on a small budget, with no fixed date.
+  constraint: true
+- n: 11
+  question: Which language?
+  answer: English first, Dutch possibly later.
+  constraint: true
+- n: 12
+  question: Can pilots take their data out and leave?
+  answer: Pilots can download their data and delete their account.
+  need: true
+- n: 13
+  question: 'Is it free for the friends, and are payments in this version? [Delegated to the agent where
+    the answer says so. Agent''s choice, not the builder''s words: Free for the friends; no payments in
+    the first version.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 14
+  question: 'How is the risk that the logbook is not accepted handled? [TBD: Open. The builder sends the
+    question to the authority. Glider acceptance, layout and instructor signing are unconfirmed (RES-RJPK).
+    Also worth asking there, as the agent''s suggestion - carry-over of paper totals, and LAPL (RES-RJPK).]'
+  answer: I want the app designed to be the real primary logbook. Someone should ask the national aviation
+    authority whether a digital logbook is accepted for gliders, in which layout, and how instructors
+    sign. I'll send the message, you needn't draft it. Acceptance can't be guaranteed.
+  constraint: true
+- n: 15
+  question: 'Are pilots told to keep their paper logbook up to date for now? [Delegated to the agent where
+    the answer says so. Agent''s choice, not the builder''s words: Yes for glider flying, until the authority
+    confirms acceptance; the app says acceptance is unconfirmed and cannot be guaranteed. Revisit for
+    all licences on the authority''s answer.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 16
+  question: 'Which layout does the glider PDF use? [Delegated to the agent where the answer says so. Agent''s
+    choice, not the builder''s words: Aim for one layout covering both the EASA required items and the
+    Dutch glider model (RES-RJPK), to be confirmed with the authority. Whether they can be combined is
+    unchecked.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 17
+  question: 'May the app''s own calculation move a rating expiry date forward? [Delegated to the agent
+    where the answer says so. Agent''s choice, not the builder''s words: No. Rating expiry dates are what
+    the pilot enters from the licence.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 18
+  question: 'Can the friends be asked questions? [TBD: Open. "Simple" rests on the builder''s and agent''s
+    assumptions (ELI-SNBG 2); no user evidence yet (RES-DRS1).]'
+  answer: Not now, unfortunately.

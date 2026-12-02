@@ -1,0 +1,40 @@
+id: FUN-VAQK
+status: agreed
+name: Total the flight experience
+definition: Gives the pilot their totals from the starting totals and the recorded flights.
+serves:
+- SCN-5EZN#4
+- SCN-5EZN#2
+- SCN-Q4FJ#3
+- SCN-CGEQ#2
+- SCN-361F#8
+- SCN-JNHE#5
+- SCN-1ZEX#4
+- SCN-WG51#4
+inputs:
+- name: recorded flights
+  from: FUN-JH6J
+- name: recorded flights
+  from: FUN-JF2Q
+- name: recorded starting totals
+  from: FUN-RMRG
+- name: corrected records
+  from: FUN-P1XS
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: entries removed by undo
+  from: FUN-BHAB
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: privacy erasures
+  from: FUN-RS1E
+- name: conflicting versions
+  from: FUN-RGG3
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: totals
+  holds: flight experience added up, clearly marked where an unresolved conflict affects it
+  to:
+  - pilot
+  - FUN-15EX

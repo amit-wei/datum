@@ -1,0 +1,22 @@
+id: FUN-DYKY
+status: agreed
+name: Show unresolved conflicts
+definition: Shows the pilot which entries have an unresolved conflict and what each version says.
+serves:
+- SCN-5EZN#1
+inputs:
+- name: conflicting versions
+  from: FUN-RGG3
+- name: privacy erasures
+  from: FUN-RS1E
+- name: medical date erasure
+  from: FUN-BJ2C
+- name: resolved entries
+  from: FUN-8C79
+- name: records and changes from other devices
+  from: FUN-RGG3
+outputs:
+- name: conflicts shown
+  holds: each unresolved conflict and its versions
+  to:
+  - pilot

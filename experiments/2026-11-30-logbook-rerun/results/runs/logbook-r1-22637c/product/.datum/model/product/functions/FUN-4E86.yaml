@@ -1,0 +1,44 @@
+id: FUN-4E86
+status: agreed
+name: Mark training or a check as signed
+definition: Records the pilot's statement that training or a check has been signed in ink; the signature
+  itself is not verified.
+serves:
+- SCN-BDRJ#2
+inputs:
+- name: signed statement
+  holds: which training or check has been signed
+  from: pilot
+- name: corrected records
+  from: FUN-P1XS
+- name: recorded flights
+  from: FUN-JH6J
+- name: recorded flights
+  from: FUN-JF2Q
+- name: recorded pilot details and qualifications
+  from: FUN-0YMS
+- name: entries removed by undo
+  from: FUN-BHAB
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: privacy erasures
+  from: FUN-RS1E
+- name: removed signed marks
+  from: FUN-BBHP
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: signed marks
+  holds: which training and checks the pilot has marked as signed
+  to:
+  - FUN-8SRQ
+  - FUN-S0M6
+  - FUN-P1XS
+  - FUN-70CR
+  - FUN-Y53B
+  - FUN-7P67
+  - FUN-9FHY
+  - FUN-P2GE
+  - FUN-BBHP

@@ -1,0 +1,23 @@
+id: FUN-EJP1
+status: agreed
+parent: FUN-7P67
+name: Give the account data for the pilot's copy
+definition: Gives the account data held about the signed-in pilot, never passwords, to go into the pilot's data copy.
+inputs:
+- name: data request
+  from: pilot
+- name: pilot identity
+  from: FUN-1GP3
+- name: new account
+  from: FUN-KE5F
+- name: changed account
+  from: FUN-6JPG
+- name: recovered account
+  from: FUN-QB0Y
+- name: changed contact
+  from: FUN-61GS
+outputs:
+- name: account data
+  holds: the account data held about the pilot, without passwords (ELI-SKYK#3)
+  to:
+  - whoever puts the data copy together (ELI-K3YY#11)

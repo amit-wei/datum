@@ -1,0 +1,35 @@
+id: ELI-VT67
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Are the choices and interpretations right: saving unsynced records also works on the deleting device; changing
+    sign-in details needs identity confirmation; the contact email protections hold also where that email is used to
+    sign in; and sign-up does not wait for email confirmation before giving the logbook? [Delegated to the agent; the
+    builder then agreed all. Agent''s choice: as drafted.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 2
+  question: 'Should the old-address notice let the pilot undo an email change they did not make? (Proposed with low
+    confidence: no undo in the first version, relying on identity confirmation. Stated risk: if someone gets past that
+    check, recovery messages go to them, and with no manual help the pilot could lose the account for good while the
+    other person keeps access to their data.) [Delegated to the agent; the builder then agreed all. Agent''s choice:
+    no undo in the first version.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 3
+  question: 'Is a copy to keep enough for saved unsynced records? (Proposed: a readable file, with no way to load it back
+    in the first version, so those flights do not return to a logbook on their own.) [Delegated to the agent; the
+    builder then agreed all. Agent''s choice: the proposal.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 4
+  question: 'Can these wait for the requirements step: from account-access, the sign-up lockout warning, locking unsynced
+    flights at sign-out, other devices losing access after deletion, and offline and browser access; for saving after
+    deletion, who can save without an account, how signed-out or locked devices find out, whether records can be
+    discarded, when they are erased, and whether unsynced edit history is correctly identified; for email, what works
+    before confirmation, when the old address gets its notice, whether changing it signs out other devices, and which
+    other security notices are sent? [Delegated to the agent; the builder then agreed all. Agent''s choice: they wait.]'
+  answer: No preference, you decide.
+- n: 5
+  question: Do you agree the product changes, choices and proposals, and close the product's functional analysis again?
+  answer: Agree all. Close and commit.

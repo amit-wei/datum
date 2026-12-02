@@ -1,0 +1,52 @@
+id: FUN-8C79
+status: agreed
+name: Resolve a conflict
+definition: Makes the version the pilot chooses stand for a conflicting entry, keeping each rejected version.
+serves:
+- SCN-5EZN#4
+inputs:
+- name: chosen version
+  holds: which version of the entry stands
+  from: pilot
+- name: conflicting versions
+  from: FUN-RGG3
+- name: privacy erasures
+  from: FUN-RS1E
+- name: medical date erasure
+  from: FUN-BJ2C
+- name: records and changes from other devices
+  from: FUN-RGG3
+outputs:
+- name: resolved entries
+  holds: the chosen version of each resolved entry, and that the conflict is resolved
+  to:
+  - FUN-8SRQ
+  - FUN-VAQK
+  - FUN-S0M6
+  - FUN-3B9F
+  - FUN-15EX
+  - FUN-JF2Q
+  - FUN-70CR
+  - FUN-Y53B
+  - FUN-7P67
+  - FUN-9FHY
+  - FUN-P2GE
+  - FUN-9XPR
+  - FUN-P1XS
+  - FUN-YGQ2
+  - FUN-96JH
+  - FUN-BHAB
+  - FUN-4E86
+  - FUN-BBHP
+  - FUN-RS1E
+  - FUN-BJ2C
+  - FUN-DYKY
+- name: rejected versions
+  holds: the versions the pilot did not choose
+  to:
+  - FUN-8SRQ
+  - FUN-70CR
+  - FUN-7P67
+  - FUN-RS1E
+  - FUN-BJ2C
+  - FUN-Y53B

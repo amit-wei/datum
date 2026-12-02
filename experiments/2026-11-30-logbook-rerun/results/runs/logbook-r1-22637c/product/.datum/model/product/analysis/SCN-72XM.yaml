@@ -1,0 +1,15 @@
+id: SCN-72XM
+status: agreed
+name: Erase data on a privacy request
+kind: variation
+trigger: A privacy request calls for data to be erased.
+steps:
+- n: 1
+  by: product
+  what: Erases the data concerned, from earlier, conflicting and rejected versions and removed entries too.
+- n: 2
+  by: product
+  what: Shows the pilot which records changed and what kind of information was removed.
+outcome: The data is erased, and the pilot knows which records changed and what kind of information went.
+needs:
+- ELI-SKYK#4

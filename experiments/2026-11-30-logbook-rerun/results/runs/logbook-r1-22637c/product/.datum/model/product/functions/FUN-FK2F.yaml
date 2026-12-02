@@ -1,0 +1,14 @@
+id: FUN-FK2F
+status: agreed
+name: Show what a privacy erasure changed
+definition: Shows the pilot which records a privacy erasure changed and what kind of information was removed.
+serves:
+- SCN-72XM#2
+inputs:
+- name: privacy erasures
+  from: FUN-RS1E
+outputs:
+- name: privacy erasure notice
+  holds: which records changed and what kind of information was removed
+  to:
+  - pilot

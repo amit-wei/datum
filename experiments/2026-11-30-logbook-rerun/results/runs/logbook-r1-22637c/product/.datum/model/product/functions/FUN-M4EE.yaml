@@ -1,0 +1,33 @@
+id: FUN-M4EE
+status: agreed
+name: Change the sign-in details
+definition: Replaces the pilot's sign-in details, other than the contact email, once they confirm their identity again, warning that this ends other devices' access once they
+  connect and locks their unsynced flights until a sign-in with the new details.
+rationale: The contact email, also where it is used to sign in, changes only through FUN-Y4W0 (ELI-AHKZ#3).
+serves:
+- SCN-9YNB#2
+inputs:
+- name: identity confirmation
+  from: pilot
+- name: changed contact
+  from: FUN-Y4W0
+- name: new sign-in details
+  from: pilot
+- name: account
+  from: FUN-KZ19
+- name: recovered account
+  from: FUN-W14Q
+outputs:
+- name: changed account
+  holds: the account with its new sign-in details
+  to:
+  - FUN-Y4W0
+  - FUN-SVAR
+  - FUN-KZ19
+  - FUN-7P67
+  - FUN-X8F3
+  - FUN-W14Q
+- name: locked flights warning
+  holds: that flights not yet synced on other devices stay locked there until a sign-in with the new details
+  to:
+  - pilot

@@ -1,0 +1,16 @@
+id: SCN-BESP
+status: agreed
+name: Withdraw consent for the medical date
+kind: variation
+trigger: The pilot no longer consents to the app keeping their medical date.
+steps:
+- n: 1
+  by: user
+  what: Withdraws consent.
+- n: 2
+  by: product
+  what: Erases the medical date, earlier, conflicting and rejected versions of it included, and updates
+    warnings and results.
+outcome: The app no longer holds the medical date.
+needs:
+- ELI-SKYK#4

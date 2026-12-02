@@ -1,0 +1,11 @@
+id: HAZ-YPH0
+status: agreed
+statement: The part hands a pilot an incomplete or wrong copy of their data as if it were complete.
+losses:
+- LOS-T76F
+- LOS-NHJH
+arises_from:
+- FUN-7P67
+- FUN-BJ2C
+- FUN-RS1E
+- FUN-8SRQ

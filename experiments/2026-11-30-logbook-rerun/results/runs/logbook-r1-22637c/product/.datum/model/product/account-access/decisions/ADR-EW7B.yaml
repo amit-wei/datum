@@ -1,0 +1,32 @@
+id: ADR-EW7B
+status: agreed
+decision: Account access stops. It is built or bought as one thing; no children.
+reason: |-
+  No candidate passes either test.
+  Change test: the one decision likely to change here is the sign-in service, which may be bought (design knowledge, not the builder's word; ELI-K3YY#9 left it to the agent). It touches every function of this part: setting up (FUN-KE5F), signing in and out (FUN-1GP3, FUN-QRRY), changing the sign-in details and contact email (FUN-6JPG, FUN-61GS), recovery (FUN-QB0Y), ending outdated access (FUN-MCFN), deletion (FUN-A9TA), and the contact email and account data they read (FUN-1ZDM, FUN-EJP1). Every candidate child would change with it, so none hides a decision the others do not.
+  Model test: account, sign-in details, contact email, recovery and ended access mean the same thing in every function; no word means something else inside a candidate child than outside it.
+  RES-E7ZE (building on the product's RES-6S8N) finds the same: managed services (Supabase Auth, Cognito, Auth0, Clerk, Firebase) and self-hosted ones (Keycloak, Ory Kratos, ZITADEL, Devise) give sign-up with email confirmation, sign-in, sign-out, credential change, email-change confirmation, recovery and self-deletion together, not as separately bought parts. Read through secondary summaries; see its method_limits.
+  The part can be built or bought as one thing. What the part does not do (erasing the logbook's own data on deletion, locking unsynced flights, putting the data copy together) is the product's synthesis question (ELI-K3YY#11), not a cut inside this part: RES-E7ZE finds the app's own data on deletion is the app's job in every source that speaks to it.
+alternatives:
+- option: Identity and sign-in (set up, sign in, sign out, change details, recovery) apart from contact email handling (confirmation, change, notices, showing it)
+  why_not: The contact email is also where recovery messages go and, where used to sign in, a sign-in detail (FUN-6JPG, FUN-QB0Y). Both would change with the sign-in service, and sources treat confirmation and notices as templates and settings inside the same service (RES-E7ZE findings 1, 3, 8, 9). No word means two things.
+- option: Device access (signed-in state, ended access, sign-out) apart from identity
+  why_not: Ended access is driven by changes to the sign-in details and deletion (FUN-MCFN), and signed-in state is what sign-in produces (FUN-1GP3). It changes with the same service. Sources show sessions as a sub-area of the same service (RES-E7ZE finding 4); a server-side session API is an interface detail for synthesis. What an offline device keeps after access ends is open in the product's synthesis and requirements, not a vocabulary of its own.
+- option: Account deletion and data export as a child
+  why_not: In this part deletion removes the account and gives the account data (FUN-A9TA, FUN-EJP1; FUN-EJP1 is app-built wiring over what the service holds, since no source ships an end-user export). Erasing the logbook, saving unsynced records and putting the copy together are the product's (FUN-X8F3, FUN-7P67, FUN-8SRQ; ELI-K3YY#11, ELI-N9W4#1), and a privacy-rights child was already rejected in ADR-16KM. What is left is one call beside the rest in every service read (RES-E7ZE finding 6).
+- option: Cut along processing steps (set up, check, store, show) or by layer (phone, browser, server)
+  why_not: Processing steps would each change with the account data; layers are units for synthesis.
+drivers:
+- FUN-KE5F
+- FUN-1GP3
+- FUN-6JPG
+- FUN-61GS
+- FUN-QB0Y
+- FUN-MCFN
+- FUN-A9TA
+- ELI-N9W4#1
+- ELI-N9W4#2
+- ELI-K3YY#9
+- ELI-K3YY#11
+evidence:
+- RES-E7ZE

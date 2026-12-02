@@ -1,0 +1,22 @@
+id: HAZ-FPET
+status: agreed
+statement: The part tells a pilot something wrong about a recency rule or an expiry date.
+losses:
+- LOS-NZST
+- LOS-4VGZ
+arises_from:
+- FUN-S0M6
+- FUN-3B9F
+- FUN-0YMS
+- FUN-JH6J
+- FUN-JF2Q
+- FUN-RMRG
+- FUN-P1XS
+- FUN-RGG3
+- FUN-4E86
+- FUN-YGQ2
+- FUN-BHAB
+- FUN-BBHP
+- FUN-BJ2C
+- FUN-RS1E
+- FUN-8C79

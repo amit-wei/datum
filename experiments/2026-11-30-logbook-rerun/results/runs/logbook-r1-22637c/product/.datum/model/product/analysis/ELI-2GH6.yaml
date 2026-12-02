@@ -1,0 +1,8 @@
+id: ELI-2GH6
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Do you agree the decision to split, the five parts and their purposes (ADR-16KM, with conflict
+    handling spread over device sync, records, rules and logbook export), and close splitting? (Asked for
+    the reply: agree the split, close and commit.)'
+  answer: Agree all. Close and commit.

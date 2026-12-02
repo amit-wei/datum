@@ -1,0 +1,21 @@
+id: FUN-1ZDM
+status: agreed
+parent: FUN-SVAR
+name: Show the current contact email
+definition: Shows the signed-in pilot the account's current contact email with their account setup details.
+rationale: ELI-N9W4#3, as confirmed in ELI-CX7M#1.
+inputs:
+- name: pilot identity
+  from: FUN-1GP3
+- name: new account
+  from: FUN-KE5F
+- name: changed account
+  from: FUN-6JPG
+- name: recovered account
+  from: FUN-QB0Y
+- name: changed contact
+  from: FUN-61GS
+outputs:
+- name: current contact email
+  to:
+  - pilot

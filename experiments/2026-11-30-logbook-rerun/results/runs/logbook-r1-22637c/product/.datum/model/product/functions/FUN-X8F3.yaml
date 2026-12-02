@@ -1,0 +1,39 @@
+id: FUN-X8F3
+status: agreed
+name: Delete the pilot's account
+definition: Removes the pilot's account and its data when the pilot asks, confirms their identity again and goes on after a
+  warning. Records not yet synced on a device are not erased without the pilot being able to save them.
+serves:
+- SCN-7ZNW#4
+- SCN-7ZNW#6
+inputs:
+- name: identity confirmation
+  from: pilot
+- name: changed contact
+  from: FUN-Y4W0
+- name: deletion request
+  holds: and whether to go on after the warning
+  from: pilot
+- name: pilot identity
+  from: FUN-KZ19
+- name: saved copy
+  from: FUN-70CR
+- name: account
+  from: FUN-KZ19
+- name: changed account
+  from: FUN-M4EE
+- name: recovered account
+  from: FUN-W14Q
+outputs:
+- name: deletion warning
+  holds: that deletion is final and that records not yet synced will not be saved to the account, but that a device
+    holding them can still save them
+  to:
+  - pilot
+- name: account deletion
+  holds: that the account is deleted
+  to:
+  - FUN-8SRQ
+- name: deletion confirmation
+  to:
+  - pilot

@@ -1,0 +1,27 @@
+id: SCN-Q4FJ
+status: agreed
+name: Check recency, expiry dates and totals
+kind: main
+trigger: The pilot opens the app, for example before planning a flight.
+preconditions: The pilot has entered licences, ratings and dates.
+steps:
+- n: 1
+  by: product
+  what: Warns about entered expiry dates that are near or past.
+- n: 2
+  by: user
+  what: Looks at the totals and the recency rules.
+- n: 3
+  by: product
+  what: Shows the totals, and for each covered rule that applies, met or not met, with the date or what
+    is missing and the flights counted, or can't determine, with what is missing or unclear. It says what
+    it does not check and how current its rules are. It gives no overall cleared-to-fly verdict.
+outcome: The pilot knows their totals, where each covered rule stands and which dates need attention.
+needs:
+- ELI-SNBG#10
+- ELI-SNBG#11
+- ELI-GFFG#6
+- ELI-XR80#2
+- ELI-3PPE#1
+- ELI-3PPE#2
+- ELI-3PPE#5

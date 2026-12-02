@@ -1,0 +1,176 @@
+id: RES-6S8N
+date: 2026-12-01
+question: "How do known products and systems that do this product's functions divide them into logical parts, and which parts are usually bought or reused as one thing?"
+scope: "Narrowed to what written sources can settle: how MyFlightbook presents and (if readable) structures currency rules, and what managed auth services, offline sync engines and example PDF/CSV libraries say they cover and leave to the app. A sample for a one-or-several-parts decision, not a market survey; no stack recommendation."
+method_limits: |
+  Raw fetches were refused by the sandbox ('user denied') and were not retried or routed around:
+  api.github.com (listing of ericberman/MyFlightbookWeb), then one batch of curl requests to firebase.google.com,
+  docs.powersync.com, docs.couchdb.org, supabase.com and myflightbook.com, made to check quotes. No GitHub
+  page was fetched by any other route, so MyFlightbook's code structure, and how any open-source logbook
+  separates its rules in code, is NOT ANSWERED. Pages were read only through WebFetch (before the batch refusal)
+  or search summaries, so every sourced finding is VERIFIED-secondary and quotes may not be character-exact.
+  Nothing was fetched after the batch refusal. The last 3893 characters of the MyFlightbook FAQ were not read.
+  Not looked at: other auth services and sync engines, app-store account-deletion rules, library licences.
+findings:
+- n: 1
+  claim: "MyFlightbook is one product: its FAQ says the code is public, flights saved from a phone are saved to the cloud account, and the apps can queue a flight made offline for later submission. The FAQ also describes CSV import with a preview, a PDF download, signatures that an edit invalidates, and account deletion. The text seen does not divide these into components."
+  label: VERIFIED-secondary
+  source:
+    title: "MyFlightbook FAQ"
+    ref: "https://myflightbook.com/Logbook/mvc/faq"
+  where: "open source, mobile, import, print, signature, account answers"
+  read: "WebFetch rendering (a model's output), not raw text; first 100000 of 103893 characters"
+  quote: "you can queue it for submission later when an Internet connection is available."
+- n: 2
+  claim: "MyFlightbook presents currency as computed from the flights in the logbook. EASA/LAPL rules are switched on by a preference. EASA rating revalidation is not computed; the user is told to use a custom deadline, and can define custom currency rules. This is user-visible behaviour and says nothing about how the code is separated."
+  label: VERIFIED-secondary
+  source:
+    title: "MyFlightbook currency notes; FAQ; blog 'EASA currency and license revalidation' (2019)"
+    ref: "https://myflightbook.com/logbook/mvc/pub/CurrencyNotes ; https://myflightbook.com/Logbook/mvc/faq ; http://myflightbookblog.blogspot.com/2019/09/easa-currency-and-license-revalidation.html"
+  where: "currency sections"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "MyFlightbook computes all of the currencies that it can based on the flying that it finds in your logbook."
+- n: 3
+  claim: "Firebase Authentication, a managed service, covers sign-in (passwords, phone, federated providers), user management, password-reset email, changing email or password and deleting the account; the last three of these need a recent sign-in (re-authentication). The docs page states a no-cost plan."
+  label: VERIFIED-secondary
+  source:
+    title: "Firebase Authentication docs: overview and Manage users"
+    ref: "https://firebase.google.com/docs/auth ; https://firebase.google.com/docs/auth/web/manage-users"
+  where: "overview; password reset, delete, re-authenticate"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "You can send a password reset email to a user with the `sendPasswordResetEmail` method."
+- n: 4
+  claim: "Firebase ends refresh tokens on deletion, disabling, password or email change and password reset, but ID tokens already issued last up to an hour and detecting revocation takes an extra check. Supabase likewise says an issued token stays valid until it expires. Neither page covers what happens to unsynced data held on a device."
+  label: VERIFIED-secondary
+  source:
+    title: "Firebase Manage User Sessions; Supabase User Management"
+    ref: "https://firebase.google.com/docs/auth/admin/manage-sessions ; https://supabase.com/docs/guides/auth/managing-user-data"
+  where: "session expiry; deleting users"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "A major account change is detected for the user. This includes events like password or email address updates. / Deleting the user still cannot retroactively invalidate an access token that was already issued."
+- n: 5
+  claim: "Supabase Auth covers sign-up and sign-in (password, magic link, one-time password, social, phone, SSO), MFA, sessions and, with Row Level Security, row-level authorisation. A free plan for the platform is implied by the backups page (finding 14); the auth overview itself did not state one."
+  label: VERIFIED-secondary
+  source:
+    title: "Supabase Auth"
+    ref: "https://supabase.com/docs/guides/auth"
+  where: "overview"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "Authorization means checking what resources a user is allowed to access."
+- n: 6
+  claim: "Deleting an auth account does not by itself erase the app's data. Firebase's separate Delete User Data extension removes only the Firestore, Realtime Database or Storage locations it is configured (or set to auto-discover, Firestore only) to remove, and by default leaves subcollections. In Supabase the app's tables are tied to the user with a foreign key that the developer declares with on delete cascade."
+  label: VERIFIED-secondary
+  source:
+    title: "Firebase Delete User Data extension; Firestore Delete data; Supabase User Management"
+    ref: "https://firebase.google.com/docs/extensions/official/delete-user-data ; https://firebase.google.com/docs/firestore/manage-data/delete-data ; https://supabase.com/docs/guides/auth/managing-user-data"
+  where: "configuration; subcollections; references to auth.users"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "The extension will only delete data that is explicitly configured to delete. / Reference the `auth.users` table to ensure data integrity. Specify `on delete cascade` in the reference."
+- n: 7
+  claim: "Cloud Firestore bundles a hosted store, an offline cache and sync for Apple, Android and web (offline persistence off by default on web, limited to Chrome, Safari and Firefox). Its default for several changes to one document is last write wins. The page read does not cover clearing the cache or sign-out."
+  label: VERIFIED-secondary
+  source:
+    title: "Firestore: Access data offline"
+    ref: "https://firebase.google.com/docs/firestore/manage-data/enable-offline"
+  where: "offline persistence"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "For multiple changes to the same document, it's last write wins."
+- n: 8
+  claim: "Firestore point-in-time recovery is off by default, keeps 7 days, and keeps at most one version per minute. It is a recovery window, not a complete record history. The page was not checked for its plan or free-tier terms or for how it treats erasure."
+  label: VERIFIED-secondary
+  source:
+    title: "Firestore point-in-time recovery"
+    ref: "https://firebase.google.com/docs/firestore/pitr"
+  where: "overview"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "Only one version of a document is retained in case of multiple writes."
+- n: 9
+  claim: "PowerSync syncs an in-app SQLite database with the developer's backend and keeps local writes in an ordered upload queue. The developer writes the upload function and the backend write endpoint, including authorisation of writes. If the endpoint rejects or changes a write, the synced result replaces the local one. Failures a retry can fix hold back later writes."
+  label: VERIFIED-secondary
+  source:
+    title: "PowerSync docs: overview; Writing client changes"
+    ref: "https://docs.powersync.com/intro/powersync-overview ; https://docs.powersync.com/handling-writes/writing-client-changes"
+  where: "upload queue, write endpoint, errors"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "If your write endpoint rejects or changes the write, the synced result replaces the local change."
+- n: 10
+  claim: "PowerSync leaves conflict handling to the developer's backend; in the simplest backend the result is per-field last write wins, in the order the server receives them. The conflict page read says nothing about keeping record history."
+  label: VERIFIED-secondary
+  source:
+    title: "PowerSync: Handling update conflicts"
+    ref: "https://docs.powersync.com/handling-writes/handling-update-conflicts"
+  where: "default behaviour"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "By design PowerSync is unopinionated when it comes to handling conflicts on the backend."
+- n: 11
+  claim: "PowerSync has a free hosted plan (the search summary says idle projects are deactivated) and a free self-hosted edition. A migration guide, as summarised, warns that clearing the local database at sign-out before the upload queue is empty discards unsynced writes."
+  label: VERIFIED-secondary
+  source:
+    title: "PowerSync pricing and docs, via search"
+    ref: "https://powersync.com/pricing ; https://docs.powersync.com/migration-guides/electric"
+  where: "search results"
+  read: "search-tool summary only"
+  quote: "only use disconnectAndClear() once the upload queue has been emptied, otherwise local mutations will get discarded (summary wording, not checked on the page)"
+- n: 12
+  claim: "Electric covers only the read path (server to client). Getting writes back, and handling rejected or conflicting ones, is the application's job; the guide's own example rollback clears all local writes when any write is rejected, and it calls that very naive."
+  label: VERIFIED-secondary
+  source:
+    title: "Electric guide: Writes"
+    ref: "https://electric.ax/docs/guides/writes"
+  where: "introduction; patterns"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "Electric does not do write-path sync."
+- n: 13
+  claim: "CouchDB-style replication keeps conflicting revisions and shows an arbitrarily but deterministically chosen winner; the application must find and merge conflicts. Its revisions are not a version history: compaction discards old revision data (PouchDB: non-leaf revisions become unavailable). Destroying a local PouchDB database does not destroy its replicas."
+  label: VERIFIED-secondary
+  source:
+    title: "Apache CouchDB: Replication and conflict model; PouchDB: Compacting and destroying"
+    ref: "https://docs.couchdb.org/en/stable/replication/conflicts.html ; https://pouchdb.com/guides/compact-and-destroy.html"
+  where: "conflicts; revision history; compaction; destroy"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "CouchDB’s built-in revisioning is inappropriate for storing revision data like a wiki page / destroying a database does not mean that replicated databases will also be destroyed."
+- n: 14
+  claim: "Supabase backs up paid-plan projects daily (retention by plan) and advises free-plan projects to export their own data; deleting a project removes its backups."
+  label: VERIFIED-secondary
+  source:
+    title: "Supabase: Database backups"
+    ref: "https://supabase.com/docs/guides/platform/backups"
+  where: "plans; deletion"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "We recommend that free tier plan projects regularly export their data"
+- n: 15
+  claim: "PDF generation and CSV parsing are available as general libraries. pdf-lib creates and modifies PDFs in JavaScript runtimes including browsers and React Native; Papa Parse parses CSV in the browser. The pages read describe no logbook layout, EASA columns, column matching, preview-and-confirm or undo (inference: those remain the app's). Licences were not checked, and these are examples, not a survey."
+  label: VERIFIED-secondary
+  source:
+    title: "pdf-lib; Papa Parse home pages"
+    ref: "https://pdf-lib.js.org/ ; https://www.papaparse.com/"
+  where: "home pages"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "Create and modify PDF documents in any JavaScript environment."
+- n: 16
+  claim: "Searches surfaced small open-source EASA-style logbooks (e.g. web-logbook, with CSV import and PDF export; YAPL, offline with PDF export) and showed no reusable EASA recency library or service, and no documented glider recency component. These were not read, only seen in search results, so this is not evidence that none exists."
+  label: VERIFIED-secondary
+  source:
+    title: "Web searches: open-source logbooks and EASA recency"
+    ref: "https://github.com/vsimakhin/web-logbook ; https://f-droid.org/packages/be.moraine.yapl/"
+  where: "search results"
+  read: "search-tool summary only"
+  quote: "Private, offline flight logbook with EASA/BCAA paper-logbook PDF export."
+- n: 17
+  claim: "Mapped to this product's functions, what the sources show being reused as one thing is: (a) account lifecycle (open, sign in and out, change credentials, recovery, delete the identity) as a managed auth service; (b) offline local store, upload queue and cross-device delivery as a sync engine or hosted database, sometimes bundled with the server store; (c) CSV parsing and PDF drawing as libraries. No page read shows any of them covering the logbook's own behaviour: correct/remove/restore, kept earlier versions, import preview and undo, totals, rule results, warnings, signed marks, or telling the pilot what an erasure changed."
+  label: INFERRED
+  basis: "findings 3-16; absence from the pages read, not proof that no product offers it"
+- n: 18
+  claim: "Several obligations cross the bought/own boundary, so a bought part would not meet them alone: no silent change (last write wins, or server results replacing local writes: findings 7, 9, 10, 12, 13); no loss at sign-out or credential change with unsynced flights (findings 4, 11); privacy erasure and consent withdrawal across app data, earlier versions, local copies, replicas and backups (findings 6, 8, 13, 14); kept history (findings 8, 10, 13). The pages on sync do not show how an erasure reaches offline devices."
+  label: INFERRED
+  basis: "findings 4, 6-14"
+conclusion: |
+  No source read prescribes how to split this kind of product, and MyFlightbook's code structure was not read.
+  Usually reused as one thing: account lifecycle (managed auth); offline store plus sync (engine or hosted
+  database); PDF and CSV libraries. No reusable EASA recency component surfaced (searches only).
+  Auth deletion does not by itself erase app data. Conflict policy is last write wins by default or left to the
+  app; the history features read are limited or not meant as history. So record rules, history, erasure, safe
+  sign-out and rule assessment stay the app's own work as far as these pages show (inference, findings 17-18).
+  Free tiers or free editions were seen for Firebase Authentication and PowerSync; a Supabase free plan is
+  mentioned on its backups page. A reused component is not by itself a reason for a child part: whether the
+  product splits, and where, is left open for the builder.

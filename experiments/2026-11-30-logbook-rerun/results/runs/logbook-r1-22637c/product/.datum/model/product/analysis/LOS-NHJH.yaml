@@ -1,0 +1,11 @@
+id: LOS-NHJH
+status: agreed
+statement: A pilot's logbook no longer says what the pilot recorded, or gives wrong figures from it.
+to:
+- user
+from:
+- ELI-SNBG#12
+- ELI-GFFG#7
+- ELI-GFFG#9
+- ELI-C4TX#7
+- ELI-RRFJ#2

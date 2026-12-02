@@ -1,0 +1,38 @@
+id: FUN-9FHY
+status: agreed
+name: Find past flights
+definition: Lets the pilot browse and search their past flights and see each one's details.
+serves:
+- SCN-5EZN#2
+- SCN-JKTJ#2
+inputs:
+- name: flight search
+  holds: what the pilot is looking for
+  from: pilot
+- name: corrected records
+  from: FUN-P1XS
+- name: recorded flights
+  from: FUN-JH6J
+- name: recorded flights
+  from: FUN-JF2Q
+- name: signed marks
+  from: FUN-4E86
+- name: entries removed by undo
+  from: FUN-BHAB
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: removed signed marks
+  from: FUN-BBHP
+- name: privacy erasures
+  from: FUN-RS1E
+- name: resolved entries
+  from: FUN-8C79
+- name: conflicting versions
+  from: FUN-RGG3
+outputs:
+- name: flights found
+  holds: a flight in conflict is marked, with no version presented as settled
+  to:
+  - pilot

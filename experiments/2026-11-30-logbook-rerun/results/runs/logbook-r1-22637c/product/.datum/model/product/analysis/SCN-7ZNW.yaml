@@ -1,0 +1,30 @@
+id: SCN-7ZNW
+status: agreed
+name: Take the data and leave
+kind: variation
+trigger: The pilot wants a copy of their data, or to stop using the app.
+steps:
+- n: 1
+  by: user
+  what: Asks to download their data.
+- n: 2
+  by: product
+  what: Gives the pilot their data.
+- n: 3
+  by: user
+  what: Asks to delete their account.
+- n: 4
+  by: product
+  what: Warns that deletion is final and that records not yet synced will not be saved to the account, but that a
+    device holding them can still save them.
+- n: 5
+  by: user
+  what: Confirms their identity again and goes on.
+- n: 6
+  by: product
+  what: Deletes the account.
+outcome: The pilot has their data and no longer has an account.
+needs:
+- ELI-GFFG#12
+- ELI-AHKZ#1
+- ELI-AHKZ#3

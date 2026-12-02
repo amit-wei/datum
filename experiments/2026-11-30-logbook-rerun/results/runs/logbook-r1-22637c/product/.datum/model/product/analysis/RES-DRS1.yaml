@@ -1,0 +1,574 @@
+id: RES-DRS1
+date: 2026-12-01
+question: What electronic pilot logbook solutions exist today for EASA LAPL(A)/PPL(A) and SPL pilots,
+  especially in Europe and the Netherlands; for the main ones, platforms, offline, glider support, EASA
+  recency, EASA PDF, import/export (incl. Dutch club systems and flight recorders), price and user complaints?
+scope: 'A survey, as the brief asked. Left out: airline-roster products and implementation libraries.
+
+  ''Main'' was narrowed to products that surfaced in searches with EASA or gliding relevance; this is
+  not a
+
+  complete market list and no usage or market-share data was found. No product was installed or tested.
+
+  Features are mostly vendor claims.
+
+  '
+method_limits: 'Raw fetching with curl was denied for all vendor hosts tried (sandbox: ''user denied'')
+  and was not retried.
+
+  Apart from findings 1-2, pages were read through WebFetch (a model''s rendering, so quotes may not be
+
+  character-exact) or only through search-tool summaries; those are labelled VERIFIED-secondary and each
+
+  finding''s ''read'' says which. Check a quote on the page before repeating it publicly.
+
+  Failed or refused: zweefportaal.nl, pprune.org, forums.flyer.co.uk (403); reddit.com (blocked to the
+  search
+
+  tool, so Reddit is not covered); logbook.aero pages (only ''Loading''); Google Play listings (truncated);
+
+  forums.skydemon.aero (certificate mismatch); Glider Log listing, logbook.tools/zweefvliegen,
+
+  the gliding.app home page (no relevant detail); zweefstats file listing (404); UK CAA AMC page (login
+  wall);
+
+  flightbook.glidernet.org (no content, so its export is unknown). capzlog testimonials read only in part.
+
+  Not found: e-zac or other Dutch club export documentation; ILT or KNVvL statement accepting any app;
+
+  independent reviews of any app''s gliding workflow. National acceptance and PPL/SPL recency rules were
+
+  outside this record.
+
+  '
+findings:
+- n: 1
+  claim: SPL record contents (AMC1 SFCL.050(a)) are pilot name and address; per flight PIC name, date,
+    place and time of departure and arrival, sailplane type and registration, total time, launching method,
+    accumulated time, pilot function, operational conditions. No fixed page layout is given in this AMC;
+    it asks for 'a suitable format'. Later amendments to Issue 1 were not checked.
+  label: VERIFIED
+  source:
+    title: AMC & GM to Part-SFCL, Annex to ED Decision 2020/004/R (Issue 1)
+    ref: https://www.easa.europa.eu/sites/default/files/dfu/AMC%20&%20GM%20to%20Part-SFCL%20%E2%80%94%20Issue%201.pdf
+  where: AMC1 SFCL.050 (a), (c), pp. 6-7
+  read: the section, text extracted from the downloaded PDF
+  quote: (vi) launching method ... (c) Format of the record A suitable format should be used that contains
+    the relevant items mentioned in (a) and additional information specific to the type of operation.
+- n: 2
+  claim: The same AMC permits (does not require) one entry for several same-day flights that each return
+    to the departure place.
+  label: VERIFIED
+  source:
+    title: AMC & GM to Part-SFCL (Issue 1)
+    ref: https://www.easa.europa.eu/sites/default/files/dfu/AMC%20&%20GM%20to%20Part-SFCL%20%E2%80%94%20Issue%201.pdf
+  where: AMC1 SFCL.050 (b)(1), second item numbered (iv)
+  read: the section, text extracted from the downloaded PDF
+  quote: such series of flights may be recorded as a single entry.
+- n: 3
+  claim: capzlog.aero (Swiss; web plus iOS/Android) advertises recency per launch method, TMG-on-SPL recency,
+    Part-FCL.050 compliance, PDF and CSV reports. Its features page still says the mobile apps are in
+    development, which conflicts with its pricing page, FAQ and App Store listing (stale page, presumably).
+  label: VERIFIED-secondary
+  source:
+    title: capzlog.aero features
+    ref: https://capzlog.aero/features
+  where: Sailplane Types; Launch Method Recency
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: 'Monitor your recency for the different launch methods: Aerotow, Self, Car, Winch & Bungee.'
+- n: 4
+  claim: 'capzlog prices, billed yearly, Swiss default: Easy CHF 3.99/month; dLogbook CHF 5.99 (adds multi-licence,
+    e-signatures); Premium CHF 9.99. Mobile apps with full offline use and API/spreadsheet data import
+    are listed under Premium only. 30-day trial. The features page separately says CSV/Excel files sent
+    to them are imported free.'
+  label: VERIFIED-secondary
+  source:
+    title: capzlog.aero pricing
+    ref: https://capzlog.aero/pricing
+  where: plan cards
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Mobile apps for iOS and Android, with full offline use
+- n: 5
+  claim: capzlog can record a series of flights (circuits, towing, para drops) as one entry. Its FAQ says
+    the apps work offline for entry and display and that you can upload CSV, TXT or Excel with its templates.
+  label: VERIFIED-secondary
+  source:
+    title: capzlog.aero features and FAQ
+    ref: https://capzlog.aero/features ; https://capzlog.aero/faq
+  where: Series of Flights; FAQ offline and import
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Summarize your series of flights as a single entry if you have been flying cycles, towing sailplanes
+    or dropping paras.
+- n: 6
+  claim: capzlog's auto-import list is mostly German, Swiss and Austrian clubs and operators, plus FlightLogger,
+    Aircraft Info Desk, FlySto and AirSync. WebFetch reported no Dutch club, gliding system, Zweef.App
+    or Vereinsflieger in the list as shown (some names were cut off).
+  label: VERIFIED-secondary
+  source:
+    title: capzlog.aero Auto-Import
+    ref: https://capzlog.aero/auto-import
+  where: list of auto-imports
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: 'Other import methods listed: FlySto, AirSync, and Excel/CSV file import. (WebFetch''s wording)'
+- n: 7
+  claim: 'capzlog user complaints (Swiss App Store, 4.1 of 5 from 35 ratings): app crashes and dated interface
+    while the web version is praised; sync errors; price. Premium in-app CHF 140 per 12 months.'
+  label: VERIFIED-secondary
+  source:
+    title: capzlog.aero pilot logbook, App Store (CH)
+    ref: https://apps.apple.com/ch/app/capzlog-aero-pilot-logbook/id1635925038?l=en-GB&see-all=reviews
+  where: reviews by dirty_nik (01/03/2025), no-commercials (15 Jul), Peck111175 (12/10/2024)
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: 'dirty_nik: "crashes constantly" and "the user interface is not up to date." no-commercials:
+    "Das Abo ist relativ teuer."'
+- n: 8
+  claim: MyFlightbook (web, iOS, Android) is free with optional donations. Its apps can queue flights
+    entered without internet. It says it imports CSV and exports of ForeFlight and LogTen Pro, and prints
+    a PDF following EASA FCL.050.
+  label: VERIFIED-secondary
+  source:
+    title: MyFlightbook FAQ
+    ref: https://myflightbook.com/logbook/mvc/faq
+  where: offline, import, printing (first 100,000 characters read)
+  read: most of the page via WebFetch; last 3,940 characters read only for gliding/offline terms
+  quote: you can queue it for submission later when an Internet connection is available
+- n: 9
+  claim: The App Store listing says data is cloud-stored and an account is required (4.9 average, 1.1K
+    ratings, US). So offline means queue-and-send, not a standalone local logbook.
+  label: VERIFIED-secondary
+  source:
+    title: MyFlightbook, App Store
+    ref: https://apps.apple.com/us/app/myflightbook/id349983064
+  where: description
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: All information is stored in the cloud. Use of MyFlightbook requires a free account on MyFlightbook.com.
+- n: 10
+  claim: 'MyFlightbook''s EASA support is partial: optional EASA/LAPL currency whose main stated difference
+    from FAA is night; EASA rating revalidation is mentioned separately (the search summary says it is
+    left to custom deadlines); glider currency described is the FAA 61.57(c)(6) rule. No SPL (SFCL.160)
+    rule was seen on this page.'
+  label: VERIFIED-secondary
+  source:
+    title: Some important notes about currency calculations!
+    ref: https://myflightbook.com/logbook/mvc/pub/CurrencyNotes
+  where: EASA/LAPL; Glider
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: The main difference from FAA rules is night currency.
+- n: 11
+  claim: MyFlightbook has many gliding properties in its import columns (e.g. tows, wave-off, thermaling,
+    self-launches; the search summary adds winched take-offs); its feature chart lists flight creation
+    from GPX, KML, CSV, NMEA and IGC tracks.
+  label: VERIFIED-secondary
+  source:
+    title: MyFlightbook ImportTable and FeatureChart
+    ref: https://myflightbook.com/logbook/mvc/pub/ImportTable ; https://myflightbook.com/logbook/mvc/pub/FeatureChart
+  where: column list; 'Create flight from imported GPS track'
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: '"Glider: Rope Break (Actual)", "Motorglider: Self-Launches"; supported track types GPX, KML,
+    CSV, NMEA, IGC'
+- n: 12
+  claim: MyFlightbook's web source is public under a GNU licence; the README as rendered names no version,
+    so reuse terms need checking before any code is borrowed.
+  label: VERIFIED-secondary
+  source:
+    title: ericberman/MyFlightbookWeb README
+    ref: https://github.com/ericberman/MyFlightbookWeb
+  where: README licence section
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: This source code is provided under the GNU license
+- n: 13
+  claim: 'Reported MyFlightbook weaknesses: third-party comparisons call the UI dated or utilitarian,
+    and an Android reviewer found unlabelled icons unclear. No ''too many fields'' review was found.'
+  label: VERIFIED-secondary
+  source:
+    title: Assorted reviews returned by search
+    ref: https://skyden.app/blog/best-pilot-logbook-app ; https://play.google.com/store/apps/details?id=com.myflightbook.android
+  where: search summary (attribution to single pages unclear; skyden.app is a competitor's blog)
+  read: search-tool summary only; page not opened
+  quote: the icons along the top aren't very helpful in understanding what they do
+- n: 14
+  claim: 'Logbook.aero (iOS, Android, web) says flights can be logged without signal and synced later;
+    PDF layouts include EASA FCL.050 plus gliding and microlight layouts; imports from 150+ airlines,
+    schools and logbooks; user-built currency rules. US App Store: USD 4.99/month or 48.99/year after
+    14-day trial.'
+  label: VERIFIED-secondary
+  source:
+    title: Logbook.aero, App Store (US)
+    ref: https://apps.apple.com/us/app/logbook-aero-pilot-logbook/id879530289
+  where: description and in-app purchases
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: log and view flights with no signal, and sync later
+- n: 15
+  claim: Logbook.aero's site advertises winch and aerotow launches; its pricing page lists USD 5/month
+    or 50/year. Its own pages did not render in WebFetch, and no detail of glider recency rules was found.
+  label: VERIFIED-secondary
+  source:
+    title: logbook.aero home and pricing
+    ref: https://www.logbook.aero/ ; https://www.logbook.aero/pricing
+  where: search summary
+  read: search-tool summary only; page not opened
+  quote: 'Launches, winch and aerotow, rotorcraft time, sim sessions: it is all there.'
+- n: 16
+  claim: 'Safelog (Windows, Mac, iOS, Android, web; one subscription): USD 59.99/year auto-renew, 69.99
+    single year, up to 999.99 lifetime. Search summaries say it supports EASA-FCL; glider handling was
+    only described generically. Mac/App Store listings show other prices (summary only).'
+  label: VERIFIED-secondary
+  source:
+    title: Safelog order and price help pages
+    ref: https://www.dauntless-soft.com/PRODUCTS/Safelog/order.asp ; https://www.dauntless-soft.com/HelpDesk/phraseview.asp?PID=561
+  where: price table
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: There are no "per device" or "per platform" fees.
+- n: 17
+  claim: 'Safelog complaints (US App Store, 3.5 of 5 from 48 ratings, reviews 2011-2023): a 2023 reviewer
+    says it became a mess of features, some settings do nothing and dashboards fail offline.'
+  label: VERIFIED-secondary
+  source:
+    title: Safelog Pilot Logbook, App Store reviews
+    ref: https://apps.apple.com/us/app/safelog-pilot-logbook/id411409786?see-all=reviews&platform=iphone
+  where: review 12/14/2023, Project Manager 72
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: deteriorate[d] into a complete mess
+- n: 18
+  claim: An older PPRuNe post calls Safelog a bit clunky; its author later moved to ForeFlight. Date not
+    seen; the site refused the fetch (403).
+  label: VERIFIED-secondary
+  source:
+    title: PPRuNe 'Best Electronic Pilot Logbook'
+    ref: https://www.pprune.org/archive/index.php/t-583226-p-2.html
+  where: search summary
+  read: search-tool summary only; page not opened
+  quote: not bad, bit clunky but some good features
+- n: 19
+  claim: ForeFlight added a European logbook region (announced for 3 December; the search result dates
+    the news 2025) with EASA field names, European recency templates, an FCL.050-style report, on mobile
+    and web. The article does not mention gliders or SPL. No Android app was seen in results (not confirmed
+    either way).
+  label: VERIFIED-secondary
+  source:
+    title: ForeFlight introduces European Logbook Support
+    ref: https://foreflight.com/blog/foreflight-introduces-european-logbook-support-to-simplify-flight-logging-and-reporting-for-pilots-in-europe
+  where: article body
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Recency tracking templates follow common European guidelines
+- n: 20
+  claim: 'ForeFlight US-dollar plans: 130, 260, 390 per year. The page lists ''Digital Logbook'' in Starter
+    but also puts ''Pilot Logbook'' under an add-on heading; no European price seen.'
+  label: VERIFIED-secondary
+  source:
+    title: ForeFlight pricing
+    ref: https://www.foreflight.com/pricing/
+  where: individual plans
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: 'Starter: $10.83/month, billed annually at $130'
+- n: 21
+  claim: 'Forum complaints in January 2025: ForeFlight''s automatic entries overstate block time, and
+    some labelling is FAA-centric; another user refuses to depend on a paid subscription. The trider and
+    UdoR remarks about apps come from one thread.'
+  label: VERIFIED-secondary
+  source:
+    title: EuroGA 'Your logbook - what kind is it?'
+    ref: https://euroga.org/forums/hangar-talk/14522-your-logbook-what-kind-is-it?page=4 (and ?page=3)
+  where: UdoR 29-Jan-25 14:50 and 08:25; trider 29-Jan-25 13:57
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: 'UdoR: "My ForeFlight entries are always way too long." trider: "It might be a bit FAA centric
+    in its labelling for currency and various reports." UdoR: "I won''t let my log depend on a paid subscription."'
+- n: 22
+  claim: 'Migration pain: in the same thread users describe transcribing old paper logs as tedious and
+    data import/export as unreliable in general.'
+  label: VERIFIED-secondary
+  source:
+    title: EuroGA same thread, page 3
+    ref: https://euroga.org/forums/hangar-talk/14522-your-logbook-what-kind-is-it?page=3
+  where: 172driver 28-Jan-25 20:16; Peter 29-Jan-25 08:58
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: '172driver: "Right royal PITA to transcribe 20 or so years of flying". Peter: "Import and export
+    can be, ahem, interesting"'
+- n: 23
+  claim: 'LogTen: US App Store reviews complain of clunkiness, slow data entry and subscription price
+    (about USD 100-130/year in reviews; dates 2014-2022 plus one undated year). A third-party blog says
+    it is Apple-only, with no native Android app.'
+  label: VERIFIED-secondary
+  source:
+    title: LogTen Pilot Logbook, App Store reviews (US)
+    ref: https://apps.apple.com/us/app/logten-pilot-logbook/id837274884?see-all=reviews&platform=iphone
+  where: CaptainKyler 10/08/2019
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: It's very clunky software, not intuitive, and extremely frustrating to get the data out of it
+    that you want.
+- n: 24
+  claim: 'Smart Logbook (Apple devices only): EASA print format, currency/limit rules including EASA,
+    CSV/Excel and LogTen import; free for 50 hours, then in-app purchase (GBP 19.99-34.99 unlimited flights;
+    sync extra). Gliders and offline are not mentioned in the rendered description.'
+  label: VERIFIED-secondary
+  source:
+    title: Smart Logbook, App Store (GB)
+    ref: https://apps.apple.com/gb/app/smart-logbook/id1265793520
+  where: description, in-app purchases
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Print your logbook in Jeppesen Basic/Pro, Transport Canada, EASA, or DGCA (India) format.
+- n: 25
+  claim: 'flightlogbook.cloud (installable web app, EUR 40/year, 90-day trial): offline entry queued for
+    sync, gliders with launch method, FCL.060 take-off/landing currency, AMC1 FCL.050 print, import with
+    preview, dry run and duplicate skipping. SPL recency not seen. Maturity and user base unknown.'
+  label: VERIFIED-secondary
+  source:
+    title: flightlogbook.cloud
+    ref: https://www.flightlogbook.cloud/
+  where: home and FAQ
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Flights you enter offline are queued and sync automatically when you are back online.
+- n: 26
+  claim: Glider Log (iOS) is pitched as a simple alternative for glider pilots; sync by iCloud or Google
+    Drive; one reviewer reported a CSV import error coming from Airlog. Features such as launch method,
+    recency and EASA PDF could not be confirmed (listing returned 404).
+  label: VERIFIED-secondary
+  source:
+    title: Glider Log, App Store
+    ref: https://apps.apple.com/us/app/glider-log/id1570108139
+  where: search summary
+  read: search-tool summary only; page not opened
+  quote: complicated apps that are not suitable for Glider Pilots
+- n: 27
+  claim: 'CrewLounge PILOTLOG (successor of mccPILOTLOG): in-app licences about USD 60-70/year, a companion
+    to desktop software; a directory lists Android too. Mixed reviews. Nothing on gliding was found; examined
+    only by search.'
+  label: VERIFIED-secondary
+  source:
+    title: CrewLounge PILOTLOG listings
+    ref: https://apps.apple.com/us/app/id1478619388
+  where: search summary
+  read: search-tool summary only; page not opened
+  quote: You must install the desktop app to take full advantage of this software.
+- n: 28
+  claim: SkyDemon, a flight-planning/navigation app, has had a logbook it calls Part-FCL compliant since
+    version 3.14.2 (18 Aug 2020) on iOS, Android and PC. Its adoption among Dutch private pilots was not
+    established.
+  label: VERIFIED-secondary
+  source:
+    title: SkyDemon version history
+    ref: https://www.skydemon.aero/help/versionhistory?maxcount=9999&product=All
+  where: 3.14.2
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Our new logbook complies with Part-FCL and can be used to record flight times, landings and your
+    capacity on those flights.
+- n: 29
+  claim: A SkyDemon forum thread (about 2020) reports that a CSV export was added to the digital logbook.
+    Columns unknown; fetch failed on a certificate mismatch. Takeoff and landing times are recorded in
+    its flight logs.
+  label: VERIFIED-secondary
+  source:
+    title: 'SkyDemon forum: How to export Part-FCL-compliant logbook to a CSV file?'
+    ref: http://forums.skydemon.aero/Topic32698.aspx
+  where: search summary
+  read: search-tool summary only; page not opened
+  quote: Export CSV
+- n: 30
+  claim: Zweef.App (Gliding App), a Dutch club system, claims a legally compliant digital logbook for
+    club and non-club flights, and imports existing user and flight data when a club joins.
+  label: VERIFIED-secondary
+  source:
+    title: Zweef.App demo page
+    ref: https://www.zweef.app/nl/demo.html
+  where: intro
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: De ZweefApp heeft een wettelijk conform digitaal logboek voor zweefvliegers, zowel voor clubvluchten
+    als daarbuiten.
+- n: 31
+  claim: Zweef.App advertises a personal pilot logbook, filled automatically from OGN data, manual and
+    bulk import of other clubs' flights, data export (format not stated), SFCL rolling recency for SPL
+    and instructors with expiry alerts, and launch-point offline capability. It is mobile-responsive web;
+    offline use of the personal logbook is not stated. It is already more than a club start list.
+  label: VERIFIED-secondary
+  source:
+    title: Zweef.App All Features and Fly
+    ref: https://www.zweef.app/features/all.html ; https://www.zweef.app/features/fly.html
+  where: Logbook, Import/Export, Recency, Offline
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Automatic tracking of SPL holders (24 months) and instructors (36 months)
+- n: 32
+  claim: 'Zweef.App priced per user per month excl. VAT, written for clubs: EUR 0.40 basic, 0.80 flight
+    plan (includes logbook per the feature tiers), 1.10 financial. Individual sign-up for paid use is
+    not described.'
+  label: VERIFIED-secondary
+  source:
+    title: Zweef.App pricing
+    ref: https://www.zweef.app/nl/pricing.html
+  where: Prijsplannen
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: € 0,80 per gebruiker / maand (excl. BTW)
+- n: 33
+  claim: Members can export their flight data from the 'mijn_gegevens' tab (stated under data portability).
+    The file format is not given.
+  label: VERIFIED-secondary
+  source:
+    title: Zweef.App privacy notice
+    ref: https://www.zweef.app/privacy_nl.html
+  where: section 6, rights
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: de export van je data vind je in de mijn_gegevens tab van de Zweef.App
+- n: 34
+  claim: A third-party tool reads a CSV of a pilot's flight statistics exported from Zweef.App. Its README
+    points to an anonymised example CSV, which was not obtained; columns are unknown.
+  label: VERIFIED-secondary
+  source:
+    title: dewagter/zweefstats README
+    ref: https://github.com/dewagter/zweefstats
+  where: introduction
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: exported from a popular Dutch flight administration app called Zweef app
+- n: 35
+  claim: 'Zweef.App''s reach: a search summary reports 24 clubs in NL, BE and England since 2021, and
+    the home page 110,000 flights in 2025. WebFetch rendered the live club counter as ''4444'' on one
+    page and ''2424'' on another, so the count is unreliable; share of Dutch clubs unknown. Other Dutch
+    clubs have used own systems; software called Icarus also appeared in search.'
+  label: VERIFIED-secondary
+  source:
+    title: Zweef.App home page; search summaries
+    ref: https://www.zweef.app/
+  where: home counters
+  read: home page via WebFetch; club count and Icarus from search summaries
+  quote: 110,000 flights in 2025
+- n: 36
+  claim: logbook.tools (successor of the Dutch Zweefvlieglog) is a free online logbook with winch/aerotow/self-launch
+    statistics and free CSV export; the migration page names Pro features (voice entry, paper-photo import,
+    AI assistant) without a price, while the home page says no limits. Offline, EASA PDF and recency are
+    not mentioned.
+  label: VERIFIED-secondary
+  source:
+    title: Zweefvlieglog moved to Logbook.tools
+    ref: https://logbook.tools/zweefvlieglog ; https://logbook.tools/
+  where: migration notice; home
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Export to CSV anytime. Your records stay portable.
+- n: 37
+  claim: 'Dutch powered-flying clubs: only vendor material was found. Aviatize says Vliegclub Seppe runs
+    scheduling, billing and training on it and names Teuge and Hilversum Flight School; no export format
+    for a pilot''s own flights was found.'
+  label: VERIFIED-secondary
+  source:
+    title: Aviatize customer pages
+    ref: https://www.aviatize.com/customers/vliegclub-seppe
+  where: search summary
+  read: search-tool summary only; page not opened
+  quote: The club's PPL courses are already in the system and being tracked online.
+- n: 38
+  claim: KTrax Logbook builds automatic flight logs from OGN data and offers CSV export (day, last year,
+    current year); crew check-in can add pilot names; coverage depends on FLARM/OGN reception.
+  label: VERIFIED-secondary
+  source:
+    title: KTrax Logbook
+    ref: https://ktrax.kisstech.ch/
+  where: logbook controls; troubleshooting
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Show CSV (day) CSV (last year) CSV (current year)
+- n: 39
+  claim: 'Gliding recorders and apps produce IGC: LX navigation''s NAVIA can also write CSV, JSON and
+    KML beside each IGC (contents undocumented in the article); WeGlide Copilot exports IGC or uploads
+    to WeGlide. No CSV logbook export from WeGlide or SeeYou was found (not proof there is none).'
+  label: VERIFIED-secondary
+  source:
+    title: LX navigation knowledge base; WeGlide Copilot docs
+    ref: https://lxnavigation.com/kb/article/navia-cloud-sync-offline-and-flight-recording ; https://docs.weglide.org/copilot/features.html
+  where: logbook/export sections
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: Flight can either be exported as an IGC file or uploaded to WeGlide.
+- n: 40
+  claim: IGC headers carry date, pilot-in-charge name, glider type and glider ID; there is no launch-method
+    field and no dedicated take-off or landing time, which must be derived from fixes. Source is a 2008
+    community-hosted copy of the FAI spec; current edition not checked.
+  label: VERIFIED-secondary
+  source:
+    title: IGC file format specification (2008 copy)
+    ref: https://xp-soaring.github.io/igc_file_format/igc_format_2008.html
+  where: H and C records
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: 'HFPLTPILOTINCHARGE: Bloggs Bill D'
+- n: 41
+  claim: 'Gliding-specific complaints are thin: a 2017 newsgroup post calls updating flight and pilot
+    logbooks a chore, with hours and minutes hard to calculate. It is about paper-era bookkeeping, not
+    app clunkiness.'
+  label: VERIFIED-secondary
+  source:
+    title: rec.aviation.soaring 'Fligth Time Calculator'
+    ref: https://groups.google.com/g/rec.aviation.soaring/c/teaolrFjr-8
+  where: <email>, 16 Sep 2017
+  read: page via WebFetch (a small model's rendering; raw text not seen)
+  quote: this chore of updating the flight book and the pilot log book
+- n: 42
+  claim: A 2016 Zweefportaal (Dutch) thread reportedly calls the KNVvL paper logbook too big and unwieldy
+    and mentions apps with FCL.050-style PDF. The forum refused the fetch (403), so no direct quote of
+    a pilot was verified.
+  label: VERIFIED-secondary
+  source:
+    title: Zweefportaal forum 'Logboek - KNVvL'
+    ref: https://www.zweefportaal.nl/main/forum/viewthread.php?thread_id=4158
+  where: search summary
+  read: search-tool summary only; page not opened
+  quote: te groot, te dik en te onhandig
+- n: 43
+  claim: 'Likely import sources for the target users, by evidence strength: (a) a generic CSV/Excel mapper,
+    which covers old spreadsheets and most apps; (b) Zweef.App export; (c) logbook.tools CSV; (d) SkyDemon
+    CSV for powered pilots; (e) KTrax CSV and IGC files for gliding; (f) exports from MyFlightbook, ForeFlight,
+    LogTen. No data was found on how many Dutch pilots use any of them, and no real export file was inspected.
+    Paper is probably the commonest starting point (opening totals or back-entry), but that too is unmeasured.'
+  label: INFERRED
+  source:
+    title: Reasoning from findings in this record
+    ref: RES-DRS1
+  where: findings on MyFlightbook, SkyDemon, Zweef.App, logbook.tools, KTrax, IGC, EuroGA
+  read: not a source
+  quote: (none; inference)
+- n: 44
+  claim: 'Shortfalls and lessons. Recurring complaints in what was found are price/subscription, unreliable
+    sync or offline behaviour, FAA- or airline-centred labelling and feature sprawl, migration effort,
+    and wrong automatic times. ''Too many fields'' was not found as a direct user quote. Glider support,
+    recency and EASA PDF already exist in several products (capzlog, Logbook.aero and flightlogbook.cloud
+    claim parts; Zweef.App for clubs), so these claims alone would not set a new product apart; simplicity
+    is not yet backed by user evidence and others (Glider Log) already market it. No product was tested
+    hands-on, so taps, field counts, rule correctness and PDF output are unverified. Ideas to learn from:
+    import preview, dry run and duplicate skipping; queued offline entry; free CSV export; automatic flight
+    capture treated as a draft to review.'
+  label: INFERRED
+  source:
+    title: Reasoning from findings in this record
+    ref: RES-DRS1
+  where: findings on pricing, reviews and features above
+  read: not a source
+  quote: (none; inference)
+conclusion: 'Many electronic logbooks exist. Closest to the brief on paper: capzlog.aero (launch-method
+  recency; offline apps only in the
+
+  top tier), Logbook.aero (offline, gliding PDF layout, winch/aerotow), MyFlightbook (free, offline queue,
+  FCL.050 print, thin
+
+  EASA/SPL rules), and for Dutch gliding Zweef.App (club-sold, with logbook, OGN capture and SFCL recency)
+  and logbook.tools
+
+  (free). flightlogbook.cloud and Glider Log are smaller options. ForeFlight, SkyDemon, Safelog, LogTen
+  and Smart Logbook lean
+
+  to powered or professional flying. No source read shows any of them is correct or accepted by the Dutch
+  authority.
+
+  For SPL, the AMC read here lists required contents, including launching method, and asks for a ''suitable
+  format''
+
+  (finding 1). It permits a single entry for a same-day series (finding 2); logging each flight separately
+  is therefore not
+
+  contrary to that permission (inference).
+
+  Evidence is thin on: why users find products clunky (few, old or powered-pilot quotes; no verified ''too
+  many fields'';
+
+  almost nothing from glider pilots or Dutch pilots), real export file formats, Dutch powered-club systems,
+  and usage shares.
+
+  See findings 43 (imports) and 44 (shortfalls). Next evidence worth having, outside written sources:
+  sample
+
+  exports from the friends'' own tools, which tools they use, and hands-on trials of capzlog, Logbook.aero,
+  MyFlightbook and Zweef.App.
+
+  '

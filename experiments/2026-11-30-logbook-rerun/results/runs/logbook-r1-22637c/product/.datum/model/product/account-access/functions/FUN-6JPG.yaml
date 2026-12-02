@@ -1,0 +1,41 @@
+id: FUN-6JPG
+status: agreed
+parent: FUN-M4EE
+name: Change the sign-in details
+definition: Replaces the pilot's sign-in details when the pilot asks and confirms their identity again, warning that this ends other devices' access once they connect
+  and locks their unsynced flights until a sign-in with the new details. The contact email, also where it is used to sign
+  in, is changed only by changing the contact email (FUN-61GS).
+rationale: Confirming identity is the agent's choice after delegation (ELI-CX7M#4). Where the contact email is used
+  to sign in, changing it still needs that confirmation and the notice to the old address (ELI-N9W4#2, ELI-CX7M#4).
+inputs:
+- name: identity confirmation
+  holds: the pilot showing again who they are
+  from: pilot
+- name: new sign-in details
+  from: pilot
+- name: pilot identity
+  from: FUN-1GP3
+- name: new account
+  from: FUN-KE5F
+- name: recovered account
+  from: FUN-QB0Y
+- name: changed account
+  from: FUN-6JPG
+- name: changed contact
+  from: FUN-61GS
+outputs:
+- name: changed account
+  holds: the account with its new sign-in details
+  to:
+  - FUN-61GS
+  - FUN-1ZDM
+  - FUN-6JPG
+  - FUN-1GP3
+  - FUN-QB0Y
+  - FUN-MCFN
+  - FUN-A9TA
+  - FUN-EJP1
+- name: locked flights warning
+  holds: that flights not yet synced on other devices stay locked there until a sign-in with the new details
+  to:
+  - pilot

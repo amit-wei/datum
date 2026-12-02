@@ -1,0 +1,7 @@
+id: LOS-52M4
+status: agreed
+statement: A pilot's private data is exposed.
+to:
+- user
+from:
+- ELI-GFFG#7

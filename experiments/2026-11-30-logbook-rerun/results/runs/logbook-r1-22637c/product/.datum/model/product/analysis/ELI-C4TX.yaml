@@ -1,0 +1,54 @@
+id: ELI-C4TX
+date: 2026-12-01
+entries:
+- n: 1
+  question: 'May the model checker''s package be downloaded? [Delegated to the agent where the answer
+    says so. Agent''s choice, not the builder''s words: Request access to the Python package hosts only.]'
+  answer: No preference, you decide.
+- n: 2
+  question: 'Is CSV import as described right, and are app-specific imports left out? [Delegated to the
+    agent where the answer says so. Agent''s choice, not the builder''s words: App-specific imports stay
+    out of the first version.]'
+  answer: 'CSV with column matching, with a preview, unreadable rows flagged and totals to compare before
+    saving, is fine. On leaving app-specific imports out: no preference, you decide.'
+  need: true
+- n: 3
+  question: 'Do the agent''s earlier choices stand (browser editing, others changing a logbook, cost,
+    glider notice, glider PDF layout, rating dates, extra questions to the authority)? [Delegated to the
+    agent where the answer says so. Agent''s choice, not the builder''s words: They stand as recorded
+    in ELI-GFFG.]'
+  answer: No preference, you decide. I'll send the message.
+- n: 4
+  question: 'Is the agreed picture right? [Delegated to the agent where the answer says so. Agent''s choice,
+    not the builder''s words: The other points of the picture as said back are kept.]'
+  answer: 'The summary I agreed to before still stands: a simple primary logbook, the first version of
+    my business. The worst thing it could do is make them crash one way or another, and a pilot flying
+    when not permitted to stays on the never list. A refused logbook is also a harm to prevent, though
+    acceptance can''t be guaranteed. On the points you added beyond that: no preference, you decide.'
+  need: true
+  loss: true
+- n: 5
+  question: 'How is it used, and are there accessibility needs? [Delegated to the agent where the answer
+    says so. Agent''s choice, not the builder''s words: Design for quick use on a phone at an airfield,
+    readable in bright sunlight and usable between flights.]'
+  answer: 'No special accessibility needs that I know of. We should care about simplicity and functionality,
+    without unnecessary features. On bright sunlight and use between flights: no preference, you decide.'
+  constraint: true
+- n: 6
+  question: 'Are there other legal or licensing limits, beyond aviation rules? [Delegated to the agent
+    where the answer says so. Agent''s choice, not the builder''s words: EU data protection law is taken
+    to apply, to be researched before detailed requirements. No other contract, club or licensing limit
+    is known.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 7
+  question: 'How do pilots get the app and updates, and who maintains it? [Delegated to the agent where
+    the answer says so. Agent''s choice, not the builder''s words: Store app or web app is left to design.
+    Nothing else added.]'
+  answer: 'They use both iPhone and Android, and they can log with no signal, with entries saved on the
+    phone and copied off later. I maintain it, an update must never damage existing records, and pilots
+    can set it up themselves without my help. On store app or web app: not now. On anything else here:
+    no preference, you decide.'
+  need: true
+  constraint: true
+  loss: true

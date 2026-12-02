@@ -1,0 +1,21 @@
+id: SCN-JKTJ
+status: agreed
+name: Look up past flights and recorded details
+kind: main
+trigger: The pilot wants to look something up in their logbook.
+steps:
+- n: 1
+  by: user
+  what: Browses or searches past flights, or asks to see their details, licences, ratings, expiry dates
+    and starting totals.
+- n: 2
+  by: product
+  what: Shows the past flights found.
+- n: 3
+  by: product
+  what: Shows the recorded details, licences, ratings, expiry dates and starting totals, with earlier
+    starting totals.
+outcome: The pilot has found what they were looking for, or sees that it is not recorded.
+needs:
+- ELI-3PPE#3
+- ELI-3PPE#8

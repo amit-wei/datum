@@ -1,0 +1,25 @@
+id: FUN-RMRG
+status: agreed
+name: Record starting totals
+definition: Records the pilot's earlier experience as totals up to a stated date.
+serves:
+- SCN-361F#6
+inputs:
+- name: starting totals
+  holds: totals and the date they run up to
+  from: pilot
+outputs:
+- name: recorded starting totals
+  holds: totals and their as-of date
+  to:
+  - FUN-8SRQ
+  - FUN-P1XS
+  - FUN-JF2Q
+  - FUN-VAQK
+  - FUN-S0M6
+  - FUN-15EX
+  - FUN-70CR
+  - FUN-7P67
+  - FUN-Y53B
+  - FUN-P2GE
+  - FUN-RS1E

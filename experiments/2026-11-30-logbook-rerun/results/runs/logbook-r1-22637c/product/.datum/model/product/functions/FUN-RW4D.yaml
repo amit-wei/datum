@@ -1,0 +1,18 @@
+id: FUN-RW4D
+status: agreed
+name: Sign the pilot out
+definition: Ends the pilot's access on one device, after warning of anything not yet copied off it.
+serves:
+- SCN-3ER0#2
+- SCN-3ER0#4
+inputs:
+- name: sign-out request
+  holds: and whether to go on after a warning
+  from: pilot
+- name: sync status
+  from: FUN-Y53B
+outputs:
+- name: unsynced warning
+  holds: what has not been copied off this device
+  to:
+  - pilot

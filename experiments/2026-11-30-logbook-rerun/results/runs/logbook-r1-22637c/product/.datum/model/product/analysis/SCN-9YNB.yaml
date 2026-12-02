@@ -1,0 +1,20 @@
+id: SCN-9YNB
+status: agreed
+name: Change sign-in details
+kind: variation
+trigger: The pilot wants different sign-in details, for example after losing a phone.
+steps:
+- n: 1
+  by: user
+  what: Confirms their identity again and gives the new sign-in details.
+- n: 2
+  by: product
+  what: Warns that flights not yet synced on other devices stay locked there until someone signs in with
+    the new details, changes the details, and ends other devices' access once they connect.
+outcome: Only the new sign-in details work; other devices lose access when they connect, keeping unsynced
+  flights locked until a sign-in with the new details syncs them.
+needs:
+- ELI-3PPE#4
+- ELI-3PPE#8
+- ELI-SKYK#2
+- ELI-AHKZ#4

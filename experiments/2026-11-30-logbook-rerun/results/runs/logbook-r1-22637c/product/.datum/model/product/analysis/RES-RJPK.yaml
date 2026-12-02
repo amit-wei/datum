@@ -1,0 +1,658 @@
+id: RES-RJPK
+date: 2026-12-01
+question: For holders of LAPL(A), PPL(A) (SEP and TMG) and SPL flying in the Netherlands (no microlights,
+  no unlicensed students), what do the rules in force say about (a) per-flight logbook contents, (b) an
+  electronic logbook as primary record, including the Dutch position and carried-over totals, and (c)
+  every recency, revalidation and expiry rule?
+scope: 'Left out: commercial/ATPL, helicopters, balloons, IR/BIR, app design. The brief''s "SFCL.215 TMG"
+  does not match the text: SFCL.215 is sailplane cloud flying; TMG privileges are SFCL.150, TMG recency
+  SFCL.160(b) and (e)(2). Instructor and examiner validity is only listed (finding 40). RES-DRS1 (market
+  survey) says it left out national acceptance and recency; its findings 1-2 agree with finding 4 here.'
+sources_and_limits: "A = EASA Easy Access Rules for Aircrew, XML export, \"Revision from October 2026\"\
+  \ (published 16.10.2026,\n    files replaced 24.11.2026). Text extracted locally and read.\nS = EASA\
+  \ Easy Access Rules for Sailplanes, XML export (pub-time 2022-06-20). The PDF served by EASA is marked\n\
+  \    \"Published November 2022\"; the web page calls the book \"Revision from September 2020\". Part-SFCL\
+  \ points\n    read carry Regulation (EU) 2020/358 or ED Decision 2020/004/R.\nBoth are EASA consolidations\
+  \ that EASA says are not official publications. The Official Journal / EUR-Lex text\nwas NOT read: WebFetch\
+  \ got empty pages; curl to eur-lex.europa.eu, publications.europa.eu and\nwww.easa.europa.eu was refused\
+  \ (\"user denied\") and not retried. EASA files came through WebFetch.\nNOT CONFIRMED: that nothing\
+  \ amended Part-SFCL or its AMC after the 2022 export. Searches showed no later EU\namendment, and the\
+  \ part of EASA's sailplane regulations page returned showed 2020/358; that is not proof.\nwetten.overheid.nl\
+  \ answered WebFetch with a failed security check (two tries). The Regeling logboeken was read\nfrom\
+  \ the government's open-data repository through WebFetch, whose small model returned fragments; so those\n\
+  quotes are labelled VERIFIED-secondary. The same applies to ILT web pages. The ILT newsletter 2026-1\
+  \ and\nexaminer FAQ PDFs were extracted locally. Failed: ILT form ILT.554.02 (HTTP 404; its content\
+  \ is known only from\na search summary and is not used), ILT newsletter 2025-1 (404 at the URL tried).\
+  \ No Kiwa pilot-logbook\nstatement was found; the ILT FAQ says licence administration moved from KIWA\
+  \ register to the ILT.\nWet luchtvaart art. 2.10 text was not read.\n"
+sources:
+  A: &id001
+    title: EASA Easy Access Rules for Aircrew (Reg. (EU) 1178/2011), XML, Revision from October 2026
+    ref: https://www.easa.europa.eu/en/downloads/136679/en
+  S: &id002
+    title: EASA Easy Access Rules for Sailplanes (Reg. (EU) 2018/1976), XML 2022-06-20
+    ref: https://www.easa.europa.eu/en/downloads/136684/en
+  NL: &id003
+    title: Regeling logboeken, BWBR0010751, version in force from 2014-03-15 (open-ended)
+    ref: https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0010751/2014-03-15_0/xml/BWBR0010751_2014-03-15_0.xml
+  ILTQA: &id004
+    title: ILT, Vragen en antwoorden voor piloten (no page date shown)
+    ref: https://www.ilent.nl/onderwerpen/luchtvaart/brevetten-en-certificaten/piloten/piloot-worden-en-blijven/vragen-en-antwoorden-voor-piloten
+  ILTREV: &id005
+    title: ILT, Bevoegdverklaring verlengen voor piloten van vliegtuigen (no page date shown)
+    ref: https://www.ilent.nl/onderwerpen/luchtvaart/brevetten-en-certificaten/piloten/vliegtuigpiloten/verlenging-rating
+findings:
+- n: 1
+  claim: 'Part-FCL (LAPL, PPL): the binding rule is only a reliable record in the form and manner set
+    by the competent authority. SPL has the same rule in SFCL.050.'
+  label: VERIFIED
+  source: *id001
+  where: FCL.050; SFCL.050 in source S
+  read: the section
+  quote: The pilot shall keep a reliable record of the details of all flights flown in a form and manner
+    established by the competent authority.
+- n: 2
+  claim: 'Aeroplane/TMG (Part-FCL) minimum: pilot name and address; per flight PIC name, date, place and
+    time of departure and arrival, type (make, model, variant) and registration, SE or ME, total time,
+    accumulated time; pilot function (PIC incl. solo, SPIC, PICUS; co-pilot, cruise relief; dual; FI or
+    FE); operational conditions (night, IFR). FSTD sessions have their own fields.'
+  label: VERIFIED
+  source: *id001
+  where: AMC1 FCL.050 (a), ED Decision 2025/002/R
+  read: the section
+  quote: (iv) type, including make, model and variant, and registration of the aircraft;
+- n: 3
+  claim: 'For aeroplanes the AMC prescribes a layout (ED Decision 2025/022/R), which may be electronic.
+    Columns: 1 date; 2 departure place, time; 3 arrival place, time; 4 aircraft make/model/variant, registration;
+    5 single-pilot SE, ME, and multi-pilot time; 6 total time of flight; 7 name(s) PIC; 8 landings day,
+    night; 9 night, IFR; 10 PIC, co-pilot, dual, instructor; 11 FSTD date, type, session time; 12 remarks
+    and endorsements. Header: holder''s name, licence number, address. Page foot: total this page, from
+    previous pages, total time, "I certify that the entries in this log are true", pilot''s signature.
+    Times in UTC; PIC name or SELF; each completed page''s accumulated hours certified by the pilot in
+    remarks. There is no take-off column and no separate solo or PICUS/SPIC column (SPIC and PICUS go
+    under PIC, countersigned).'
+  label: VERIFIED
+  source: *id001
+  where: AMC1 FCL.050 (c)(2) and 'Pilot logbook' format and instructions (i), (j)
+  read: the section; table read as flattened text, so check layout against the PDF
+  quote: for other types of flights in aeroplanes, helicopters and powered-lift aircraft, the pilot should
+    record the details of the flights flown in the following logbook format, which may be kept in electronic
+    format.
+- n: 4
+  claim: 'Sailplane (SPL) minimum: pilot name and address; per flight PIC name, date, place and time of
+    departure and arrival, type/model and registration, total time, launching method, accumulated time,
+    pilot function (PIC incl. solo, dual, FI(S), FE(S)) and operational conditions (e.g. night, aerobatic,
+    cloud flying). No column layout is prescribed by EASA; no landings field is listed. SPL-held TMG flights
+    fall under Part-SFCL''s use of "sailplanes" (GM1 SFCL.001), which includes TMGs unless stated otherwise.'
+  label: VERIFIED
+  source: *id002
+  where: AMC1 SFCL.050 (a), (c); GM1 SFCL.001
+  read: the section
+  quote: A suitable format should be used that contains the relevant items mentioned in (a) and additional
+    information specific to the type of operation.
+- n: 5
+  claim: 'Flight time differs: aeroplanes, TMGs and self-launch sailplanes count from first movement to
+    take off until final rest; other sailplanes from the start of the take-off ground run until final
+    rest.'
+  label: VERIFIED
+  source: *id002
+  where: Reg. 2018/1976 Annex I definitions, 'flight time' (a), (b); FCL.010 in source A for aeroplanes
+    and TMG
+  read: the section
+  quote: for sailplanes, the total time from the moment the sailplane commences the ground run in the
+    process of taking off until the moment the sailplane finally comes to a rest at the end of flight
+- n: 6
+  claim: 'Part-FCL logging rules: licence holder logs as PIC all time as PIC; instructor logs as PIC all
+    time acting as instructor (and also in the instructor column); examiner in a pilot seat likewise.
+    Solo, SPIC, time under supervision, and passed skill tests / proficiency checks may be PIC, with SPIC,
+    supervised time and tests/checks countersigned. Instruction time may be logged as a summary certified
+    by the instructor.'
+  label: VERIFIED
+  source: *id001
+  where: AMC1 FCL.050 (b)(1), (b)(4); instructions (h), (i)(8)
+  read: the section
+  quote: provided that such SPIC time, flight time under supervision and tests, checks  and assessments
+    are countersigned by the instructor or examiner, as applicable
+- n: 7
+  claim: 'SPL logging rules: PIC as above; supervised solo may be PIC only if the entry is signed by the
+    supervising instructor; passed skill tests and proficiency checks may be PIC; FI(S) and FE(S) log
+    as PIC when instructing or examining.'
+  label: VERIFIED
+  source: *id002
+  where: AMC1 SFCL.050 (b)(1)(i)-(iv), (b)(2)
+  read: the section
+  quote: provided that, in the case of supervised solo flight time, the logbook entry is signed by the
+    supervising instructor.
+- n: 8
+  claim: 'Aeroplane remarks column "should always" carry: instrument time in training; details of all
+    skill tests and proficiency checks; PIC name and signature for SPIC/PICUS; instructor name and signature
+    for a flight that is part of an SEP/TMG class rating revalidation, or of flying done by a LAPL holder
+    to meet recency.'
+  label: VERIFIED
+  source: *id001
+  where: AMC1 FCL.050 instructions (i)(10)
+  read: the section
+  quote: 'name and signature of the instructor if the flight is part of any of the following: an SEP aeroplane
+    or TMG class rating or single-engine helicopter type rating revalidation; flying activity that is
+    performed by an LAPL holder to comply with recency requirements;'
+- n: 9
+  claim: 'Binding sailplane sign-offs: dual, supervised and training flights counted under SFCL.160(a)(1)/(b)(1)
+    signed by the responsible FI(S); proficiency checks by the FE(S) (SFCL.160(d)); passenger training
+    flight by that instructor (SFCL.115(d)); launch-method training by head of training or instructor
+    (SFCL.155(b)); TMG or sailplane extension training by head of training (SFCL.150(f)); also SFCL.200(f),
+    205(e), 215(d) for aerobatic, towing and cloud training. Note: (b)(1)(iii) allows "an instructor"
+    for the TMG training flight, while (d) names the FI(S) as signer.'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.160(d)
+  read: the section
+  quote: shall be entered in the logbook of the pilot and signed by the responsible FI(S) in the case
+    of paragraphs (a)(1) and (b)(1), and by the responsible FE(S) in the case of paragraphs (a)(2) and
+    (b)(2).
+- n: 10
+  claim: 'Binding LAPL sign-offs: dual and supervised flights, refresher training and proficiency check
+    entered in the logbook or equivalent and signed by instructor or examiner. Variant differences training
+    is also signed (FCL.135.A(b), FCL.710(e)).'
+  label: VERIFIED
+  source: *id001
+  where: FCL.140.A(d), Reg. (EU) 2024/2076
+  read: the section
+  quote: shall be entered in the pilot’s logbook or equivalent record and shall be signed by the instructor
+    or examiner, as applicable.
+- n: 11
+  claim: 'Combining flights is permissive only. Part-FCL: same day, back to the same place, gaps of 30
+    minutes or less. SPL: same day, back to the same place, no interval limit. One entry per flight stays
+    within both.'
+  label: VERIFIED
+  source: *id001
+  where: AMC1 FCL.050 (b)(1)(vi) and instruction (f); AMC1 SFCL.050 (b)(1)(v) in source S
+  read: the section
+  quote: the interval between successive flights does not exceed 30 minutes, such series of flights may
+    be recorded as a single entry
+- n: 12
+  claim: 'EASA AMC for Part-FCL: electronic records are made and kept so they are readily available to
+    an authority, hold all items of (a), are certified by the pilot, and are in a format the authority
+    accepts. Paper: ink or indelible pencil. Entries as soon as practicable. No certification or approval
+    of software is mentioned in the passages read. AMC1 SFCL.050 says nothing about the medium.'
+  label: VERIFIED
+  source: *id001
+  where: AMC1 FCL.050 instructions (e)
+  read: the section
+  quote: in case of electronic records, they should be made and kept in a way to be readily available
+    at the request of a competent authority, and contain all relevant items that are mentioned in (a),
+    certified by the pilot, and in a format acceptable by the competent authority.
+- n: 13
+  claim: 'Dutch national rule, paragraph 1: holders of RPL, PPL, CPL or ATPL keep a logbook following
+    the model EASA set in the AMC to FCL.050 (the paragraph also refers to an annex 1 model). LAPL is
+    NOT named in paragraph 1. The wording is awkward and was seen only as extracted fragments.'
+  label: VERIFIED-secondary
+  source: *id003
+  where: Artikel 1 lid 1
+  read: article, as fragments returned by WebFetch
+  quote: De houder van een RPL, respectievelijk een PPL, CPL of ATPL houdt de gegevens van door hem uitgevoerde
+    vluchten bij in
+- n: 14
+  claim: 'Dutch rule, paragraph 2: by derogation, a licence holder flying category G (gliders) keeps a
+    logbook whose model equals the model in Annex 2. The Annex 2 headings returned are: year; flight number,
+    date; glider registration, type; launch method (sub-columns L, S, M); terrain; launch time; flight
+    duration (h, m); remarks and met notes; a column read as "Nummer gezagvoerder" under "Paraaf" (initials);
+    carried-forward lines. It lacks several AMC1 SFCL.050 items (e.g. arrival place and time, pilot function).
+    The regulation predates Part-SFCL''s 2020 text. How it applies to an SPL holder today is NOT resolved.'
+  label: VERIFIED-secondary
+  source: *id003
+  where: Artikel 1 lid 2; Bijlage 2
+  read: article and annex headings, as returned by WebFetch; annex layout not seen
+  quote: waarvan het model gelijk is aan het in bijlage 2 bij deze regeling opgenomen model.
+- n: 15
+  claim: 'Dutch rule, paragraph 4: the holder may have the data kept in an automated logbook, provided
+    the holder agrees with "the airline" that the logbook is made available on the holder''s request.
+    Read literally, the proviso does not fit a private pilot''s own app.'
+  label: VERIFIED-secondary
+  source: *id003
+  where: Artikel 1 lid 4
+  read: article, as fragments returned by WebFetch
+  quote: De houder kan de gegevens in een geautomatiseerd logboek doen bijhouden, mits de houder met de
+    luchtvaartmaatschappij
+- n: 16
+  claim: The 2014 amendment's explanatory note says article 1 was changed so automated logbooks are fully
+    accepted, and that for European licences the regulation refers to EASA's material.
+  label: VERIFIED-secondary
+  source:
+    title: Staatscourant 2014, 6751, art. IX and toelichting
+    ref: https://zoek.officielebekendmakingen.nl/stcrt-2014-6751.html
+  where: Artikel IX; Toelichting
+  read: the passages, as quoted by WebFetch
+  quote: Daarnaast is artikel 1 zodanig aangepast dat geautomatiseerde logboeken volledig geaccepteerd
+    worden.
+- n: 17
+  claim: 'Dutch rule, article 2: logbooks "as in article 1, paragraphs 1 and 4" are filled in per EASA''s
+    AMC FCL.050 instructions. Paragraph 2 (gliders) is not named.'
+  label: VERIFIED-secondary
+  source: *id003
+  where: Artikel 2
+  read: article, as fragments returned by WebFetch
+  quote: Een logboek als bedoeld in artikel 1, eerste en vierde lid wordt ingevuld overeenkomstig de instructies
+- n: 18
+  claim: 'ILT, when asked to send a digital logbook: it must at least meet the AMC1 FCL.050 format, be
+    delivered as a file (PDF export is usual), be complete and legible, show the name, keep flights in
+    order, show totals (PIC, instruction, instrument time, approaches, where relevant) and show instructor
+    sign-offs where applicable. This concerns submissions with applications; it names the aeroplane format
+    only.'
+  label: VERIFIED-secondary
+  source: *id004
+  where: Hoe stuur ik mijn digitale logboek mee als de luchtvaartautoriteit hierom vraagt?
+  read: that Q&A, sentence quotes returned by WebFetch
+  quote: Het digitale logboek moet minimaal voldoen aan het format zoals opgenomen in AMC1 FCL.050 Recording
+    of flight time.
+- n: 19
+  claim: 'ILT, copies of a logbook: use the AMC1 FCL.050 format, sign every page before copying, and the
+    ILT may ask to inspect the whole logbook. The ILT revalidation page asks for all relevant flights
+    plus the total overviews, with a signature on all full pages before copying. Neither passage says
+    whether a PDF of a digital logbook must be ink-signed per page.'
+  label: VERIFIED-secondary
+  source: *id005
+  where: attachments, logbook copies; also ILTQA logbook-copy Q&A
+  read: the passages, as quoted by WebFetch
+  quote: Zet uw handtekening op alle volle pagina's van uw logboek voordat u deze kopieert.
+- n: 20
+  claim: 'ILT gliding newsletter 2023-2 mentions digital logbook/recency tools without ruling on acceptance.
+    It reports inspection findings: training flights too old, not signed by the instructor who flew them,
+    or not shown as training flights (it says not to use terms like "veldcheck" or "checkvlucht"). With
+    a digital system it must be clear who that instructor was, and only the instructor may mark a flight
+    as a training flight.'
+  label: VERIFIED-secondary
+  source:
+    title: ILT Nieuwsbrief Zweefvliegen 2023-2 (10-08-2023)
+    ref: https://www.ilent.nl/documenten/luchtvaart/general-aviation/nieuwsbrieven/nieuwsbrief-zweefvliegen-2023-2
+  where: SFCL.160 recency
+  read: 'WebFetch rendering: one quote plus paraphrase'
+  quote: Om het monitoren van recency te vereenvoudigen zijn diverse digitale oplossingen beschikbaar.
+- n: 21
+  claim: 'Presentation: pilots (Part-FCL) must show the flight time record without undue delay on request.
+    SPL holders must also CARRY enough logbook data to show compliance; the AMC allows the full logbook
+    or excerpts or copies, paper or electronic.'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.045(a)(4), (c), (d) and AMC1 SFCL.045(a)(4); FCL.045(c) in source A
+  read: the section
+  quote: an SPL holder should carry either the full logbook or at least excerpts or copies (in paper or
+    electronic format)
+- n: 22
+  claim: 'Not found: any rule in FCL.050, SFCL.050, their AMC, or the Regeling logboeken articles as returned,
+    setting a retention period, requiring certification of an e-logbook product, or prescribing how totals
+    move from paper to electronic. The aeroplane format has a "total from previous pages" line and page
+    certification, and both AMCs require accumulated total time. This is an absence in the passages read,
+    not proof that none exists (Wet luchtvaart not read).'
+  label: INFERRED
+  source: *id001
+  where: AMC1 FCL.050 format and (j)
+  read: the sections named
+  quote: TOTAL FROM PREVIOUS PAGES
+- n: 23
+  claim: 'LAPL(A) recency: in the last 2 years, as pilot of aeroplanes or TMGs, EITHER at least 12 h as
+    PIC or dual or solo under an instructor''s supervision, including 12 take-offs and landings and refresher
+    training of at least 1 h total flight time with and to the satisfaction of an instructor; OR a LAPL(A)
+    proficiency check. Holders of SEP(land) and SEP(sea) may combine, with at least 1 h and 6 of the 12
+    take-offs and landings in each. No month-end extension is written. Refresher content: AMC1 FCL.140.A(a)(1)(ii).
+    Pooling of SEP and TMG follows from "aeroplanes or TMGs" (INFERRED part).'
+  label: VERIFIED
+  source: *id001
+  where: FCL.140.A(a), (b), Reg. (EU) 2024/2076 (applicable 14.8.2024)
+  read: the section
+  quote: 'Holders of a LAPL(A) shall exercise the privileges of their licence only if in the last 2 years
+    they have met any of the following conditions as pilots of aeroplanes or TMGs:'
+- n: 24
+  claim: 'LAPL(A) passengers: 10 h PIC on aeroplanes or TMG after licence issue, unless previously held
+    ATPL(A), MPL(A), CPL(A) or PPL(A) (AMC limits the MPL case). At most 3 passengers; SEP(land), SEP(sea)
+    or TMG up to 2000 kg MTOM. Privileges are limited to the skill-test class unless extended (FCL.135.A(a)).'
+  label: VERIFIED
+  source: *id001
+  where: FCL.105.A; FCL.135.A(a)
+  read: the section
+  quote: Holders of a LAPL(A) shall carry passengers only if they have completed 10 hours of flight time
+    as PIC on aeroplanes or TMG after the issuance of the licence.
+- n: 25
+  claim: 'Aeroplane passengers (LAPL and PPL): within the preceding 90 days at least 3 take-offs, approaches
+    and landings as pilot flying in the same type or class (or FFS). SEP(land), SEP(sea) and TMG are separate
+    classes; no cross-class credit was found. As PIC at night with passengers: at least 1 of take-off/approach/landing
+    at night in the same type or class in 90 days, or hold an IR. An instructor or examiner flown with
+    to regain the 3 is not a passenger (AMC1); GM1 says no passengers on board when flying under instructor
+    supervision for this. "Pilot flying" and approaches are not columns of the standard logbook (instruction
+    (i)(6) counts "landings as pilot flying").'
+  label: VERIFIED
+  source: *id001
+  where: FCL.060(b)(1)-(2), Reg. (EU) 2025/134 (version applicable 18.2.2026); AMC1 and GM1 FCL.060(b)(1)
+  read: the section
+  quote: in the preceding 90 days, at least 3 takeoffs, approaches and landings as a pilot flying in an
+    aircraft of the same type or class or an FFS representing that type or class.
+- n: 26
+  claim: 'SEP and TMG class ratings (PPL(A)) are valid 2 years. Revalidate by EITHER a proficiency check
+    with an examiner within the 3 months before expiry, OR within the 12 months before expiry: 12 h in
+    the relevant class including 6 h PIC, 12 take-offs and 12 landings, and refresher training of at least
+    1 h total flight time with and to the satisfaction of an FI or CRI. The refresher is waived if a class/type
+    rating proficiency check, skill test, EBT assessment or assessment of competence was passed in any
+    aeroplane class or type. Revalidation is an administrative act: meeting the flying numbers alone does
+    not extend the date; the licence must be endorsed (FCL.015(b), FCL.945, ARA.FCL.215(c)) (that consequence
+    is INFERRED).'
+  label: VERIFIED
+  source: *id001
+  where: FCL.740(a)(1); FCL.740.A(b)(1), Reg. (EU) 2024/2076; AMC1 FCL.740.A(b)(1)(ii)(C)
+  read: the section
+  quote: 'within the 12 months preceding the expiry date of the rating, complete 12 hours of flight time
+    in the relevant class, including the following:'
+- n: 27
+  claim: Holders of both SEP(land) and TMG ratings may meet (b)(1) in either class or a combination, revalidating
+    both. SEP(land)+SEP(sea) may combine for the experience route with at least 1 h of the PIC time and
+    6 take-offs and 6 landings in each. How two ratings with different expiry dates share one 12-month
+    window is not stated.
+  label: VERIFIED
+  source: *id001
+  where: FCL.740.A(b)(2), (b)(4)
+  read: the section
+  quote: they may complete the requirements of point (1) in either class or a combination of those classes,
+    and achieve revalidation of both ratings.
+- n: 28
+  claim: 'Early revalidation by proficiency check starts the new period at the check date. On revalidation
+    or renewal validity is extended to the end of the month (ARA.FCL.215(a),(b)). Authorities may allow
+    up to 8 weeks of privileges pending endorsement (ARA.FCL.215(d)). A failed section of a check before
+    expiry stops privileges until passed (FCL.740.A(c)). Expired rating: renewal needs assessment, any
+    refresher training judged necessary, then a proficiency check (FCL.740(b)); not achievable from flight
+    entries.'
+  label: VERIFIED
+  source: *id001
+  where: FCL.740(a)-(b); ARA.FCL.215; FCL.740.A(c)
+  read: the section
+  quote: When revalidating a rating, an instructor or an examiner certificate, the competent authority,
+    or an examiner specifically authorised by the competent authority, shall extend the validity period
+    of the rating or certificate until the end of the relevant month.
+- n: 29
+  claim: 'ILT examiner FAQ: for an hours-based SEP/TMG revalidation within the last 12 months of validity,
+    the new expiry is the old date plus 24 months. ILT''s web page also says a suitably authorised instructor
+    or examiner can write the new date on the licence; otherwise the pilot applies, with logbook copies
+    and a medical copy. The web page''s list as returned named only 12 h and 6 h PIC; FCL.740.A also requires
+    take-offs, landings and refresher training.'
+  label: VERIFIED
+  source:
+    title: ILT FAQ Examiners certified by CAA-NL, June 2025
+    ref: https://www.ilent.nl/site/binaries/site-content/collections/documents/luchtvaart/examinatoren-luchtvaart/publicaties/faq-examiners-caa-nl/FAQ+Examiners+ILT+June+2025.pdf
+  where: 'FAQ 83 (web-page statements: source ILTREV, seen only through WebFetch)'
+  read: the section, text extracted from the PDF
+  quote: When revalidating within the last 12 months of the validity period, the old date plus 24
+- n: 30
+  claim: PPL holders can exercise LAPL privileges but cannot keep a class rating valid by LAPL recency.
+    With only a LAPL medical, a PPL holder may fly SEP/TMG under LAPL conditions while the class rating
+    is valid, and must revalidate it under FCL.740.A (GM).
+  label: VERIFIED
+  source: *id001
+  where: GM1 FCL.205.A(a), ED Decision 2025/002/R
+  read: the section
+  quote: It does however not mean that the holder of a PPL, CPL or ATPL can keep the relevant class or
+    type ratings valid through complying with the LAPL recency requirements.
+- n: 31
+  claim: Hours in Annex I or Article 2(8)(a)/(c) aeroplanes and TMGs count in full toward the FLIGHT TIME
+    requirements of FCL.140.A(a)(1) and FCL.740.A(b)(1)(ii) if same category and class, and for training
+    flights the aircraft is authorised under ORA.ATO.135 or DTO.GEN.240. Whether their take-offs and landings
+    count is not said. The sailplane counterpart is AMC1 SFCL.160 ("hourly requirements").
+  label: VERIFIED
+  source: *id001
+  where: FCL.035(a)(4); AMC1 SFCL.160 in source S
+  read: the section
+  quote: shall be credited in full towards fulfilling the flight time requirements of point FCL.140.A(a)(1)
+    and point FCL.740.A(b)(1)(ii) of this Annex
+- n: 32
+  claim: 'SPL, sailplanes excluding TMG: in the 24 months before the planned flight EITHER at least 5
+    h on sailplanes (the term includes TMGs, GM1 SFCL.001) as PIC or dual or solo under FI(S) supervision,
+    including on non-TMG sailplanes at least 15 launches and 2 training flights with an FI(S); OR a proficiency
+    check with an FE(S) on a non-TMG sailplane. That TMG hours may count to the 5 h is a reading of text
+    plus GM (INFERRED).'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.160(a)
+  read: the section
+  quote: 'completed, on sailplanes, at least five hours of flight time as PIC or flying dual or solo under
+    the supervision of an FI(S), including, on sailplanes, excluding TMGs, at least: (i) 15 launches;
+    and (ii) two training flights with an FI(S)'
+- n: 33
+  claim: For the two training flights only (AMC to (a)(1)(ii)), the 24 months count from the last day
+    of the month of the flight. Nothing read applies this to hours, launches, TMG recency or the proficiency
+    check. An instructor not satisfied should not sign.
+  label: VERIFIED
+  source: *id002
+  where: AMC1 SFCL.160(a)(1)(ii) (c), (d)
+  read: the section
+  quote: The 24-month period should be counted from the last day of the month in which the respective
+    training flight took place.
+- n: 34
+  claim: 'SPL TMG privileges: in the 24 months before the flight EITHER at least 12 h as PIC or dual or
+    solo under an FI(S), including on TMGs at least 6 h, 12 take-offs and landings and a training flight
+    of at least 1 h total with an instructor; OR a proficiency check with an examiner. (b)(1) does not
+    say "on sailplanes" for the 12 h, so what the other 6 h may be flown on is not spelled out. EXEMPT
+    from (b): SPL holders who also hold a Part-FCL licence including TMG privileges. The exemption text
+    covers (b) only, not passenger recency, and does not say whether that Part-FCL privilege must be current.'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.160(b), (c)
+  read: the section
+  quote: who also hold a licence including the privileges to fly on TMGs in accordance with the provisions
+    of Annex I (Part-FCL) to Regulation (EU) No 1178/2011 shall be exempted from complying with paragraph
+    (b).
+- n: 35
+  claim: 'SPL passengers: in the preceding 90 days, as PIC, 3 launches in non-TMG sailplanes (for passengers
+    in those), or 3 take-offs and landings in TMGs (for passengers in a TMG); for night TMG passengers
+    at least 1 of them at night. An FI(S)/examiner flown with to regain recency is not a passenger (AMC1
+    SFCL.160(e)). ILT 2026-1 adds: a start-of-season check launch may count only if the pilot stayed PIC;
+    if the instructor intervenes or takes control it does not; a non-current SPL holder may not carry
+    another SPL holder either.'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.160(e); ILT Nieuwsbrief Zweefvliegen 2026-1 (Jan 2026) §1.1, https://www.ilent.nl/site/binaries/site-content/collections/documents/luchtvaart/recreatieve-luchtvaart/nieuwsbrieven/nieuwsbrief-zweefvliegen-2026-1/nieuwsbrief-zweefvliegen-2026-1-iltlva.pdf
+  read: the section; newsletter text extracted from PDF
+  quote: 'SPL holders shall carry passengers only if in the preceding 90 days they have carried out as
+    PIC, at least:'
+- n: 36
+  claim: 'SPL passengers, standing condition: after SPL issue, 10 h or 30 launches or take-offs and landings
+    as PIC on sailplanes AND one training flight demonstrating competence to an FI(S), signed in the logbook
+    (d); or hold FI(S). For an SPL issued by conversion, the original national licence date counts as
+    the issue date (AMC1). Also SFCL.115(a)(3): other than non-remunerated non-commercial operations need
+    age 18 and 75 h or 200 PIC launches after issue (see also Reg. 2018/1976 art. 3a(2) exceptions). SFCL.115(c):
+    recency and a valid appropriate medical are required to use privileges.'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.115; AMC1 SFCL.115(a)(2)(ii)(A)
+  read: the section
+  quote: have completed, after the issue of the SPL, at least 10 hours of flight time or 30 launches or
+    take-offs and landings as PIC on sailplanes and, additionally, one training flight
+- n: 37
+  claim: 'SPL launch methods: only trained methods (initial: winch/car 10 dual + 5 supervised solo; aerotow
+    or self-launch 5 + 5; bungee 3; others per authority), logbook-signed. To keep each: at least 5 launches
+    in the last 2 years, bungee 2; self-launch may be met by self-launches, TMG take-offs or a mix. If
+    short, fly the missing number dual or solo under an instructor''s supervision. Winch and car share
+    a training line; the text does not say whether they are one method for the 5-launch count.'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.155(a)-(d)
+  read: the section
+  quote: SPL holders shall complete a minimum of five launches during the last two years, except for bungee
+    launch, in which case they shall complete only two launches.
+- n: 38
+  claim: 'SPL TMG scope: privileges are limited by the skill-test aircraft; extension needs training and
+    a skill test (SFCL.150(a),(b),(d),(e)). Part-FCL holders get full credit toward the TMG extension
+    with a TMG class rating, or TMG privileges meeting FCL.140.A (SFCL.150(c)). Added ratings - recency:
+    sailplane/banner towing 5 tows in 2 years, make-up with or under an instructor (SFCL.205(f),(g); (g)
+    as worded names the sailplane towing rating). Cloud flying: in the last 2 years 1 h or 5 flights as
+    PIC exercising it; else FE(S) check or make up with FI(S); BIR/IR(A) holders credited (SFCL.215(e)-(g)).
+    Aerobatic (SFCL.200) and TMG night (SFCL.210): no recency in those points.'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.150, 200, 205, 210, 215
+  read: the sections
+  quote: in the last two years before the planned cloud flight they have completed at least one hour of
+    flight time, or five flights, as PIC exercising cloud flying privileges in sailplanes.
+- n: 39
+  claim: 'Aeroplane/TMG additions. Towing: 5 tows in the last 24 months, missing tows made up with or
+    under an instructor (FCL.805(e),(f)). Mountain rating: in the last 2 years 6 landings on a designated
+    surface or a logbook-signed proficiency check (FCL.815(d); art. 4h transition for old dated ratings).
+    Aerobatic (FCL.800) and night rating (FCL.810): no recency in those points. Variants: after extending
+    to a variant and not flying it for 2 years, further differences training or a proficiency check in
+    it (or, for a different SEP engine type, refresher training) before flying it; not for TMG variants
+    or same-engine-type SEP variants (FCL.710(d),(da),(e)). LAPL has a parallel rule for a different engine
+    type (FCL.140.A(c)).'
+  label: VERIFIED
+  source: *id001
+  where: FCL.805; FCL.815; FCL.710; FCL.140.A(c); art. 4h
+  read: the sections
+  quote: In order to exercise the privileges of the sailplane or banner towing ratings, the holder of
+    the rating shall have completed a minimum of 5 tows during the last 24 months.
+- n: 40
+  claim: 'Instructor/examiner holders (listed, not analysed): Part-FCL instructor certificates valid 3
+    years (FCL.940; FI revalidation FCL.940.FI); examiner 3 years (FCL.1025); FI(S) recency SFCL.360 (3-year
+    and 9-year conditions); FE(S) valid 5 years (SFCL.460). FI(S) passenger carriage still needs SFCL.160(e).'
+  label: VERIFIED
+  source: *id002
+  where: SFCL.360, SFCL.460; FCL.940, FCL.940.FI, FCL.1025(a) in source A
+  read: the sections (FCL.1025 only (a) and start of (b))
+  quote: An FE(S) certificate shall be valid for five years.
+- n: 41
+  claim: 'Medical needed: LAPL and SPL at least a LAPL medical; PPL at least class 2; SPL commercial operations
+    other than the art. 3(2) ones need class 2. Night rating on PPL/LAPL requires colour safety. Part-MED
+    applies to SPL via Reg. 2018/1976 art. 3a.'
+  label: VERIFIED
+  source: *id001
+  where: MED.A.030(c), (d), Reg. (EU) 2025/134
+  read: the section
+  quote: private pilot licence (PPL) or gyroplane pilot licence (GPL), the pilot shall hold at least a
+    valid class 2 medical certificate;
+- n: 42
+  claim: 'LAPL medical: 60 months until age 40, but one issued before 40 ceases after age 42; 24 months
+    "above 40". Class 2: 60 months until 40 (issued before 40 ceases after 42); 24 months aged 40-50 (issued
+    before 50 ceases after 51); 12 months above 50. Period runs from the examination date (initial, renewal)
+    or from the previous expiry (revalidation; exam up to 45 days before). No month-end rounding is written.
+    MED.A.020 (decrease in fitness) can stop privileges regardless of date, and certificates can carry
+    limitations (MED.B.001). The printed expiry date on the certificate is the datum to record (INFERRED).'
+  label: VERIFIED
+  source: *id001
+  where: MED.A.045, Reg. (EU) 2019/27
+  read: the section
+  quote: A medical certificate issued prior to the licence holder reaching the age of 40 shall cease to
+    be valid after the licence holder reaches the age of 42;
+- n: 43
+  claim: 'Language proficiency (aeroplane pilots required to use radiotelephony, so LAPL and PPL incl.
+    TMG): an endorsement in English or the language used on the flight, at least level 4; re-evaluated
+    every 4 years (level 4) or 6 years (level 5); level 6 does not expire. FCL.055(a) does not name sailplane
+    pilots, and no language proficiency rule was found in the Sailplane export (INFERRED: no Part-SFCL
+    LPE requirement; national radio-licence rules were not researched).'
+  label: VERIFIED
+  source: *id001
+  where: FCL.055(a), (c), Reg. (EU) 2025/134
+  read: the section
+  quote: 'the language proficiency endorsement shall be re-evaluated every: (1) 4 years, if the level
+    demonstrated is operational level (level 4); or (2) 6 years, if the level demonstrated is extended
+    level (level 5).'
+- n: 44
+  claim: 'ILT: a new LPE expiry is the last day of the month of the assessment plus 4 years (the page''s
+    calculation, stated around level 4/5 renewal; EU text gives 6 years for level 5, so rely on the endorsed
+    date).'
+  label: VERIFIED-secondary
+  source:
+    title: ILT, (Hernieuwde) afgifte en verlenging Engelse taalvaardigheidsaantekening
+    ref: https://www.ilent.nl/onderwerpen/luchtvaart/brevetten-en-certificaten/examinatoren/eu-fcl-examinatoren/engelse-taalvaardigheid
+  where: validity date calculation
+  read: page via WebFetch
+  quote: De nieuwe geldigheidsdatum ('valid until'-date) wordt altijd de laatste dag van de maand
+- n: 45
+  claim: Licence privileges depend on valid ratings (where applicable) and a valid appropriate medical.
+    LAPL holders need no class rating (FCL.700(a)(1)). A valid licence and medical (and photo ID) are
+    carried.
+  label: VERIFIED
+  source: *id001
+  where: FCL.040; FCL.045(a),(b); FCL.700(a)(1)
+  read: the section
+  quote: The exercise of the privileges granted by a licence shall be dependent upon the validity of the
+    ratings contained therein, if applicable, and of the medical certificate as appropriate to the privileges
+    exercised.
+- n: 46
+  claim: 'Data beyond ordinary flight columns needed to evaluate the rules: licences held and issue dates
+    (original national date for converted SPL); prior ATPL/MPL/CPL/PPL(A); privileges (TMG, non-TMG, launch
+    methods and initial training); each rating with its endorsed expiry; medical class, expiry, date of
+    birth; LPE language, level, expiry; IR/BIR; night and other ratings; FI(S) certificate; per flight:
+    aircraft class (SEP land/sea, TMG, sailplane), variant/engine type, Annex I status and ATO/DTO authorisation,
+    take-offs, approaches, landings by day/night, pilot flying, whether PIC throughout, training/refresher
+    flight and purpose, instructor/examiner name, qualification (FI, CRI, FI(S), FE(S)) and signature,
+    proficiency check result, passed skill test/assessment of competence in any aeroplane class, passenger-competence
+    flight, launch method, tows, cloud time/flights, mountain-surface landings. The records show what
+    was logged, not the validity of a signature or of the licence endorsement.'
+  label: INFERRED
+  source: *id001
+  where: derived from findings 2-45
+  read: the sections cited there
+  quote: (none; derived)
+- n: 47
+  claim: 'Amendment status: the Aircrew export includes Reg. (EU) 2025/134 (applicable 18.2.2026), ED
+    Decisions 2025/022/R, 2026/006/R and Reg. (EU) 2026/781. The 2026/781 changes concern flight simulators;
+    the export marks the amended FCL.010 and Article 2 as applicable 30.4.2028. Reg. (EU) 2025/2293 touches
+    Part-ARA only in this book. No adopted-but-pending change to the pilot recency, logbook or medical-validity
+    points above was found; EU proposals and Opinions were not exhaustively searched. The FCL recency
+    points for LAPL and SEP/TMG last changed by Reg. (EU) 2024/2076, so guidance older than August 2024
+    may be outdated.'
+  label: INFERRED
+  source: *id001
+  where: List of revisions; topic metadata
+  read: revision list and metadata of the topics cited
+  quote: Commission Implementing Regulation (EU) 2026/781 of 8 April 2026 amending Regulations (EU) No
+    1178/2011 and (EU) No 965/2012 as regards the requirements applicable to flight simulation training
+    devices
+conclusion: '(a) Aeroplane/TMG logbooks have a prescribed AMC layout with remarks-column signatures and
+  per-page pilot
+
+  certification (2, 3, 6, 8). SPL has a minimum item list including launching method and no EASA layout
+  (4, 7, 9).
+
+  (b) EASA AMC allows an electronic aeroplane logbook that has all items, is pilot-certified and is in
+  a format
+
+  the authority accepts (12). ILT asks digital logbooks sent to it to meet AMC1 FCL.050 as a complete
+  PDF with
+
+  visible sign-offs (18), and asks signatures on copied pages (19). The Dutch Regeling logboeken is NOT
+  clean:
+
+  LAPL is not named in art. 1(1); gliders are given their own Annex 2 model that does not match AMC1 SFCL.050;
+
+  the automated-logbook proviso speaks of an airline; art. 2''s EASA instructions are not applied to the
+  glider
+
+  paragraph (13-17), although the 2014 note says automated logbooks are fully accepted. No source read
+  states
+
+  that a private app is accepted as an SPL holder''s primary logbook, or sets retention, certification
+  or
+
+  paper-to-electronic carry-over rules (20, 22). Ink-signed PDF acceptance cannot be promised.
+
+  (c) Rules are in findings 23-45; inputs beyond flight columns in 46. Different windows and rounding
+  apply:
+
+  month-end is written for rating endorsements (28), the SPL training flights (33) and, per ILT, LPE (44),
+  not
+
+  for the other rolling windows read.
+
+  Before relying on this: read the Dutch regulation and ILT pages directly (VERIFIED-secondary quotes),
+  check
+
+  Part-SFCL against EUR-Lex for post-2022 amendments, and consider asking the ILT in writing about (b).
+
+  '
+open_choices:
+- 'Sailplane logbook output: AMC1 SFCL.050 items, the Dutch Annex 2 model, or both together (findings
+  4, 14, 17).'
+- 'Whether LAPL(A) uses the AMC1 FCL.050 layout: the EASA AMC and ILT point to it, but Dutch art. 1(1)
+  does not name LAPL (3, 13, 18).'
+- Whether to treat the Dutch electronic-logbook question as settled or ask the ILT first (15, 16, 18,
+  20).
+- 'Window boundaries: whether the day exactly 90 days / 24 months / 2 years back counts is not defined
+  in the texts read.'
+- 'Readings the text leaves open: winch versus car (37); which aircraft supply the non-TMG share of the
+  SPL TMG 12 h (34); whether the TMG exemption needs a current Part-FCL privilege (34); take-offs and
+  landings in Annex I aircraft (31); one 12-month window for two ratings with different expiry dates (27);
+  exact age-40 boundary for the LAPL medical (42).'

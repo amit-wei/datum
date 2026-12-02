@@ -1,0 +1,20 @@
+id: HAZ-TV42
+status: agreed
+statement: The part removes or overwrites a pilot's records beyond recovery when the pilot did not mean
+  to lose them.
+losses:
+- LOS-T76F
+arises_from:
+- FUN-P1XS
+- FUN-JF2Q
+- FUN-70CR
+- FUN-RGG3
+- FUN-X8F3
+- FUN-BHAB
+- FUN-RW4D
+- FUN-M4EE
+- FUN-BJ2C
+- FUN-RS1E
+- FUN-8C79
+- FUN-8SRQ
+- FUN-W14Q

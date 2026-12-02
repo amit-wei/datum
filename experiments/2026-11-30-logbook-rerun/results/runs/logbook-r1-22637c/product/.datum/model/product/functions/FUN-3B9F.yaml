@@ -1,0 +1,37 @@
+id: FUN-3B9F
+status: agreed
+name: Warn about expiry dates
+definition: Warns the pilot, when they open the app, of entered expiry dates that are near or past.
+serves:
+- SCN-5EZN#4
+- SCN-5EZN#2
+- SCN-Q4FJ#1
+- SCN-796X#2
+- SCN-1ZEX#4
+- SCN-CGEQ#2
+- SCN-BESP#2
+inputs:
+- name: current date
+  holds: the day the app is opened
+  from: device
+- name: recorded pilot details and qualifications
+  from: FUN-0YMS
+- name: corrected records
+  from: FUN-P1XS
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: medical date erasure
+  from: FUN-BJ2C
+- name: privacy erasures
+  from: FUN-RS1E
+- name: conflicting versions
+  from: FUN-RGG3
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: expiry warnings
+  holds: which item, and its date; clearly marked where an unresolved conflict affects it
+  to:
+  - pilot

@@ -1,0 +1,28 @@
+id: FUN-QRRY
+status: agreed
+parent: FUN-RW4D
+name: Sign the pilot out
+definition: Ends the pilot's access on one device when they ask, after warning them of anything not yet copied off it.
+rationale: The warning is ELI-K3YY#6. Keeping what is not copied locked is the agent's choice after delegation
+  (ELI-K3YY#7).
+inputs:
+- name: sign-out request
+  holds: and whether to go on after the warning
+  from: pilot
+- name: sync status
+  holds: which changes have and have not been copied off this device
+  from: device sync
+- name: pilot identity
+  from: FUN-1GP3
+outputs:
+- name: unsynced warning
+  holds: what has not been copied off this device
+  to:
+  - pilot
+- name: ended access
+  holds: that the pilot's logbook may no longer be got into on this device, what is not yet copied being kept
+    locked, not discarded
+  to:
+  - FUN-1GP3
+  - records
+  - device sync

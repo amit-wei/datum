@@ -1,0 +1,29 @@
+id: FUN-BBHP
+status: agreed
+name: Remove a mistaken signed mark
+definition: Takes off a signed mark the pilot set by mistake, leaving the entry otherwise unchanged.
+serves:
+- SCN-T0FA#2
+inputs:
+- name: mark to remove
+  holds: which training or check
+  from: pilot
+- name: signed marks
+  from: FUN-4E86
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: removed signed marks
+  holds: which entries are no longer marked as signed
+  to:
+  - FUN-8SRQ
+  - FUN-S0M6
+  - FUN-70CR
+  - FUN-Y53B
+  - FUN-7P67
+  - FUN-9FHY
+  - FUN-P2GE
+  - FUN-P1XS
+  - FUN-4E86

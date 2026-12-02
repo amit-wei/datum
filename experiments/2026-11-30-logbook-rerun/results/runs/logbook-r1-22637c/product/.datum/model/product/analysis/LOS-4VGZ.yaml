@@ -1,0 +1,9 @@
+id: LOS-4VGZ
+status: agreed
+statement: A pilot, passenger or other person is injured or killed in a crash.
+to:
+- user
+- third party
+from:
+- ELI-GFFG#8
+- ELI-C4TX#4

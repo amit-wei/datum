@@ -1,0 +1,45 @@
+id: FUN-Y4W0
+status: agreed
+name: Change the contact email
+definition: Replaces the account's contact email once the pilot confirms their identity again. The new address is used
+  once the pilot has confirmed it, and a notice goes to the old one.
+serves:
+- SCN-Q2YJ#4
+- SCN-Q2YJ#6
+inputs:
+- name: new contact email
+  from: pilot
+- name: identity confirmation
+  from: pilot
+- name: email confirmation
+  holds: what shows the new address is the pilot's
+  from: pilot
+- name: pilot identity
+  from: FUN-KZ19
+- name: account
+  from: FUN-KZ19
+- name: changed account
+  from: FUN-M4EE
+- name: changed contact
+  from: FUN-Y4W0
+- name: recovered account
+  from: FUN-W14Q
+outputs:
+- name: confirmation request
+  holds: asking the pilot to confirm the new address, sent to it
+  to:
+  - pilot
+- name: old contact notice
+  holds: about the change, sent to the old address
+  to:
+  - pilot
+- name: changed contact
+  holds: the account's confirmed contact email after the change
+  to:
+  - FUN-Y4W0
+  - FUN-SVAR
+  - FUN-KZ19
+  - FUN-M4EE
+  - FUN-W14Q
+  - FUN-X8F3
+  - FUN-7P67

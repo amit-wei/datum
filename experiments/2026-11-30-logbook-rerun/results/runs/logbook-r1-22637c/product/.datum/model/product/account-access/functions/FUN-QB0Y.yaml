@@ -1,0 +1,48 @@
+id: FUN-QB0Y
+status: agreed
+parent: FUN-W14Q
+name: Recover access to the account
+definition: Gives a pilot who cannot sign in, and can show the account is theirs, a way to sign in again, with no
+  manual help. Its messages go only to the contact email confirmed beforehand. If it changes the sign-in details, warns that this ends other devices' access once they connect and
+  locks their unsynced flights until a sign-in with the new details.
+rationale: Where messages go is ELI-N9W4#3. Treating a recovery that changes the details like any other change (ELI-SKYK#2) is the agent's choice
+  after delegation (ELI-K3YY#5).
+inputs:
+- name: recovery request
+  holds: what shows the account is theirs
+  from: pilot
+- name: new sign-in details
+  holds: where recovery sets them
+  from: pilot
+- name: new account
+  from: FUN-KE5F
+- name: changed account
+  from: FUN-6JPG
+- name: recovered account
+  from: FUN-QB0Y
+- name: changed contact
+  from: FUN-61GS
+outputs:
+- name: recovery message
+  holds: sent only to the confirmed contact email
+  to:
+  - pilot
+- name: recovered access
+  to:
+  - pilot
+- name: locked flights warning
+  holds: when the sign-in details change, that flights not yet synced on other devices stay locked there until a
+    sign-in with the new details
+  to:
+  - pilot
+- name: recovered account
+  holds: the account as recovery leaves it, with any new sign-in details
+  to:
+  - FUN-61GS
+  - FUN-1ZDM
+  - FUN-QB0Y
+  - FUN-1GP3
+  - FUN-6JPG
+  - FUN-MCFN
+  - FUN-A9TA
+  - FUN-EJP1

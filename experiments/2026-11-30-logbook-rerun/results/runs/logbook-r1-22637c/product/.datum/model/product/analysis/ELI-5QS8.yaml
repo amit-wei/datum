@@ -1,0 +1,32 @@
+id: ELI-5QS8
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Does the pilot choose which version stands, with the app never choosing? (Proposed: yes.) [Delegated
+    to the agent; the builder then agreed all. Agent''s choice: yes.]'
+  answer: No preference, you decide.
+  need: true
+- n: 2
+  question: 'Is keeping rejected versions and including them in the data copy enough, or should the pilot see
+    them in the app or switch back? How long are they kept? [Showing and switching back delegated to the agent.
+    Agent''s choice: data copy only in the first version.]'
+  answer: 'Showing them in the app or switching back: no preference, you decide. Earlier versions are kept
+    until the account is deleted, but the medical date is still erased if consent is withdrawn.'
+  need: true
+  constraint: true
+- n: 3
+  question: 'How is a conflicting entry shown when the pilot browses flights or recorded details? (Proposed:
+    marked, with no version presented as settled.) [Delegated to the agent; the builder then agreed all.
+    Agent''s choice: the proposal.]'
+  answer: No preference, you decide.
+  need: true
+- n: 4
+  question: 'Do consent withdrawal and privacy erasure also erase conflicting and rejected versions? (Proposed:
+    yes.) [Beyond the medical date on consent withdrawal, delegated to the agent. Agent''s choice: yes, a
+    privacy erasure also covers conflicting and rejected versions.]'
+  answer: The medical date is still erased when consent is withdrawn, even where earlier versions are kept.
+    For anything beyond that, no preference, you decide.
+  constraint: true
+- n: 5
+  question: Do you agree the changes, and close the functional analysis again?
+  answer: Agree all. Close and commit.
