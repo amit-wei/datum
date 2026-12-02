@@ -658,7 +658,7 @@ A type is in v0 only if an engine step makes it and a step or check uses it (P9)
 Step numbers in this table predate splitting (2026-11-28, #78): requirements is now
 step 3 and synthesis step 4.
 | risk | the two risk passes | the requirements that answer it |
-| external | ~~product-level functional analysis~~ any part's functional analysis, in its `externals/`, for an outside thing its functions name that is not yet in the model (superseded 2026-12-02, #86) (the user, the host, outside services and APIs) | interfaces (`between`); generated views such as a README or an installer |
+| external | ~~product-level functional analysis~~ any part's functional analysis, in its `externals/`, for an outside thing its functions name that is not yet in the model (superseded 2026-12-02, #86; why: the product is expected to have the fewest external interfaces, since a full-product loop is usually proven by reaching its externals through the children, and the product's requirement only ties those together; so externals are written mostly below the product) (the user, the host, outside services and APIs) | interfaces (`between`); generated views such as a README or an installer |
 
 - **Not files of the model:** a *case* lives in code and names its proof (a tag); a
   search for the proof ID finds every case, in any file or language. *Evidence* is
