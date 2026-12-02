@@ -11,7 +11,8 @@ Usage: uv run check.py [--judge] [--work DIR] [--results DIR]
    result.json, phases.jsonl, builder.jsonl), replacing an earlier copy, so a continued
    run can be collected again. Turns, the sessions and the subagents' transcripts go to
    results/transcripts/ (kept out of git). Every text file is scrubbed as in the
-   splitting-scale rig.
+   splitting-scale rig, and the session IDs in builder.jsonl become session-1,
+   session-2, ... in order of first use.
 2. Measure, from results/runs/ only: for each part in the tree, its steps closed, the
    split or stop, its children, and its counts of functions, scenarios, losses, hazards
    and records; the validator on the whole model; the same counts for the #66 model.
@@ -94,9 +95,16 @@ def collect(work, results):
         os.makedirs(tr, exist_ok=True)
         if os.path.isdir(os.path.join(log, "turns")):
             shutil.copytree(os.path.join(log, "turns"), os.path.join(tr, "turns"))
-        ids = set()
+        ids = []
         if os.path.exists(os.path.join(log, "builder.jsonl")):
-            ids = {json.loads(x)["session_id"] for x in open(os.path.join(log, "builder.jsonl")) if x.strip()}
+            for x in open(os.path.join(log, "builder.jsonl")):
+                sid = json.loads(x)["session_id"] if x.strip() else None
+                if sid and sid not in ids:
+                    ids.append(sid)
+            text = open(os.path.join(out, "builder.jsonl")).read()
+            for n, sid in enumerate(ids, 1):
+                text = text.replace(sid, f"session-{n}")
+            open(os.path.join(out, "builder.jsonl"), "w").write(text)
         for sid in ids:
             for f in glob.glob(os.path.join(sessions, "*", sid + ".jsonl")):
                 shutil.copy2(f, tr)
