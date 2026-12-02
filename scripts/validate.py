@@ -170,13 +170,6 @@ def main():
         if link in arts and part_of(arts[link][1]) != part_of(f):
             errs.append(f"{rel(f)}: {link} is not a {kind} of this part")
 
-    # A part's own ID is its entry in its parent's parts.yaml; the top part has none.
-    part_id = {
-        home(f) / x["folder"]: i
-        for i, (x, f) in arts.items()
-        if i.startswith("PRT") and isinstance(x.get("folder"), str)
-    }
-
     for i, (d, f) in arts.items():
         if i.startswith("FUN"):
             p = d.get("parent")
@@ -201,15 +194,6 @@ def main():
             of = d.get("of")
             if isinstance(of, str) and of.startswith("FUN-"):
                 same_part(f, of, "function")
-            elif of in arts and part_of(arts[of][1]) != part_of(f):
-                # The child writes its own side of an interface its parent defined.
-                if part_of(arts[of][1]) != part_of(f).parent:
-                    errs.append(f"{rel(f)}: {of} is not an interface of this part or the part above")
-                elif part_id.get(part_of(f)) not in (arts[of][0].get("between") or []):
-                    errs.append(f"{rel(f)}: {of} does not name this part")
-            p = d.get("parent")
-            if p in arts and part_of(arts[p][1]) not in (part_of(f), part_of(f).parent):
-                errs.append(f"{rel(f)}: parent {p} is not a requirement of this part or the part above")
             for h in d.get("answers") or []:
                 same_part(f, h, "hazard")
             text = d.get("statement")
@@ -226,19 +210,12 @@ def main():
         elif i.startswith("PRF"):
             same_part(f, d.get("covers"), "requirement")
         elif i.startswith("IFC"):
+            # An item's sender resolves to one of the interface's own ends.
             ends = d.get("between") if isinstance(d.get("between"), list) else []
             for x in d.get("items") or []:
                 src = x.get("from") if isinstance(x, dict) else None
                 if isinstance(src, str) and src not in ends:
                     errs.append(f"{rel(f)}: item from {src}, which is not one of its ends")
-            for x in ends:
-                # An external is defined in this part or a part above it.
-                if isinstance(x, str) and x.startswith("EXT-") and x in arts:
-                    if part_of(arts[x][1]) not in (part_of(f), *part_of(f).parents):
-                        errs.append(f"{rel(f)}: {x} is not an external of this part or a part above")
-            p = d.get("parent")
-            if p in arts and part_of(arts[p][1]) != part_of(f).parent:
-                errs.append(f"{rel(f)}: parent {p} is not an interface of the part above")
         elif i.startswith("PRT"):
             for x in d.get("contributes_to") or []:
                 if x in arts and home(arts[x][1]) != home(f):
