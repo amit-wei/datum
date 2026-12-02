@@ -242,6 +242,14 @@ def main():
                 if t in arts and home(arts[t][1]) != home(f):
                     errs.append(f"{rel(f)}: {x} is not in this part")
 
+    # On a split, every function of the part is in some child's contributes_to.
+    children = [(x, f) for i, (x, f) in arts.items() if i.startswith("PRT") and x.get("status") != "retired"]
+    split = {home(f) for x, f in children}
+    covered = {c for x, f in children for c in x.get("contributes_to") or []}
+    for i, (d, f) in sorted(arts.items()):
+        if i.startswith("FUN") and d.get("status") != "retired" and part_of(f) in split and i not in covered:
+            errs.append(f"{rel(f)}: the part is split, but no child contributes to {i}")
+
     # A requirement's parents end somewhere: following parent never returns to it.
     for i, (d, f) in sorted(arts.items()):
         if not i.startswith("REQ"):
