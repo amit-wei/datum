@@ -143,7 +143,7 @@ serves: [SCN-4M2A#1]
 inputs:
   - name: session done
     holds: the date, each exercise with its load, and any pain felt
-    from: climber
+    from: EXT-2C8M
 outputs:
   - name: logged session
     to: [FUN-7K3Q]
@@ -162,11 +162,11 @@ inputs:
     from: FUN-5DGR
   - name: goal
     holds: the grade or route the climber is training for
-    from: climber
+    from: EXT-2C8M
 outputs:
   - name: proposed session
     holds: each exercise and its load
-    to: [climber]
+    to: [EXT-2C8M]
 ```
 
 ```yaml
@@ -179,9 +179,9 @@ definition: |
   take now, for the planner.
 inputs:
   - name: logged sessions of the last weeks
-    from: logbook
+    from: PRT-4WBK
 outputs:
   - name: fitness estimate
-    to: [planner]
+    to: [PRT-9PRN]
 ```
 

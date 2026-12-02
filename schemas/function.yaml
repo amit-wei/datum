@@ -21,7 +21,7 @@ properties:
       properties:
         name: {$ref: "_common.yaml#/$defs/text"}     # a thing someone would name; no type or format
         holds: {$ref: "_common.yaml#/$defs/text"}    # what it contains
-        from: {$ref: "_common.yaml#/$defs/text"}     # a function of this part (its ID), or who or what outside the part
+        from: {$ref: "#/$defs/end"}                  # a function of this part, or the part or external outside it that gives it
   outputs:                                           # what it gives; may be empty
     type: array
     items:
@@ -31,8 +31,14 @@ properties:
       properties:
         name: {$ref: "_common.yaml#/$defs/text"}
         holds: {$ref: "_common.yaml#/$defs/text"}
-        to:                                          # functions of this part (IDs), or who or what outside the part
+        to:                                          # functions of this part, or the parts or externals outside it that take it
           type: array
           minItems: 1
-          items: {$ref: "_common.yaml#/$defs/text"}
+          items: {$ref: "#/$defs/end"}
   rationale: {$ref: "_common.yaml#/$defs/text"}      # optional; must not restate links
+$defs:
+  end:
+    anyOf:
+      - {$ref: "_common.yaml#/$defs/FUN"}
+      - {$ref: "_common.yaml#/$defs/PRT"}
+      - {$ref: "_common.yaml#/$defs/EXT"}

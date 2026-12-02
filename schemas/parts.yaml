@@ -1,4 +1,5 @@
 title: children of a part
+# .datum/model/parts.yaml lists the top part the same way; it contributes to nothing above it.
 type: object
 additionalProperties: false
 required: [parts]
@@ -9,13 +10,13 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [id, status, folder, purpose, contributes_to]
+      required: [id, status, folder, purpose]
       properties:
         id: {$ref: "_common.yaml#/$defs/PRT"}
         status: {$ref: "_common.yaml#/$defs/status"}     # retired: no longer a child; the part split if any child is not retired
         folder: {type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"}  # the child's folder below this part; unique here
         purpose: {$ref: "_common.yaml#/$defs/text"}      # what it is for, and the decision it hides or the model it holds
-        contributes_to:                                  # the functions of this part it contributes to
+        contributes_to:                                  # the functions of this part it contributes to; the top part has none
           type: array
           minItems: 1
           items: {$ref: "_common.yaml#/$defs/FUN"}
