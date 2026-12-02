@@ -318,7 +318,8 @@ at a time and keeps the upper part's requirements high level
 - **A shared budget with no natural interface** (install size, memory): the shared
   thing is an external (the device's storage), each child has an interface to it, and each
   share is a requirement on that interface (`of: IFC`, `parent:` the total), written by
-  the child (2026-12-02, #86). No new type.
+  the child (2026-12-02, #86). The synthesis that names the shared thing writes its
+  `EXT-` file, as any step does for an outside thing not yet in the model (Types). No new type.
   Agreed 2026-12-01 "for now": revisit if it feels forced in a real case.
 - **A part reads all of its parent** (agreed 2026-12-02, #86): whatever of the parent's
   model it needs, not only what its `contributes_to` links reach. No extra coverage
@@ -665,7 +666,7 @@ A type is in v0 only if an engine step makes it and a step or check uses it (P9)
 Step numbers in this table predate splitting (2026-11-28, #78): requirements is now
 step 3 and synthesis step 4.
 | risk | the two risk passes | the requirements that answer it |
-| external | ~~product-level functional analysis~~ any part's functional analysis, in its `externals/`, for an outside thing its functions name that is not yet in the model (superseded 2026-12-02, #86; why: the product is expected to have the fewest external interfaces, since a full-product loop is usually proven by reaching its externals through the children, and the product's requirement only ties those together; so externals are written mostly below the product) (the user, the host, outside services and APIs) | interfaces (`between`); generated views such as a README or an installer |
+| external | ~~product-level functional analysis~~ ~~any part's functional analysis, in its `externals/`, for an outside thing its functions name that is not yet in the model~~ any step that names an outside thing not yet in the model, in its part's `externals/` (functional analysis and synthesis alike) (superseded twice 2026-12-02, #86; why: the product is expected to have the fewest external interfaces, since a full-product loop is usually proven by reaching its externals through the children, and the product's requirement only ties those together; so externals are written mostly below the product) (the user, the host, outside services and APIs) | interfaces (`between`); generated views such as a README or an installer |
 
 - **Not files of the model:** a *case* lives in code and names its proof (a tag); a
   search for the proof ID finds every case, in any file or language. *Evidence* is

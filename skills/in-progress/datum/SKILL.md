@@ -46,6 +46,9 @@ description: Use when starting, resuming or steering work on a product built wit
   `interfaces/`, `externals/`, `decisions/` and `analysis/` (elicitation records
   `ELI-`, scenarios `SCN-`, losses `LOS-`, hazards `HAZ-`, spike results `SPK-`,
   research `RES-`), one YAML file per artifact, named by its ID.
+- Any step that names an outside thing (a user, the host, an outside service or API, a
+  shared resource) not yet in the model writes its `EXT-` file in its part's
+  `externals/`.
 - An ID is a type prefix and 4 Crockford base32 characters (`REQ-7K3Q`). Links name IDs,
   never paths.
 - `.datum/model/<part>/steps.yaml` records the engine steps the builder has closed, e.g.
@@ -97,7 +100,7 @@ description: Use when starting, resuming or steering work on a product built wit
 | 1 | `functional-analysis` | every part | functions, externals, scenarios, losses and hazards | `review-functional-analysis` |
 | 2 | `splitting` | every part | the part's children in `parts.yaml`, and the decision to split or stop | `review-splitting` |
 | 3 | `requirements` | every part | requirements and their proofs | `review-requirements` |
-| 4 | `synthesis` | every part | decisions with trade studies, units, interfaces with their callable form and the externals they reach, derived requirements, the deployment view | `review-synthesis` |
+| 4 | `synthesis` | every part | decisions with trade studies, units, interfaces with their callable form, externals, derived requirements, the deployment view | `review-synthesis` |
 | – | `increment` | once per increment, after the product's synthesis | the scope: functions plus deferrals | – |
 | 5 | `design-evaluation` | once over the tree in scope | an early run of the parent proofs against the design; problems across parts | `review-design-evaluation` |
 | 6 | `cases` | every part in scope | executable cases for the part's proofs | `review-cases` |
