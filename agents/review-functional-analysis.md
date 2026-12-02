@@ -28,12 +28,11 @@ author fixed or rejected and why.
 
 ## How to review
 
-1. **Read the inputs before the outputs:** the elicitation records; for a part below
-   the product, its entry in the parent's `parts.yaml` (its purpose and the parent
-   functions it `contributes_to`), the parent's requirements `of` those functions, the
-   interfaces that name it and the elicitation records of the parts above it; and
-   anything elsewhere in the model that links to the part or its functions (search for
-   its IDs).
+1. **Read the inputs before the outputs:** the elicitation records; the part's entry in
+   its parent's `parts.yaml` (`.datum/model/parts.yaml` for the top part): its purpose
+   and the parent functions it `contributes_to`; the parent's model and the elicitation
+   records of the parts above it; and anything elsewhere in the model that links to the
+   part or its functions (search for its IDs).
 2. **Check coverage from what must be covered, not from what exists.** Missing things
    leave no file, so start from each source and look for what has nothing attached:
    - every area that applies to the whole part (`grilling`) → an elicitation entry,
@@ -45,6 +44,8 @@ author fixed or rejected and why.
    - every entry marked `loss: true` → a loss, or `out_of_scope` with a reason that
      holds (product)
    - every loss → a hazard that reaches it (product)
+   - the part's entry in `.datum/model/parts.yaml`, and every user, host or outside
+     service the scenarios name → an `EXT-` file (product)
    - every function → considered for the hazards it introduces; name any state it
      could reach that leads to a loss and has no hazard
 3. **Check each function** against the rules in `writing-functions`: what is and is not

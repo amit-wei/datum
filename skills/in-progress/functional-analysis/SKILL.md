@@ -48,10 +48,10 @@ is; if the part stops, for its requirements and design.
 
 - **The product:** the builder's needs and constraints, drawn out by grilling into an
   elicitation record (`ELI-` in `.datum/model/product/analysis/`).
-- **Any other part:** what the parent gave it: its entry in the parent's `parts.yaml`
-  (its purpose and the parent functions it `contributes_to`), the parent's requirements
-  `of` those functions, and the interfaces that name it; plus what grilling draws out.
-- **Every part:** anything elsewhere in the model that links to this part's ID or its
+- **Every part:** its entry in its parent's `parts.yaml` (its purpose, and the parent
+  functions it `contributes_to`; the top part's parent file is `.datum/model/parts.yaml`),
+  and whatever of the parent's model this part needs; plus what grilling draws out.
+  Also anything elsewhere in the model that links to this part's ID or its
   functions. Search for them before writing; each is an obligation on this part. Below
   the product, also read the elicitation records of the parts above it; what they say
   about this part's purpose or functions holds here too.
@@ -67,6 +67,9 @@ the change. A gap in this part's own artifacts follows the stance.
 - `SCN-` files in `analysis/`, for the product.
 - `LOS-` files in `analysis/`, for the product; `HAZ-` files in `analysis/`, for every
   part that introduces a hazard.
+- For the product: its entry in `.datum/model/parts.yaml` (`id`, `status`, `folder:
+  product`, `purpose`), and `EXT-` files in `externals/` for what is outside it (the
+  user, the host, outside services), which functions name in `from` and `to`.
 - Records of the techniques used (`ELI-`, `RES-`, `SPK-`) in `analysis/`.
 
 ## Techniques

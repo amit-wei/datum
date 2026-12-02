@@ -13,8 +13,7 @@ the agent that does the work is the one that has to understand the builder.
 
 1. Read the part's inputs in the model: for the product, what the builder has said so
    far; for any other part, what the parent gave it (its entry in the parent's
-   `parts.yaml`, the parent's requirements `of` the functions it `contributes_to`, the
-   interfaces that name it), the elicitation records of the parts above it, and the
+   `parts.yaml`, the parent's model), the elicitation records of the parts above it, and the
    earlier elicitation records of this part.
 2. List what the inputs leave open. Drop anything the model, the code or research can
    answer: ask the builder only what only they know.

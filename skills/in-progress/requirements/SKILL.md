@@ -37,8 +37,8 @@ description: Use when a part's functions are written and what must hold for them
 
 The requirements that say when each function of this part is attained, and how well
 where the builder, a hazard or a budget cares; the requirements that answer the part's
-hazards; the builder's constraints; below the product, this part's own requirements for
-what the parent's requirements and interfaces ask of it; and a proof for each. There is
+hazards; the builder's constraints; this part's own requirements for what its parent's
+requirements and interfaces ask of it; and a proof for each. There is
 no target number of requirements: the scope is bounded by the part's functions.
 
 ## Inputs
@@ -47,16 +47,14 @@ no target number of requirements: the scope is bounded by the part's functions.
   **hazards** (`HAZ-` in `analysis/`).
 - **The elicitation records** (`ELI-` in `analysis/`): the entries marked
   `constraint: true`, and any values the builder gave.
-- **Any part but the product:** the parent's requirements `of` the functions this part
-  `contributes_to` (its entry in the parent's `parts.yaml`), and the parent's interfaces
-  that name this part in `between`, with their requirements.
+- **The parent's model:** read whatever of it this part needs.
 - **Every part:** anything elsewhere in the model that links to this part's ID or its
   functions. Search for them before writing; each is an obligation on this part.
 
 The parent does not write this part's requirements, and how this part meets what it
-owes is this part's choice. For a parent requirement it helps satisfy, write this
-part's own requirements with `parent:` that requirement. For an interface that names
-this part, write this part's side of it, with `of:` the interface.
+owes is this part's choice. Write this part's own requirements, with `parent:` on those
+that help satisfy a parent requirement, and this part's side of each interface that
+names it, with `of:` the interface.
 
 If an input from the parent part is infeasible, conflicts with another, or is missing,
 open an issue on the parent part and raise it with the builder; the parent's step makes
@@ -111,10 +109,6 @@ runs before anything else is written; the rest are due when the end condition ne
   inputs and outputs has been asked the questions in `writing-requirements`.
 - Every hazard of the part is answered by a requirement, or, where it is accepted,
   left open with an issue for synthesis to record the decision.
-- Below the product: every parent requirement `of` a function this part contributes
-  to, and every interface that names this part, has this part's own requirements
-  (`parent:` it, or `of:` the interface), or the builder's batch says why it asks
-  nothing of this part.
 - Every elicitation entry marked `constraint: true` is a requirement with
   `source: builder`, marked `out_of_scope` with a reason, or, for a choice of
   technology, left to synthesis.

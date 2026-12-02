@@ -45,11 +45,14 @@ of writing a requirement around it.
    no function explains ("runs without a network connection") is a requirement with
    `source: builder`. A choice of technology is not: write it into the issue or the
    elicitation record as a preference, for synthesis to decide.
-6. **Below the product, each parent requirement and interface** that reaches this part
-   (`requirements`, Inputs). What must this part hold for the parent's requirement to
-   be met? Write it with `parent:` the parent's requirement, and `of:` this part's
-   function where one does it. For an interface, what must this part do at its side:
-   write it with `of:` the interface.
+6. **The parent's requirements and interfaces.** What must this part hold for a parent
+   requirement to be met? Write it with `parent:` that requirement, and `of:` this
+   part's function where one does it. For each interface that names this part, what
+   must this part do at its side: write it with `of:` the interface. A share of a
+   budget total is one of these: write this part's agreed share with `parent:` the
+   total, and `of:` the interface where the share is on one. The parent keeps the
+   total, its Analysis proof of how the shares combine, and the decision that records
+   the agreed split.
 
 One requirement for each condition that has its own response: they are proved one by
 one.

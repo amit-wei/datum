@@ -25,8 +25,7 @@ author fixed or rejected and why.
 
 1. **Read the inputs before the outputs:** the part's functions with their inputs and
    outputs, its elicitation records, and, below the product, what the parent gave it
-   (the parent functions it `contributes_to`, the parent's requirements `of` those
-   functions, the interfaces that name it). Then the `RES-` records, the decision and
+   (the parent functions it `contributes_to`, and the parent's model). Then the `RES-` records, the decision and
    `parts.yaml`.
 2. **Check each child against the split criteria, from the part's own model.** The
    main risk is a familiar cut copied without testing it. For each child:
