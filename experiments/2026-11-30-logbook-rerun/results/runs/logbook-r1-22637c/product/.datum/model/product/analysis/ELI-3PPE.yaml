@@ -1,0 +1,70 @@
+id: ELI-3PPE
+date: '2026-12-01'
+entries:
+- n: 1
+  question: Which rules does the first version cover?
+  answer: Cover LAPL(A) and SPL recent experience, including touring motor gliders and launch methods,
+    PPL(A) single-engine and touring motor glider rating renewal by experience, and passenger rules, including
+    night and one-time requirements. Also include expiry dates for medical, ratings and language proficiency,
+    with warnings. Leave out towing, cloud flying, mountain flying and engine variants.
+  need: true
+  constraint: true
+- n: 2
+  question: 'Are instructor and examiner privileges and the extra glider conditions beyond ordinary non-commercial
+    flying left out, and how does the app say what it doesn''t check? [Delegated to the agent where the
+    answer says so. Agent''s choice: both are left out; the rule results say what the app does not check.]'
+  answer: 'On leaving out instructor and examiner privileges and the extra glider conditions, and on how
+    the app says what it doesn''t check: No preference, you decide.'
+  need: true
+  constraint: true
+- n: 3
+  question: 'Add: (a) browse recorded entries and details, (b) bring back a removed entry, (c) undo a
+    whole CSV import?'
+  answer: 'a: Yes. b: Yes. c: Yes.'
+  need: true
+- n: 4
+  question: 'Is account security left to later requirements? [Delegated to the agent where the answer
+    says so. Agent''s choice: no separate way to block a lost phone; changing sign-in details is the way
+    to end its access.]'
+  answer: 'Account security: not as you have it. Add signing out, with a warning about unsynced flights,
+    which must not be silently lost. Pilots should also be able to change their sign-in details, and doing
+    that ends other devices'' access once they connect. On a separate way to block a lost phone: No preference,
+    you decide.'
+  need: true
+  constraint: true
+  loss: true
+- n: 5
+  question: How do rule changes arrive?
+  answer: 'Rule changes: yes, rule changes come through app updates, and the app shows how current its
+    rules are.'
+  need: true
+  constraint: true
+- n: 6
+  question: Does the app track instructor signatures?
+  answer: 'Instructor signatures: signing stays in ink with no in-app signing, but the app does need to
+    track it. The pilot marks training and checks as signed. Until then they don''t count where a signature
+    is required, and the app says why. The app can''t verify a signature. Editing a signed entry removes
+    its signed mark, and the app says why. Imported training flights and checks start unsigned, and the
+    pilot marks each one.'
+  need: true
+  constraint: true
+- n: 7
+  question: 'Maintainer tools? [Delegated to the agent where the answer says so. Agent''s choice: none
+    in the product.]'
+  answer: 'Maintainer tools: No preference, you decide.'
+- n: 8
+  question: What else must be in the set?
+  answer: 'Besides the points above, these need to be in: Recovering access to an account, with no manual
+    recovery in the first version. Changing licences, ratings, expiry dates and starting totals, keeping
+    earlier starting totals visible. Pilots can also view and remove these. Browsing and finding past
+    flights. Seeing past imports and restoring entries removed by undoing one. Changing sign-in details.
+    Pilots can enter and change their name and address.'
+  need: true
+  constraint: true
+- n: 9
+  question: 'Are the changed scenarios, and not keeping the CSV file and column matching, right? [Delegated
+    to the agent where the answer says so. Agent''s choice: scenario changes stand; the CSV file and column
+    matching are not kept.]'
+  answer: 'Saying glider acceptance can''t be guaranteed is right. On the other scenario changes (licence
+    numbers and the new CSV import step), not keeping the CSV file and column matching, and anything else
+    here: No preference, you decide.'

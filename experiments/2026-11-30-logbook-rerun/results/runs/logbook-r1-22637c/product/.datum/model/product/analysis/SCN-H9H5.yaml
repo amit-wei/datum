@@ -1,0 +1,27 @@
+id: SCN-H9H5
+status: agreed
+name: Log a day of flying at an airfield without signal
+kind: main
+trigger: The pilot has landed from one or more flights.
+steps:
+- n: 1
+  by: user
+  what: Enters each flight separately on their phone, with no signal, including what the logbook and recency
+    rules need, such as launches, landings, role and any instruction or check.
+- n: 2
+  by: product
+  what: Saves each flight on the phone as its own entry and shows that it has not synced.
+- n: 3
+  by: user
+  what: Later has signal and opens the app.
+- n: 4
+  by: product
+  what: Copies the new entries off the phone and shows that they are synced.
+outcome: Every flight is its own entry, with a copy off the phone.
+needs:
+- ELI-SNBG#1
+- ELI-SNBG#2
+- ELI-SNBG#8
+- ELI-GFFG#4
+- ELI-C4TX#5
+- ELI-C4TX#7

@@ -1,0 +1,45 @@
+id: SCN-361F
+status: agreed
+name: Start a logbook with past experience
+kind: main
+trigger: A pilot decides to use the app as their logbook.
+steps:
+- n: 1
+  by: user
+  what: Sets up the app on their phone without help and creates an account, giving a contact email.
+- n: 2
+  by: product
+  what: Gives the pilot a private logbook, asks them to confirm the contact email, which it does not use until they
+    have, and says that acceptance for glider flying is unconfirmed and
+    cannot be guaranteed, and to keep the paper glider logbook up to date.
+- n: 3
+  by: user
+  what: Enters their name, address and licence numbers; their licences with issue dates, earlier licences
+    and trained privileges and launch methods that the rules need; their ratings; and the expiry dates
+    of their medical, ratings and language proficiency, consenting to the app keeping the medical date
+    if they enter it.
+- n: 4
+  by: product
+  what: Keeps these details.
+- n: 5
+  by: user
+  what: Enters starting totals with the date they run up to.
+- n: 6
+  by: product
+  what: Keeps the starting totals as of that date.
+- n: 7
+  by: user
+  what: Enters the recent flights the recency rules need, one by one.
+- n: 8
+  by: product
+  what: Records each flight; flights up to the totals date count toward the rules and are not added to
+    the totals again.
+outcome: The logbook holds the pilot's past experience, with correct totals, and is ready for new flights.
+needs:
+- ELI-SNBG#4
+- ELI-GFFG#1
+- ELI-GFFG#4
+- ELI-C4TX#7
+- ELI-3PPE#8
+- ELI-SKYK#4
+- ELI-AHKZ#5

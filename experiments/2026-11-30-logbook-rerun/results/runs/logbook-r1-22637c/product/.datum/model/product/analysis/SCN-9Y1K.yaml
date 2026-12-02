@@ -1,0 +1,21 @@
+id: SCN-9Y1K
+status: agreed
+name: Save unsynced records after the account is deleted
+kind: failure
+trigger: A device holds records not yet synced when the account has been deleted.
+preconditions: The device may be signed in, signed out, or locked after a change of sign-in details.
+steps:
+- n: 1
+  by: product
+  what: Tells the pilot on that device, once it learns of the deletion, that the account is deleted and that it holds
+    records not yet synced, and does not erase them without the pilot being able to save them.
+- n: 2
+  by: user
+  what: Asks to save them.
+- n: 3
+  by: product
+  what: Gives the pilot the unsynced records to keep.
+outcome: The pilot has the records that had not synced; none was silently lost.
+needs:
+- ELI-AHKZ#1
+- ELI-AHKZ#2

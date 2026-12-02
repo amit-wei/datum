@@ -1,0 +1,49 @@
+id: ELI-SKYK
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Can a pilot remove a mistaken signed mark without editing the entry? (Proposed: yes.) [Delegated
+    to the agent where the answer says so. Agent''s choice: yes.]'
+  answer: No preference, you decide.
+  need: true
+- n: 2
+  question: 'What happens to unsynced flights on a device after sign-in details change? (Proposed: kept
+    on that device, locked, until someone signs in with the new details, then synced; the app warns at
+    the change; never uploaded to another account.) [Delegated to the agent where the answer says so.
+    Agent''s choice: the proposal.]'
+  answer: No preference, you decide.
+  constraint: true
+  loss: true
+- n: 3
+  question: 'Limit: sign-in details have no viewing screen, only changing; the data copy holds account
+    data, never passwords. [Delegated to the agent where the answer says so. Agent''s choice: the limit
+    stands.]'
+  answer: 'On the first limit, viewing sign-in details: no preference, you decide.'
+  constraint: true
+- n: 4
+  question: 'Limit proposed: removed entries and earlier starting totals are erased only when the account
+    is deleted. [TBD: privacy law is not researched; who may make a privacy request, how it reaches the
+    app and who carries it out, and how consent for the medical date is asked, are not yet stated.]'
+  answer: On the second, one point needs fixing. Earlier versions, including removed entries, are kept
+    until the account is deleted, but the medical date is still erased when consent is withdrawn. Data
+    can also be erased on a privacy request, and then the pilot's app shows which records changed and
+    what kind of information was removed. So "only when you delete your account" isn't right as written.
+  need: true
+  constraint: true
+- n: 5
+  question: 'Limit: past import history cannot be removed separately.'
+  answer: On the third, yes, import history is kept until the account is deleted.
+  constraint: true
+- n: 6
+  question: 'Should the PDF show the app''s signed marks? (Proposed: no, only places for ink signatures.)
+    [Delegated to the agent where the answer says so. Agent''s choice: no.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 7
+  question: 'Add to the question for the authority that instructor sign-offs must be visible, so how a
+    signed copy is to be sent? [Part of the open TBD on acceptance; the builder sends the message.] [Delegated
+    to the agent where the answer says so. Agent''s choice: add it.]'
+  answer: 'On adding it to the ILT question: no preference, you decide.'
+- n: 8
+  question: Close the functional analysis step?
+  answer: 'On closing: agree with the rest. Fix that point in 23, then close and commit.'

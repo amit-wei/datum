@@ -1,0 +1,136 @@
+id: RES-E7ZE
+date: 2026-12-01
+question: "How do known products and systems that do account access (confirmed contact email at set-up; sign in and stay signed in; sign out; change sign-in details; change/confirm contact email with notice to the old address; recover by email; end a device's outdated access after a change; delete after re-confirming identity; supply account data for an export) divide those functions into parts, and is any of it, or the whole, usually bought or reused as one thing?"
+scope: |
+  Narrowed to what written docs can settle: for each of Supabase Auth, Cognito, Auth0, Clerk, and the self-hosted
+  Keycloak, Ory Kratos, Devise, ZITADEL and Lucia, what the vendor's own docs list as features/modules, and
+  whether the four candidate cuts (a) credentials, (b) contact email confirmation and notices, (c) device
+  sessions / ended access, (d) deletion and export appear as separate components or as one service. Builds on
+  RES-6S8N findings 3-6 (Firebase, Supabase) and does not repeat them, except Firebase's old-address email,
+  which RES-6S8N did not cover. Left out: stack recommendation, pricing beyond free tier, app store rules,
+  the logbook's own data and sync. A sample of docs, not a market survey.
+method_limits: |
+  All pages were read through WebFetch, which returns a model's summary of the page, not raw text, so every
+  quote below may not be character-exact; most findings are therefore VERIFIED-secondary. Raw curl was not
+  tried this session (RES-6S8N records that raw fetches to some of these hosts were refused). Unread or
+  unanswered: Clerk's sessions/multi-session pages and a Clerk page on a user deleting their own account
+  (fetched pages did not cover them; search summary only); Auth0 pages on email-change notices and on session
+  revocation plan limits (not covered by pages fetched); Keycloak Account Console sections "Deleting your
+  account" and "Viewing device activity" (only the table-of-contents headings were seen; the 691293-character
+  page was read to character 200000 only); Ory Kratos settings/recovery/verification pages (only the overview);
+  Cognito self-service deletion confirmation requirement (API page only); any data-export feature of Cognito,
+  Clerk, Supabase, Firebase or Keycloak (not found; searched only Auth0). Free-tier status of the services in
+  this record was not checked here (see RES-6S8N findings 3, 5).
+findings:
+- n: 1
+  claim: "Supabase Auth treats the contact-email messages as one template family inside the auth service: confirm sign-up, change email, reset password and reauthentication are 'authentication emails'; password changed, email address changed, phone changed, sign-in method linked/removed are separate opt-in 'security notification emails'. The email-changed notice carries the old address; the change-email message confirms the new one. Notices are sent only when switched on for the project."
+  label: VERIFIED-secondary
+  source: {title: "Supabase Auth: Email templates", ref: "https://supabase.com/docs/guides/auth/auth-email-templates"}
+  where: "template lists; Email address changed notification"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "The email address for your account was changed from {{ .OldEmail }} to {{ .Email }}."
+- n: 2
+  claim: "Supabase models a session as its own record (auth.sessions) tied to the access token by a session_id claim, many per user. Sessions end at sign-out, password change or another security-sensitive action, inactivity or maximum lifetime, or a new sign-in on another device. Inactivity timeout and single-session-per-user are Pro-plan settings. Settings are enforced only at the next refresh, and old session rows may remain. So 'ended access' is a feature of the same auth service, with its own data object."
+  label: VERIFIED-secondary
+  source: {title: "Supabase Auth: User sessions", ref: "https://supabase.com/docs/guides/auth/sessions"}
+  where: "session model; inactivity timeout; single session per user; enforcement timing"
+  read: "WebFetch rendering (a model's output), not raw text"
+  quote: "A session is created when a user signs in. / the check is enforced whenever a session is refreshed next."
+- n: 3
+  claim: "Cognito covers email/phone verification inside the user pool. When a user changes the email, a setting decides whether the old address stays active until the new one is verified; the verification code or link is valid 24 hours. The page read describes no notice to the old address."
+  label: VERIFIED-secondary
+  source: {title: "Amazon Cognito: Configuring email or phone verification", ref: "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-email-phone-verification.html"}
+  where: "Verifying updates to email addresses and phone numbers"
+  read: "WebFetch rendering (a model's output); the section read in full"
+  quote: "When you require that your users first verify the new value, they can use the original value for sign-in and to receive messages until they verify the new value."
+- n: 4
+  claim: "Cognito has session-ending as a distinct operation family in the same service: RevokeToken (one refresh token), GlobalSignOut (user-authorised, all of the user's tokens) and AdminUserGlobalSignOut. Already-issued JWTs still pass a plain signature-and-expiry check. Devices are a further, separate API (ListDevices, ForgetDevice) but are about trusted-device MFA skipping, not about ending a device's login."
+  label: VERIFIED-secondary
+  source: {title: "Amazon Cognito: Ending user sessions with token revocation; Working with user devices", ref: "https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html ; https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html"}
+  where: "GlobalSignOut; 'Things to know about revoking tokens'; remembered devices"
+  read: "WebFetch rendering (a model's output); both pages in full"
+  quote: "revoked tokens will still be valid if they are verified using any JWT library that verifies the signature and expiration of the token."
+- n: 5
+  claim: "Cognito's DeleteUser is a self-service call authorised by the signed-in user's access token. The page does not say the app must re-confirm identity first, and says nothing about the app's own data."
+  label: VERIFIED-secondary
+  source: {title: "Amazon Cognito API: DeleteUser", ref: "https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUser.html"}
+  where: "description"
+  read: "WebFetch rendering; the page in full"
+  quote: "Deletes the profile of the currently signed-in user. A deleted user profile can no longer be used to sign in and can't be restored."
+- n: 6
+  claim: "Auth0 covers access, correction and erasure of user records through the Dashboard and the Management API (including an export-all-users job), not through a self-service portal for the end user. It states that erasing in other systems, and building the workflows, is the customer's job. Its sessions page says sessions can be listed and revoked through the Management API."
+  label: VERIFIED-secondary
+  source: {title: "Auth0: GDPR right to access, correct and erase data; Sessions", ref: "https://auth0.com/docs/secure/data-privacy-and-compliance/gdpr/gdpr-right-to-access-correct-and-erase-data ; https://auth0.com/docs/manage-users/sessions"}
+  where: "Access; Erase; 'You are responsible'; session revocation"
+  read: "WebFetch rendering (a model's output); two pages"
+  quote: "You are responsible for ensuring customer is erased or data is updated in any other databases"
+- n: 7
+  claim: "Clerk presents the account as one hosted product with prebuilt user-profile components; one user can hold several email addresses with one primary. A search summary says users can delete themselves through the UserProfile component once switched on in the dashboard (June 2023 changelog); Clerk's deleting-users page read shows only admin/backend deletion and no bulk deletion. Clerk's session and device pages were not read."
+  label: VERIFIED-secondary
+  source: {title: "Clerk docs: Users overview; Deleting users; changelog 2023-06-23 (search summary)", ref: "https://clerk.com/docs/users/overview ; https://clerk.com/docs/users/deleting-users ; https://clerk.com/changelog/2023-06-23"}
+  where: "overview; deletion; changelog via search result"
+  read: "overview and deletion pages by WebFetch rendering; changelog from search-tool summary only"
+  quote: "Clerk provides the prebuilt components <UserButton /> and <UserProfile /> to help your users manage their profile data."
+- n: 8
+  claim: "Firebase (supplement to RES-6S8N finding 3) has the old-address notice built in: email changes send the old address an email that lets the user undo the change; password reset, email verification and revoking email changes are the three actions that an optional custom handler takes over."
+  label: VERIFIED-secondary
+  source: {title: "Firebase Authentication: Customize email action handlers", ref: "https://firebase.google.com/docs/auth/custom-email-handler"}
+  where: "email action handlers"
+  read: "WebFetch rendering (a model's output)"
+  quote: "Firebase sends an email to their old addresses that allow them to undo the change."
+- n: 9
+  claim: "Self-hosted systems divide the same functions along similar lines but still ship them together. Devise (Ruby on Rails) lists them as ten opt-in modules in one library: Database Authenticatable (password), Confirmable (confirmation emails), Recoverable (reset), Registerable (sign-up, edit and destroy account), Rememberable (stay signed in), Timeoutable, Lockable, among others. Within Confirmable, 'reconfirmable' holds a changed email as unconfirmed until confirmed, and an optional setting notifies the original address when the change is requested; password-change notice is a second option. Devise's doc comments read contain no step that ends other devices' sessions on password change."
+  label: VERIFIED-secondary
+  source: {title: "Devise README; lib/devise/models/confirmable.rb and database_authenticatable.rb", ref: "https://github.com/heartcombo/devise ; https://raw.githubusercontent.com/heartcombo/devise/main/lib/devise/models/confirmable.rb ; https://raw.githubusercontent.com/heartcombo/devise/main/lib/devise/models/database_authenticatable.rb"}
+  where: "module list; Confirmable options; notification options"
+  read: "README and the two source files by WebFetch rendering (a model's output)"
+  quote: "+reconfirmable+: requires any email changes to be confirmed (exactly the same way as initial account confirmation) to be applied."
+- n: 10
+  claim: "Ory Kratos (self-hosted or hosted identity server) names the flows as separate self-service flows: Registration, Login, Logout, User Settings, Account Recovery, Address Verification, 2FA. The app draws every screen; Ory handles session and CSRF cookies. The split is by flow, all in one server."
+  label: VERIFIED-secondary
+  source: {title: "Ory Kratos: Self-service flows", ref: "https://www.ory.com/docs/kratos/self-service"}
+  where: "flow list; UI responsibility"
+  read: "WebFetch rendering (a model's output); the overview page only, not the linked flow pages"
+  quote: "The Authentication UI (your application!) is responsible for rendering the actual Login and Registration HTML Forms."
+- n: 11
+  claim: "Keycloak (self-hosted server) splits at the level of 'required actions' (VERIFY_EMAIL, UPDATE_EMAIL, Update Password) and a user-facing Account Console. UPDATE_EMAIL asks for re-authentication if the last sign-in is over 5 minutes old and, when verification is on, mails a link to the new address without changing the account email. The Account Console headings include device activity and 'Deleting your account'; their text was not read."
+  label: VERIFIED-secondary
+  source: {title: "Keycloak Server Administration Guide", ref: "https://www.keycloak.org/docs/latest/server_admin/index.html"}
+  where: "required actions: Update Email; Account Console headings"
+  read: "WebFetch rendering (a model's output) of characters 0-200000 of 691293; Account Console sections themselves not read"
+  quote: "the action will send an email with a link to the new email address without changing the account email."
+- n: 12
+  claim: "ZITADEL documents self-deletion as one permissioned endpoint (the Console button calls the same endpoint); the doc puts re-verification before the delete option, user confirmation, clearing local session state and keeping your own compliance record on the application. Deleting revokes tokens."
+  label: VERIFIED-secondary
+  source: {title: "ZITADEL docs: User self-deletion", ref: "https://zitadel.com/docs/guides/manage/user/self-deletion"}
+  where: "whole page"
+  read: "WebFetch rendering (a model's output); the page in full"
+  quote: "log the request in your own application before calling the API"
+- n: 13
+  claim: "A do-it-yourself route exists but the best-known TypeScript library for it was withdrawn: the Lucia site says the package is deprecated and replaced by a code example and a written guide ('Auth Book'). The page read does not list email verification or password reset topics."
+  label: VERIFIED-secondary
+  source: {title: "Lucia (site home)", ref: "https://lucia-auth.com/"}
+  where: "home page"
+  read: "WebFetch rendering (a model's output); home page only"
+  quote: "Lucia was deprecated in March 2025."
+- n: 14
+  claim: "Test of the four candidate cuts against these sources. (a) Credentials/recovery/change details and (b) email confirmation and notices are not separate components in any source read: they are templates and settings inside one service or library (Supabase, Cognito, Firebase) or one module (Devise Confirmable, Recoverable) or flows of one server (Kratos, Keycloak). (c) Sessions/ended access is a named sub-area with its own API or table in every source that documents it (Supabase auth.sessions; Cognito RevokeToken/GlobalSignOut; Auth0 Management API sessions; Firebase refresh-token revocation per RES-6S8N 4), but in the same service as sign-in. (d) Deletion appears as one endpoint beside the rest (Cognito DeleteUser, Auth0 delete, ZITADEL, Clerk, Devise Registerable); export of account data was found only as Auth0's bulk export-all-users job, an operator tool, not an end-user download. Where deletion meets the app's own data, all sources that speak to it hand that to the app (Auth0, ZITADEL; RES-6S8N finding 6)."
+  label: INFERRED
+  basis: "findings 1-13 and RES-6S8N findings 3-6; absence of a separate component on the pages read, not proof none exists"
+- n: 15
+  claim: "Reuse pattern: every managed service read (Supabase, Cognito, Auth0, Clerk, Firebase) and every self-hosted system read (Devise, Kratos, Keycloak, ZITADEL) offers sign-up, sign-in, sign-out, password and email change, recovery and account deletion together; none of the pages read presents them as parts to be bought separately. What the sources leave to the application: screens (Kratos), the app's own data on deletion (Auth0, ZITADEL), re-confirmation before deletion (ZITADEL page; Cognito page silent), decisions on notices (opt-in in Supabase, Devise; built-in in Firebase), and token lifetime after revocation (Cognito, Supabase, Firebase). No page covers a locally stored, offline-capable client keeping working access after the server ended it."
+  label: INFERRED
+  basis: "findings 1-13"
+conclusion: |
+  In the sources read, account access is usually taken as one reused thing: a managed auth service or an
+  identity server/library gives sign-up with confirmed email, sign-in, sign-out, credential change, email-change
+  confirmation, recovery and self-deletion together. The four candidate cuts do not appear as separate bought
+  components. (a) and (b) are the same service, (b) being templates and settings (notices to the old address
+  are built in at Firebase, opt-in at Supabase and Devise, not seen in the Cognito page read). (c) sessions is a
+  named area with its own API or table but inside the same service. (d) deletion is one call; export of account
+  data was found only as Auth0's operator export. What stays with the app in every source is the app's own data
+  on deletion, the screens, and what a signed-out or revoked client may still hold. Free-tier status of these
+  services was not checked in this record (see RES-6S8N).
+  Choice left to the builder: whether account-access stops as one part (bought/reused service plus the app's
+  own deletion and export wiring) or splits at (c) and (d) where they touch the logbook's own data. Sources
+  give a reuse pattern, not a rule for where to cut.

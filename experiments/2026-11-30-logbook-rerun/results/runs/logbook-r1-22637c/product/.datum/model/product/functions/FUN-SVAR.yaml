@@ -1,0 +1,21 @@
+id: FUN-SVAR
+status: agreed
+name: Show the contact email
+definition: Shows the pilot their account's current contact email with the account setup details.
+serves:
+- SCN-Q2YJ#2
+inputs:
+- name: pilot identity
+  from: FUN-KZ19
+- name: account
+  from: FUN-KZ19
+- name: changed account
+  from: FUN-M4EE
+- name: changed contact
+  from: FUN-Y4W0
+- name: recovered account
+  from: FUN-W14Q
+outputs:
+- name: current contact email
+  to:
+  - pilot

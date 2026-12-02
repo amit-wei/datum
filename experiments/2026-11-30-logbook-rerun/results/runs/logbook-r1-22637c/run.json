@@ -1,0 +1,58 @@
+{
+  "run": "logbook-r1-22637c",
+  "repeat": 1,
+  "made": "setup.py",
+  "invocations": [
+    {
+      "datum": "3467a51",
+      "dirty": false,
+      "started": "2026-12-01 19:12",
+      "options": {
+        "run": "logbook-r1-22637c",
+        "dry_run": false,
+        "max_depth": 0,
+        "parts": "",
+        "budget": 30.0,
+        "phase_budget": 25.0,
+        "max_rounds": 15,
+        "max_sessions": 2,
+        "max_turns": 200,
+        "timeout": 3600
+      }
+    },
+    {
+      "datum": "3467a51",
+      "dirty": false,
+      "started": "2026-12-01 19:47",
+      "options": {
+        "run": "logbook-r1-22637c",
+        "dry_run": false,
+        "max_depth": 0,
+        "parts": "",
+        "budget": 30.0,
+        "phase_budget": 25.0,
+        "max_rounds": 15,
+        "max_sessions": 2,
+        "max_turns": 200,
+        "timeout": 3600
+      }
+    },
+    {
+      "datum": "3467a51",
+      "dirty": false,
+      "started": "2026-12-01 19:59",
+      "options": {
+        "run": "logbook-r1-22637c",
+        "dry_run": false,
+        "max_depth": 1,
+        "parts": "account-access",
+        "budget": 35.33,
+        "phase_budget": 25.0,
+        "max_rounds": 15,
+        "max_sessions": 2,
+        "max_turns": 200,
+        "timeout": 3600
+      }
+    }
+  ]
+}

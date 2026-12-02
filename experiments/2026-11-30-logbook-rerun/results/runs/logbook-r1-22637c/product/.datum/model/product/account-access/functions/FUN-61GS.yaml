@@ -1,0 +1,52 @@
+id: FUN-61GS
+status: agreed
+parent: FUN-Y4W0
+name: Change the contact email
+definition: Replaces the account's contact email when the signed-in pilot asks and confirms their identity again.
+  The new address is used once the pilot has confirmed it, and a notice goes to the old one.
+rationale: ELI-N9W4#2 and ELI-N9W4#3.
+inputs:
+- name: new contact email
+  from: pilot
+- name: identity confirmation
+  holds: the pilot showing again who they are
+  from: pilot
+- name: email confirmation
+  holds: what shows the new address is the pilot's
+  from: pilot
+- name: pilot identity
+  from: FUN-1GP3
+- name: new account
+  from: FUN-KE5F
+- name: changed account
+  from: FUN-6JPG
+- name: recovered account
+  from: FUN-QB0Y
+- name: changed contact
+  from: FUN-61GS
+- name: pending contact email
+  holds: the new address waiting for the pilot's confirmation
+  from: FUN-61GS
+outputs:
+- name: confirmation request
+  holds: asking the pilot to confirm the new address, sent to it
+  to:
+  - pilot
+- name: old contact notice
+  holds: about the change of contact email, sent to the old address
+  to:
+  - pilot
+- name: pending contact email
+  holds: the new address waiting for the pilot's confirmation, not yet used
+  to:
+  - FUN-61GS
+- name: changed contact
+  holds: the account's confirmed contact email after the change
+  to:
+  - FUN-61GS
+  - FUN-1ZDM
+  - FUN-1GP3
+  - FUN-6JPG
+  - FUN-QB0Y
+  - FUN-A9TA
+  - FUN-EJP1

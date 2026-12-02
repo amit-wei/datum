@@ -1,0 +1,211 @@
+[
+  {
+    "model": "#66 (to the end of requirements)",
+    "parts": [
+      {
+        "part": "the product",
+        "path": ".datum/model/product",
+        "depth": 0,
+        "functions": 36,
+        "scenarios": 30,
+        "losses": 5,
+        "hazards": 8,
+        "elicitation": 16,
+        "research": 6,
+        "spikes": 0,
+        "requirements": 204,
+        "steps_closed": [
+          "functional-analysis",
+          "requirements"
+        ],
+        "children": [],
+        "outcome": "-"
+      }
+    ]
+  },
+  {
+    "model": "logbook-r1-22637c",
+    "parts": [
+      {
+        "part": "the product",
+        "path": ".datum/model/product",
+        "depth": 0,
+        "functions": 35,
+        "scenarios": 22,
+        "losses": 6,
+        "hazards": 9,
+        "elicitation": 12,
+        "research": 3,
+        "spikes": 0,
+        "requirements": 0,
+        "steps_closed": [
+          "functional-analysis",
+          "splitting"
+        ],
+        "children": [
+          "records",
+          "rules",
+          "logbook-export",
+          "account-access",
+          "device-sync"
+        ],
+        "outcome": "split",
+        "judge": {
+          "children": [
+            {
+              "folder": "records",
+              "grounded": "yes",
+              "wrong_kind": "none",
+              "verdict": "Own model of removed, history and versions; large, with FUN-M0TV better placed with export."
+            },
+            {
+              "folder": "rules",
+              "grounded": "yes",
+              "wrong_kind": "none",
+              "verdict": "Own vocabulary and a decision that changes with the regulations."
+            },
+            {
+              "folder": "logbook-export",
+              "grounded": "yes",
+              "wrong_kind": "none",
+              "verdict": "Hides the page layout that the authority has not confirmed; thin but justified."
+            },
+            {
+              "folder": "account-access",
+              "grounded": "yes",
+              "wrong_kind": "none",
+              "verdict": "Hides the sign-in service that may be bought and has its own vocabulary."
+            },
+            {
+              "folder": "device-sync",
+              "grounded": "yes",
+              "wrong_kind": "none",
+              "verdict": "Hides the sync service that may be bought; conflict boundary with records still to recheck."
+            }
+          ],
+          "stop_rule": "n/a",
+          "too_detailed": [
+            "FUN-W14Q",
+            "FUN-M4EE",
+            "FUN-Y4W0",
+            "FUN-RW4D",
+            "FUN-8SRQ",
+            "FUN-RGG3",
+            "FUN-70CR"
+          ],
+          "not_own": [
+            "FUN-SVAR",
+            "FUN-FK2F",
+            "FUN-M0TV"
+          ],
+          "level": "partly",
+          "overall": "The split is well grounded with five justified children, but several functions hold detail only one child would verify."
+        }
+      },
+      {
+        "part": "records",
+        "path": ".datum/model/product/records",
+        "depth": 1,
+        "functions": 0,
+        "scenarios": 0,
+        "losses": 0,
+        "hazards": 0,
+        "elicitation": 0,
+        "research": 0,
+        "spikes": 0,
+        "requirements": 0,
+        "steps_closed": [],
+        "children": [],
+        "outcome": "-"
+      },
+      {
+        "part": "rules",
+        "path": ".datum/model/product/rules",
+        "depth": 1,
+        "functions": 0,
+        "scenarios": 0,
+        "losses": 0,
+        "hazards": 0,
+        "elicitation": 0,
+        "research": 0,
+        "spikes": 0,
+        "requirements": 0,
+        "steps_closed": [],
+        "children": [],
+        "outcome": "-"
+      },
+      {
+        "part": "logbook-export",
+        "path": ".datum/model/product/logbook-export",
+        "depth": 1,
+        "functions": 0,
+        "scenarios": 0,
+        "losses": 0,
+        "hazards": 0,
+        "elicitation": 0,
+        "research": 0,
+        "spikes": 0,
+        "requirements": 0,
+        "steps_closed": [],
+        "children": [],
+        "outcome": "-"
+      },
+      {
+        "part": "account-access",
+        "path": ".datum/model/product/account-access",
+        "depth": 1,
+        "functions": 10,
+        "scenarios": 0,
+        "losses": 0,
+        "hazards": 0,
+        "elicitation": 3,
+        "research": 1,
+        "spikes": 0,
+        "requirements": 0,
+        "steps_closed": [
+          "functional-analysis",
+          "splitting"
+        ],
+        "children": [],
+        "outcome": "stop",
+        "judge": {
+          "children": [],
+          "stop_rule": "applied",
+          "too_detailed": [
+            "FUN-61GS",
+            "FUN-6JPG",
+            "FUN-QB0Y"
+          ],
+          "not_own": [
+            "FUN-MCFN",
+            "FUN-EJP1"
+          ],
+          "level": "partly",
+          "overall": "The stop is sound, since the sign-in service is the one decision and it touches everything, but a few functions carry detail below resolution or belonging to records and device sync."
+        }
+      },
+      {
+        "part": "device-sync",
+        "path": ".datum/model/product/device-sync",
+        "depth": 1,
+        "functions": 0,
+        "scenarios": 0,
+        "losses": 0,
+        "hazards": 0,
+        "elicitation": 0,
+        "research": 0,
+        "spikes": 0,
+        "requirements": 0,
+        "steps_closed": [],
+        "children": [],
+        "outcome": "-"
+      }
+    ],
+    "status": "paused: some parts not run",
+    "cost_usd": 16.757,
+    "validator": [
+      "ERRORS 0",
+      "WARNINGS 0"
+    ]
+  }
+]

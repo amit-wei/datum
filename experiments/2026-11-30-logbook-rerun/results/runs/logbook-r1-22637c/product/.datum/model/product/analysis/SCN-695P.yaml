@@ -1,0 +1,19 @@
+id: SCN-695P
+status: agreed
+name: Recover access to an account
+kind: failure
+trigger: The pilot cannot sign in.
+steps:
+- n: 1
+  by: user
+  what: Asks to recover access.
+- n: 2
+  by: product
+  what: Gives the pilot access again without anyone handling it by hand, sending any message for it only to the contact
+    email confirmed beforehand. If the sign-in details change, warns that other devices lose access once they connect,
+    with their unsynced flights locked until a sign-in with the new details.
+outcome: The pilot can get at their logbook again.
+needs:
+- ELI-3PPE#8
+- ELI-AHKZ#5
+- ELI-AHKZ#6

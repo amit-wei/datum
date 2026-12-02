@@ -1,0 +1,27 @@
+id: FUN-JH6J
+status: agreed
+name: Log a flight
+definition: Records one flight the pilot has made as its own entry.
+serves:
+- SCN-361F#8
+- SCN-H9H5#2
+inputs:
+- name: flight details
+  holds: what the logbook and the covered recency rules need about one flight, such as date, places, times,
+    aircraft, launches and launch method, landings, role, and any instruction or check flown on it
+  from: pilot
+outputs:
+- name: recorded flights
+  holds: one entry per flight
+  to:
+  - FUN-8SRQ
+  - FUN-P1XS
+  - FUN-VAQK
+  - FUN-S0M6
+  - FUN-15EX
+  - FUN-70CR
+  - FUN-7P67
+  - FUN-Y53B
+  - FUN-9FHY
+  - FUN-4E86
+  - FUN-RS1E

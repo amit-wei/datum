@@ -1,0 +1,19 @@
+id: SCN-8RPQ
+status: agreed
+name: Recover after losing a phone
+kind: failure
+trigger: The pilot's phone is lost or broken.
+preconditions: The pilot has an account.
+steps:
+- n: 1
+  by: user
+  what: Sets up the app on a new phone and signs in.
+- n: 2
+  by: product
+  what: Brings back every record that had synced.
+- n: 3
+  by: user
+  what: Re-enters any flight that had not synced, which the app had shown as not synced.
+outcome: The logbook is back; only records that never left the old phone had to be entered again.
+needs:
+- ELI-GFFG#4

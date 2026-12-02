@@ -1,0 +1,44 @@
+id: FUN-YGQ2
+status: agreed
+name: Bring back a removed entry
+definition: Puts an entry the pilot removed, singly or by undoing an import, back into the logbook.
+serves:
+- SCN-1ZEX#4
+- SCN-WG51#6
+inputs:
+- name: entry to bring back
+  from: pilot
+- name: corrected records
+  from: FUN-P1XS
+- name: entries removed by undo
+  from: FUN-BHAB
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: privacy erasures
+  from: FUN-RS1E
+- name: medical date erasure
+  from: FUN-BJ2C
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: brought-back entries
+  holds: entries back in the logbook
+  to:
+  - FUN-8SRQ
+  - FUN-VAQK
+  - FUN-S0M6
+  - FUN-15EX
+  - FUN-70CR
+  - FUN-Y53B
+  - FUN-7P67
+  - FUN-9FHY
+  - FUN-P2GE
+  - FUN-P1XS
+  - FUN-3B9F
+  - FUN-JF2Q
+  - FUN-BHAB
+  - FUN-96JH
+  - FUN-4E86
+  - FUN-9XPR
+  - FUN-RS1E
+  - FUN-BJ2C

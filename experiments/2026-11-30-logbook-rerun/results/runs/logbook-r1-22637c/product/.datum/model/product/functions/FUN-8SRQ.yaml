@@ -1,0 +1,57 @@
+id: FUN-8SRQ
+status: agreed
+name: Save unsynced records after account deletion
+definition: Tells the pilot that a device holds records not yet synced to an account that has been deleted, whether it is signed in, signed out or locked, and gives
+  them those records to keep, so that none is erased without the pilot being able to save them.
+serves:
+- SCN-9Y1K#1
+- SCN-9Y1K#3
+inputs:
+- name: save request
+  from: pilot
+- name: account deletion
+  from: FUN-X8F3
+- name: sync status
+  from: FUN-Y53B
+- name: recorded flights
+  from: FUN-JH6J
+- name: recorded flights
+  from: FUN-JF2Q
+- name: recorded starting totals
+  from: FUN-RMRG
+- name: recorded pilot details and qualifications
+  from: FUN-0YMS
+- name: corrected records
+  from: FUN-P1XS
+- name: import record
+  from: FUN-JF2Q
+- name: signed marks
+  from: FUN-4E86
+- name: entries removed by undo
+  from: FUN-BHAB
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: removed signed marks
+  from: FUN-BBHP
+- name: medical date erasure
+  from: FUN-BJ2C
+- name: privacy erasures
+  from: FUN-RS1E
+- name: resolved entries
+  from: FUN-8C79
+- name: conflicting versions
+  from: FUN-RGG3
+- name: rejected versions
+  from: FUN-8C79
+- name: earlier versions
+  from: FUN-P1XS
+- name: earlier starting totals
+  from: FUN-P1XS
+outputs:
+- name: unsynced records notice
+  to:
+  - pilot
+- name: saved unsynced records
+  holds: what had not been synced from this device
+  to:
+  - pilot

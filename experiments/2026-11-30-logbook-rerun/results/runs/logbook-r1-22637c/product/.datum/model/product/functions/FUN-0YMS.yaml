@@ -1,0 +1,33 @@
+id: FUN-0YMS
+status: agreed
+name: Record the pilot's details and qualifications
+definition: Records the pilot's own details and the licences, ratings, expiry dates and checks they hold,
+  as the pilot reads them from their documents.
+serves:
+- SCN-361F#4
+- SCN-796X#2
+inputs:
+- name: pilot details and qualifications
+  holds: name, address, licence numbers, licences with issue dates (the original national date for a converted
+    licence), earlier licences, trained privileges and launch methods, ratings, medical and language proficiency
+    expiry dates, and checks or endorsements not recorded on a flight, and consent to keep the medical
+    date
+  from: pilot
+outputs:
+- name: recorded pilot details and qualifications
+  holds: the pilot's details, licences and issue dates, earlier licences, trained privileges and launch
+    methods, ratings, expiry dates, and checks not recorded on a flight, and the pilot's consent to keep
+    the medical date
+  to:
+  - FUN-8SRQ
+  - FUN-P1XS
+  - FUN-S0M6
+  - FUN-3B9F
+  - FUN-15EX
+  - FUN-70CR
+  - FUN-7P67
+  - FUN-Y53B
+  - FUN-P2GE
+  - FUN-4E86
+  - FUN-BJ2C
+  - FUN-RS1E

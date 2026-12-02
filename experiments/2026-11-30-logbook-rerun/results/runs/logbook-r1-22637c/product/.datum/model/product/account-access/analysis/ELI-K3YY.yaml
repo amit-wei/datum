@@ -1,0 +1,141 @@
+id: ELI-K3YY
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Carry on with account-access now, ahead of the product''s requirements, synthesis, design evaluation,
+    cases and increment, or do the product''s requirements first? No requirements or interfaces are flowed down
+    to this part yet; all of its first-version share would be analysed, and later product work might reopen it.'
+  answer: 'Carry on with account-access now: yes, go on.'
+- n: 2
+  question: 'What can a pilot do without signal? (Proposed: once signed in on a phone, they can always open their
+    logbook there, however long offline; creating an account or signing in on a new device needs signal.)
+    [Delegated to the agent. Agent''s choice: the proposal.]'
+  answer: No preference, you decide.
+  need: true
+  constraint: true
+- n: 3
+  question: 'Should an unlocked, signed-in phone ask for anything more before showing the logbook? (Proposed: no,
+    the phone''s own lock is enough; anyone using the unlocked phone can see the logbook.) [Delegated to the
+    agent. Agent''s choice: the proposal.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 4
+  question: Is it acceptable that a pilot who cannot prove an account is theirs, with no manual help, is locked
+    out for good?
+  answer: Yes, no manual account recovery in the first version, and I accept that a pilot could lose online access
+    to their logbook for good.
+  constraint: true
+- n: 5
+  question: 'Is the pilot told at sign-up that they could be locked out for good, and how are other devices treated
+    when recovery changes the sign-in details? (Proposed: told at sign-up; other devices as after any change,
+    losing access once they connect, with unsynced flights unlocked by a sign-in with the new details.)
+    [Delegated to the agent. Agent''s choice: the proposal.]'
+  answer: For telling the pilot at sign-up and how other devices are treated after recovery, no preference, you
+    decide.
+  need: true
+  constraint: true
+- n: 6
+  question: What does signing out do about unsynced flights?
+  answer: Signing out should warn about unsynced flights, and they must not be silently lost.
+  need: true
+  constraint: true
+  loss: true
+- n: 7
+  question: 'If the pilot goes on after the warning, what happens to unsynced flights, and can someone else use the
+    device? (Proposed: the flights stay on the device, locked, until the same pilot signs in again; someone else
+    can sign in to their own account but cannot see or upload the first pilot''s data; browser storage can be
+    cleared, so the warning does not promise the flights are safe.) [Delegated to the agent. Agent''s choice:
+    the proposal.]'
+  answer: On the rest, including whether someone else can use that device, no preference, you decide.
+  need: true
+  constraint: true
+- n: 8
+  question: 'Is account deletion final at once, and what about other devices? (Proposed: final, with no undo period;
+    the warning first offers a data copy and says unsynced flights on other devices will not be saved to the
+    account; those devices lose access when they connect, and the account''s data on them, unsynced flights
+    included, is erased. Shown to the builder as low confidence because it permanently destroys records.)
+    [Delegated to the agent. Agent''s choice: the proposal. It assumes a general warning given at deletion is
+    enough for unsynced flights not to be lost silently. Not agreed by the builder afterwards: the erasing of
+    unsynced flights is replaced by ELI-N9W4#1.]'
+  answer: No preference, you decide.
+  need: true
+  constraint: true
+- n: 9
+  question: 'Is a sign-in provider or account type required or ruled out, or is there a limit on where account data
+    is stored? (Proposed: no further limits; a bought service is fine if the budget affords it.) The other
+    whole-part areas are entries 16 to 19. [Delegated to the agent. Agent''s choice: the proposal.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 10
+  question: 'For the product: choices made here that the product''s functions and scenarios do not state: the
+    notice at sign-up (FUN-KZ19, SCN-361F), unsynced flights kept locked at sign-out (FUN-RW4D, SCN-3ER0), other
+    devices after recovery (FUN-W14Q, SCN-695P), and the deletion warning and what happens to other devices,
+    erasing their unsynced flights included (since replaced by ELI-N9W4#1) (FUN-X8F3, SCN-7ZNW). [Sorted when the product was reopened (ELI-AHKZ#10, agreed in ELI-VT67#4 and ELI-VT67#5). Recovery and the deletion warning are in the product. TBD: Open for the items ELI-AHKZ#10 leaves to the requirements step.]'
+  answer: Partly settled, see ELI-AHKZ#10.
+- n: 11
+  question: 'For the product''s synthesis: with records and device sync, who keeps unsynced changes locked and who
+    opens them again on sign-in; who erases what is on a device and in the saved copy when an account is deleted,
+    and in what order, so that nothing is left behind and deletion is not confirmed too early (FUN-X8F3 takes the
+    saved copy, which this part does not); who puts the data copy together from the account data and the rest
+    (FUN-7P67); and how pilot identity and ended access reach them. [TBD: Open, on the product.]'
+  answer: Not yet asked.
+- n: 12
+  question: 'For the product''s requirements: product hazards HAZ-H1EW, HAZ-9EDK, HAZ-TV42, HAZ-7YTF and HAZ-YPH0
+    can also be reached through this part''s functions. No hazard is added here, so what the product flows down
+    must cover these causes. Also, HAZ-TV42 and HAZ-7YTF list FUN-M4EE but not FUN-W14Q, although a recovery that
+    changes the sign-in details also locks unsynced flights. [Since changed on the product: both now list FUN-W14Q. TBD: Open, for the product''s requirements step: covering these causes.]'
+  answer: Not yet asked.
+- n: 13
+  question: 'With no further check on an unlocked phone (ELI-K3YY#3), do changing the sign-in details and deleting
+    the account need the pilot to show who they are again? Without that, whoever holds the phone could take over
+    or permanently delete the account. RES-6S8N finding 3 reports that one managed service asks for a recent sign-in
+    to delete an account or change its email or password. Finding 4 reports that tokens already issued can last up
+    to an hour after a change, which bears on ending other devices'' access once they connect. [Answered for deletion in ELI-N9W4#2, which also covers changing the contact email, and for changing the sign-in details in ELI-CX7M#4.]'
+  answer: See ELI-N9W4#2 and ELI-CX7M#4.
+- n: 14
+  question: 'Browser storage can be cleared while unsynced flights are kept locked there (ELI-K3YY#7), and a pilot
+    who cannot recover the account cannot unlock them. What must hold so that they are not silently lost
+    (ELI-K3YY#6)? The pages in RES-6S8N finding 4 do not cover unsynced data held on a device. [TBD: Open, for the requirements step.]'
+  answer: Not yet asked.
+- n: 15
+  question: 'App store rules on account deletion and sign-in, and the data protection rules for account data, have
+    not been researched (RES-6S8N lists app store rules as not looked at; ELI-C4TX#6). Whether a privacy request
+    can erase account data stays open (ELI-RRFJ#4); no function here does it. [TBD: Open, to be researched before
+    detailed requirements.]'
+  answer: Not yet asked.
+- n: 16
+  question: 'Where it runs: iPhone, Android and a browser; flights can be logged offline (flowed down from ELI-SNBG#7, ELI-SNBG#8). [Delegated to the agent. The limits were shown to the builder in a table in the sixth chat question (entry 9). Agent''s choice: carry the limits over.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 17
+  question: 'The people using it: licensed pilots (ELI-SNBG#3); English first, Dutch possibly later (ELI-GFFG#11); no special accessibility needs known (ELI-C4TX#5). [Delegated to the agent. The limits were shown to the builder in a table in the sixth chat question (entry 9), except the simplicity limit (flowed down from ELI-SNBG#2, ELI-C4TX#5) and the situation of use, quick use on a phone at an airfield, readable in bright sunlight and between flights (flowed down from ELI-C4TX#5, the agent''s choice there after delegation); the answer does not cover those two. Agent''s choice: carry the limits over. These were put to the builder later, see ELI-CX7M#6.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 18
+  question: 'Standards and legal: EU data protection law assumed, not researched (ELI-C4TX#6); whether a privacy request can erase account data is open (ELI-RRFJ#4). [Delegated to the agent. The limits were shown to the builder in a table in the sixth chat question (entry 9). Agent''s choice: carry the limits over.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 19
+  question: 'Getting it into use and keeping it there: pilots set it up without help, an update must never damage existing records, and the builder alone maintains it (ELI-C4TX#7), on a small budget (ELI-GFFG#10). [Delegated to the agent. The limits were shown to the builder in a table in the sixth chat question (entry 9), except that an update must never damage existing records (ELI-C4TX#7); the answer does not cover that one. Agent''s choice: carry the limits over. These were put to the builder later, see ELI-CX7M#6.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 20
+  question: 'Data and events with no function here, for the product: if the account holds anything besides sign-in
+    details, can the pilot correct it? If recovery relies on something apart from the sign-in details, can the pilot
+    change it later? Can a pilot who signed out sign in again on the same phone without signal, to reach flights
+    kept locked there, and what works without signal in a browser (ELI-K3YY#2 covers a signed-in phone and a new
+    device only)? [The contact email is answered in ELI-N9W4#3. Signing in again and browser use without signal wait for the requirements step (ELI-AHKZ#10, ELI-VT67#4). TBD: Open for anything else the account holds, which depends on the sign-in design. A new function would need a product function behind it.]'
+  answer: Partly answered, see ELI-N9W4#3.
+- n: 21
+  question: 'For the product: two flows are missing at the product level that this part now states. FUN-KZ19 and FUN-Y4W0
+    do not name whether the contact email is confirmed yet, nor the new address waiting for confirmation (FUN-KE5F,
+    FUN-61GS), and FUN-W14Q gives "any new sign-in details" with no input for them (FUN-QB0Y). [TBD: Open, on the
+    product. Class II if the product is reopened anyway; otherwise taken up when it is next reopened.]'
+  answer: Not yet asked.
+- n: 22
+  question: 'After the review: product splitting is stale (parts.yaml does not yet list FUN-Y4W0 or FUN-SVAR for account
+    access or say who does FUN-8SRQ; ELI-AHKZ#9). Reopen it, or close this step as it is? Then: do you agree the
+    functions as gone through, with the data table and event list, and close the step?'
+  answer: '1. Yes, go on. 2. Agree all. Close and commit. [The agent reads 1 as agreeing that the stale splitting is
+    to be taken up next, and the step closed now as asked. Splitting is not reopened by this record.]'
+  need: true

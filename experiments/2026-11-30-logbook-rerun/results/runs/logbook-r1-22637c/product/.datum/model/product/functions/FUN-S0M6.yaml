@@ -1,0 +1,55 @@
+id: FUN-S0M6
+status: agreed
+name: Assess the covered recency rules
+definition: Gives, for each covered rule that applies to the pilot, whether the records show it as met,
+  not met or can't determine, withholding a result that an unresolved conflict affects.
+serves:
+- SCN-5EZN#4
+- SCN-5EZN#2
+- SCN-Q4FJ#3
+- SCN-796X#2
+- SCN-CGEQ#2
+- SCN-BDRJ#3
+- SCN-1ZEX#4
+- SCN-WG51#4
+- SCN-BESP#2
+- SCN-T0FA#2
+inputs:
+- name: current date
+  holds: the day the assessment is for
+  from: device
+- name: recorded flights
+  from: FUN-JH6J
+- name: recorded flights
+  from: FUN-JF2Q
+- name: recorded starting totals
+  from: FUN-RMRG
+- name: recorded pilot details and qualifications
+  from: FUN-0YMS
+- name: corrected records
+  from: FUN-P1XS
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: signed marks
+  from: FUN-4E86
+- name: entries removed by undo
+  from: FUN-BHAB
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: removed signed marks
+  from: FUN-BBHP
+- name: medical date erasure
+  from: FUN-BJ2C
+- name: privacy erasures
+  from: FUN-RS1E
+- name: conflicting versions
+  from: FUN-RGG3
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: rule results
+  holds: 'per covered rule: met, not met or can''t determine; the date, or what is missing or unclear,
+    including a missing signed mark; the flights counted. Also how current the app''s rules are, and what it does not check. A result affected by an unresolved conflict is withheld, saying why'
+  to:
+  - pilot
+rationale: The covered rules are those in ELI-3PPE#1 and ELI-3PPE#2.

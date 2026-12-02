@@ -1,0 +1,42 @@
+id: FUN-BJ2C
+status: agreed
+name: Withdraw consent for the medical date
+definition: Stops keeping the pilot's medical date when they withdraw consent, erasing it and its earlier, conflicting and rejected versions.
+serves:
+- SCN-BESP#2
+inputs:
+- name: consent withdrawal
+  from: pilot
+- name: recorded pilot details and qualifications
+  from: FUN-0YMS
+- name: earlier versions
+  from: FUN-P1XS
+- name: corrected records
+  from: FUN-P1XS
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: conflicting versions
+  from: FUN-RGG3
+- name: resolved entries
+  from: FUN-8C79
+- name: rejected versions
+  from: FUN-8C79
+outputs:
+- name: medical date erasure
+  holds: that the medical date and its earlier, conflicting and rejected versions are erased
+  to:
+  - FUN-8SRQ
+  - FUN-3B9F
+  - FUN-S0M6
+  - FUN-P2GE
+  - FUN-15EX
+  - FUN-70CR
+  - FUN-Y53B
+  - FUN-7P67
+  - FUN-P1XS
+  - FUN-9XPR
+  - FUN-YGQ2
+  - FUN-DYKY
+  - FUN-8C79

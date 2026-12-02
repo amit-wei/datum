@@ -1,0 +1,26 @@
+id: SCN-5EZN
+status: agreed
+name: Resolve changes made on two devices
+kind: failure
+trigger: The same entry was changed differently on two devices before either had the other's change.
+steps:
+- n: 1
+  by: product
+  what: Brings the changes together, keeps every version and shows the pilot that they conflict.
+- n: 2
+  by: product
+  what: Until the conflict is resolved, withholds the affected rule results and clearly marks the affected
+    totals, warnings and PDFs. Where the pilot browses flights or recorded details, marks a conflicting
+    entry and presents no version as settled.
+- n: 3
+  by: user
+  what: Looks at the versions and chooses which one stands.
+- n: 4
+  by: product
+  what: Applies the chosen version, keeps each rejected one, and updates totals, warnings and rule results.
+outcome: The pilot has decided what the entry says, and no version was silently lost or changed.
+needs:
+- ELI-RRFJ#2
+- ELI-5QS8#1
+- ELI-5QS8#2
+- ELI-5QS8#3

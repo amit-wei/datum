@@ -1,0 +1,62 @@
+id: FUN-JF2Q
+status: agreed
+name: Import past flights from a CSV file
+definition: Records past flights from the pilot's CSV file once the pilot has checked a preview and confirmed
+  it.
+serves:
+- SCN-5EZN#2
+- SCN-JNHE#3
+- SCN-JNHE#5
+inputs:
+- name: CSV file
+  holds: past flights from a spreadsheet or another tool
+  from: pilot
+- name: column matching
+  holds: which file column is which logbook field
+  from: pilot
+- name: import confirmation
+  holds: confirm or cancel
+  from: pilot
+- name: recorded starting totals
+  from: FUN-RMRG
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: corrected records
+  from: FUN-P1XS
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: privacy erasures
+  from: FUN-RS1E
+- name: conflicting versions
+  from: FUN-RGG3
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: import preview
+  holds: the rows as they would be saved, rows that cannot be read, and totals to compare, clearly marked where an unresolved conflict affects them
+  to:
+  - pilot
+- name: recorded flights
+  holds: one entry per flight
+  to:
+  - FUN-8SRQ
+  - FUN-P1XS
+  - FUN-VAQK
+  - FUN-S0M6
+  - FUN-15EX
+  - FUN-70CR
+  - FUN-7P67
+  - FUN-Y53B
+  - FUN-9FHY
+  - FUN-4E86
+  - FUN-RS1E
+- name: import record
+  holds: each past import and which entries it added
+  to:
+  - FUN-8SRQ
+  - FUN-BHAB
+  - FUN-96JH
+  - FUN-70CR
+  - FUN-Y53B
+  - FUN-7P67
+  - FUN-RS1E

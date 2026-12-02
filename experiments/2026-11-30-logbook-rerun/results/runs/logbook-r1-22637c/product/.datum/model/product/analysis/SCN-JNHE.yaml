@@ -1,0 +1,33 @@
+id: SCN-JNHE
+status: agreed
+name: Import past flights from a CSV file
+kind: variation
+trigger: A pilot has past flights in a spreadsheet or an export from another tool.
+preconditions: The pilot has an account.
+steps:
+- n: 1
+  by: user
+  what: Signs in on a computer browser and chooses the CSV file.
+- n: 2
+  by: user
+  what: Matches the file's columns to the logbook's fields.
+- n: 3
+  by: product
+  what: Shows a preview, flags the rows it cannot read, and shows totals to compare. Nothing is saved
+    yet.
+- n: 4
+  by: user
+  what: Compares the totals, then confirms, or changes the matching, or cancels.
+- n: 5
+  by: product
+  what: Saves the flights only on confirmation, without counting flights covered by starting totals twice.
+- n: 6
+  by: product
+  what: Brings the saved flights onto the pilot's phone when it next has signal.
+outcome: The confirmed flights are in the logbook; after a cancel the logbook is unchanged.
+needs:
+- ELI-GFFG#1
+- ELI-C4TX#2
+- ELI-SNBG#7
+- ELI-GFFG#4
+- ELI-3PPE#6

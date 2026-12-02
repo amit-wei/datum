@@ -1,0 +1,15 @@
+id: SCN-T0FA
+status: agreed
+name: Remove a mistaken signed mark
+kind: failure
+trigger: The pilot finds they marked something as signed that was not.
+steps:
+- n: 1
+  by: user
+  what: Removes the signed mark.
+- n: 2
+  by: product
+  what: Removes only the mark and updates rule results.
+outcome: The entry is unsigned and otherwise unchanged.
+needs:
+- ELI-SKYK#1

@@ -1,0 +1,32 @@
+id: FUN-KE5F
+status: agreed
+parent: FUN-KZ19
+name: Set up the pilot's account
+definition: Creates an account for a new pilot, requiring a contact email that the pilot confirms before it is used, and telling them that without a way to prove it is theirs they could
+  lose online access to it for good.
+rationale: The contact email is ELI-N9W4#3. The notice is the agent's choice after delegation (ELI-K3YY#5).
+inputs:
+- name: account details
+  holds: what identifies the pilot when they create the account, their sign-in details and a contact email included
+  from: pilot
+- name: email confirmation
+  holds: what shows the contact email is the pilot's
+  from: pilot
+outputs:
+- name: new account
+  holds: the pilot's account data, sign-in details and contact email included, and whether the contact email is confirmed yet
+  to:
+  - FUN-61GS
+  - FUN-1ZDM
+  - FUN-1GP3
+  - FUN-6JPG
+  - FUN-QB0Y
+  - FUN-A9TA
+  - FUN-EJP1
+- name: confirmation request
+  holds: asking the pilot to confirm the contact email, sent to it
+  to:
+  - pilot
+- name: no manual recovery notice
+  to:
+  - pilot

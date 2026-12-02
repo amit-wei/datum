@@ -1,0 +1,33 @@
+id: FUN-MCFN
+status: agreed
+parent: FUN-M4EE
+name: End a device's outdated access
+definition: When a signed-in device connects after the sign-in details were changed or the account was deleted
+  elsewhere, ends the pilot's access on it. After a change, unsynced flights are kept locked; after deletion, the
+  account's data on the device is to be erased, except that records not yet synced are not erased without the pilot
+  being able to save them.
+rationale: It also acts after a recovery that changed the sign-in details (ELI-K3YY#5) and after deletion
+  (ELI-K3YY#8), both the agent's choices after delegation. Keeping unsynced records saveable after deletion is
+  ELI-N9W4#1. The change case is ELI-3PPE#4 and ELI-SKYK#2.
+inputs:
+- name: connection
+  holds: that this signed-in device can reach the account again
+  from: device
+- name: pilot identity
+  holds: who is signed in on this device
+  from: FUN-1GP3
+- name: changed account
+  from: FUN-6JPG
+- name: recovered account
+  from: FUN-QB0Y
+- name: account deletion
+  from: FUN-A9TA
+outputs:
+- name: ended access
+  holds: that the pilot's logbook may no longer be got into on this device, and whether what is on it is kept
+    locked (changed sign-in details) or to be erased (deleted account), records not yet synced not being erased without the pilot being able to save them
+  to:
+  - FUN-1GP3
+  - pilot
+  - records
+  - device sync

@@ -1,0 +1,28 @@
+id: SCN-CGEQ
+status: agreed
+name: Correct or remove a recorded entry
+kind: variation
+trigger: The pilot finds a recorded entry wrong, outdated or unwanted.
+steps:
+- n: 1
+  by: user
+  what: Changes or removes an entry, such as their name, address, a rating, an expiry date or starting
+    totals, on the phone or in a browser.
+- n: 2
+  by: product
+  what: Applies the change, keeping earlier versions and removed entries, with earlier starting totals
+    visible, and updates totals, warnings and rule results.
+- n: 3
+  by: product
+  what: If a signed entry was edited, removes its signed mark and says why.
+- n: 4
+  by: user
+  what: Checks the result.
+outcome: The record is right; nothing changed but what the pilot asked for and a removed signed mark they
+  were told about.
+needs:
+- ELI-SNBG#11
+- ELI-GFFG#4
+- ELI-3PPE#8
+- ELI-3PPE#6
+- ELI-SKYK#4

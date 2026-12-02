@@ -1,0 +1,25 @@
+id: FUN-96JH
+status: agreed
+name: Show past imports
+definition: Shows the pilot their past CSV imports and which of their entries are removed.
+serves:
+- SCN-WG51#2
+inputs:
+- name: corrected records
+  from: FUN-P1XS
+- name: import record
+  from: FUN-JF2Q
+- name: entries removed by undo
+  from: FUN-BHAB
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: privacy erasures
+  from: FUN-RS1E
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: past imports shown
+  to:
+  - pilot

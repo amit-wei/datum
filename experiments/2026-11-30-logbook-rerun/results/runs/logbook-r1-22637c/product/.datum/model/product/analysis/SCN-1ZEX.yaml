@@ -1,0 +1,21 @@
+id: SCN-1ZEX
+status: agreed
+name: Bring back a removed entry
+kind: failure
+trigger: The pilot finds they removed an entry they need.
+steps:
+- n: 1
+  by: user
+  what: Asks to see removed entries.
+- n: 2
+  by: product
+  what: Shows the entries the pilot removed.
+- n: 3
+  by: user
+  what: Chooses one to bring back.
+- n: 4
+  by: product
+  what: Brings it back, and updates totals, warnings and rule results.
+outcome: The entry is in the logbook again.
+needs:
+- ELI-3PPE#3

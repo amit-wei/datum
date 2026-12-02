@@ -1,0 +1,10 @@
+id: LOS-NZST
+status: agreed
+statement: A pilot flies when they are not permitted to.
+to:
+- user
+- third party
+from:
+- ELI-GFFG#7
+- ELI-C4TX#4
+- ELI-SNBG#12

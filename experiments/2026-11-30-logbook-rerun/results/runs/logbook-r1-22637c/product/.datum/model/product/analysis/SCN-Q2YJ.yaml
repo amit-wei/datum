@@ -1,0 +1,29 @@
+id: SCN-Q2YJ
+status: agreed
+name: Change the contact email
+kind: variation
+trigger: The pilot wants account messages at a different email address.
+steps:
+- n: 1
+  by: user
+  what: Opens their account setup details.
+- n: 2
+  by: product
+  what: Shows the current contact email.
+- n: 3
+  by: user
+  what: Confirms their identity again and gives the new address.
+- n: 4
+  by: product
+  what: Asks for the new address to be confirmed, and sends a notice to the old one.
+- n: 5
+  by: user
+  what: Confirms the new address.
+- n: 6
+  by: product
+  what: Uses the new address from then on.
+outcome: The confirmed new address is the contact email, and a notice has gone to the old one.
+needs:
+- ELI-AHKZ#3
+- ELI-AHKZ#5
+- ELI-AHKZ#6

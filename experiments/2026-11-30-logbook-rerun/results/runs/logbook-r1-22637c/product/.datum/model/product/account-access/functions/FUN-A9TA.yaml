@@ -1,0 +1,51 @@
+id: FUN-A9TA
+status: agreed
+parent: FUN-X8F3
+name: Delete the account
+definition: Permanently removes the pilot's account and account data when the pilot asks, confirms their identity again
+  and goes on after a warning. The warning offers a data copy first and says that records not yet synced will not be
+  saved to the account, and that a device holding them can still save them. It ends access on the device where deletion is asked for.
+rationale: Confirming identity is ELI-N9W4#2; keeping a way to save unsynced records is ELI-N9W4#1. Final
+  deletion, offering a data copy and ending other devices' access are the agent's choice after delegation
+  (ELI-K3YY#8). Saving them on this device too is the agent's choice after delegation (ELI-CX7M#2).
+inputs:
+- name: deletion request
+  holds: and whether to go on after the warning
+  from: pilot
+- name: pilot identity
+  from: FUN-1GP3
+- name: new account
+  from: FUN-KE5F
+- name: changed account
+  from: FUN-6JPG
+- name: recovered account
+  from: FUN-QB0Y
+- name: changed contact
+  from: FUN-61GS
+- name: identity confirmation
+  holds: the pilot showing again who they are
+  from: pilot
+outputs:
+- name: deletion warning
+  holds: that deletion is final, that a data copy can be taken first, that records not yet synced will not be
+    saved to the account, and that a device holding them can still save them
+  to:
+  - pilot
+- name: account deletion
+  holds: that the account is deleted, so its data is to be removed, except that records not yet synced on a device
+    are not erased without the pilot being able to save them
+  to:
+  - FUN-1GP3
+  - FUN-MCFN
+  - records
+  - device sync
+- name: ended access
+  holds: that the deleted account's logbook may no longer be got into on this device, and that its data on the
+    device is to be erased, except that records not yet synced are not erased without the pilot being able to save them
+  to:
+  - FUN-1GP3
+  - records
+  - device sync
+- name: deletion confirmation
+  to:
+  - pilot

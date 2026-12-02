@@ -1,0 +1,54 @@
+{
+  "run": "logbook-r1-22637c",
+  "status": "paused: some parts not run",
+  "cost_usd": 16.757,
+  "seconds": 4184,
+  "invocations": 3,
+  "date": "2026-12-01",
+  "phases_this_invocation": [
+    {
+      "phase": "i3-00-functional-analysis-the-product",
+      "part": ".datum/model/product",
+      "step": "functional-analysis",
+      "depth": 0,
+      "sessions": 0,
+      "replies": 0,
+      "cost_usd": 0.0,
+      "stops": [],
+      "status": "skipped: closed already"
+    },
+    {
+      "phase": "i3-01-splitting-the-product",
+      "part": ".datum/model/product",
+      "step": "splitting",
+      "depth": 0,
+      "sessions": 0,
+      "replies": 0,
+      "cost_usd": 0.0,
+      "stops": [],
+      "status": "skipped: closed already"
+    },
+    {
+      "phase": "i3-02-functional-analysis-account-access",
+      "part": ".datum/model/product/account-access",
+      "step": "functional-analysis",
+      "depth": 1,
+      "sessions": 2,
+      "replies": 5,
+      "cost_usd": 5.481,
+      "stops": [],
+      "status": "closed"
+    },
+    {
+      "phase": "i3-03-splitting-account-access",
+      "part": ".datum/model/product/account-access",
+      "step": "splitting",
+      "depth": 1,
+      "sessions": 1,
+      "replies": 1,
+      "cost_usd": 0.945,
+      "stops": [],
+      "status": "closed"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+id: SCN-BDRJ
+status: agreed
+name: Mark training or a check as signed
+kind: main
+trigger: An instructor or examiner has signed in ink for training or a check.
+steps:
+- n: 1
+  by: user
+  what: Marks that training or check as signed.
+- n: 2
+  by: product
+  what: Keeps the mark, without claiming to have verified the signature.
+- n: 3
+  by: product
+  what: Updates rule results; where a signature is required and the entry is not marked, it does not count
+    and the product says why.
+outcome: The signed training or check counts where a signature is required.
+needs:
+- ELI-3PPE#6

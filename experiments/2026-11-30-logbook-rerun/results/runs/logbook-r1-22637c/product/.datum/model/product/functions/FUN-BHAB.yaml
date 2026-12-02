@@ -1,0 +1,40 @@
+id: FUN-BHAB
+status: agreed
+name: Undo a CSV import
+definition: Removes the entries of a past import the pilot chooses.
+serves:
+- SCN-WG51#4
+inputs:
+- name: import to undo
+  from: pilot
+- name: corrected records
+  from: FUN-P1XS
+- name: import record
+  from: FUN-JF2Q
+- name: brought-back entries
+  from: FUN-YGQ2
+- name: records and changes from other devices
+  from: FUN-RGG3
+- name: privacy erasures
+  from: FUN-RS1E
+- name: resolved entries
+  from: FUN-8C79
+outputs:
+- name: entries removed by undo
+  holds: the removed entries of an import
+  to:
+  - FUN-8SRQ
+  - FUN-VAQK
+  - FUN-S0M6
+  - FUN-15EX
+  - FUN-70CR
+  - FUN-Y53B
+  - FUN-7P67
+  - FUN-9FHY
+  - FUN-P2GE
+  - FUN-P1XS
+  - FUN-YGQ2
+  - FUN-96JH
+  - FUN-4E86
+  - FUN-9XPR
+  - FUN-RS1E

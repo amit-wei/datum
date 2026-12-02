@@ -1,0 +1,79 @@
+id: ELI-AHKZ
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Said while going through account-access. What happens to unsynced records on a device after the account is
+    deleted? First on deletion in general (ELI-N9W4#1), then asked whether a signed-out or locked device with unsynced
+    flights can also save them (ELI-CX7M#3).'
+  answer: 'I don''t agree with erasing unsynced flights without a way to keep them. Another device can save its unsynced
+    records after the account was deleted. Unsynced flights must not be silently lost. [On signed-out or locked
+    devices] Yes, another device should be able to save its unsynced records after the account is deleted.'
+  need: true
+  constraint: true
+  loss: true
+- n: 2
+  question: 'Does the same hold on the device where deletion is asked for? [From ELI-CX7M#2. Delegated to the agent.
+    Agent''s choice: yes.]'
+  answer: No preference, you decide.
+  need: true
+  constraint: true
+- n: 3
+  question: 'Said while going through account-access (ELI-N9W4#2). What needs identity confirmation? [The agent''s reading of the answer: it holds also where the contact email is
+    used to sign in.]'
+  answer: The pilot confirms their identity again before deleting the account. Changing the contact email also needs
+    identity confirmation, with a notice to the old contact.
+  need: true
+  constraint: true
+- n: 4
+  question: 'Does changing the sign-in details in general need identity confirmation? [From ELI-CX7M#4. Delegated to
+    the agent. Agent''s choice: yes.]'
+  answer: No preference, you decide.
+  constraint: true
+- n: 5
+  question: 'Said while going through account-access (ELI-N9W4#3, ELI-CX7M#1). What contact does an account have?'
+  answer: An email address is required at sign-up, so recovery and security notices only go to a contact set up
+    beforehand. It can be changed as above. It has to be confirmed before the app uses it, both at sign-up and when it
+    changes, and the setup details show the current address. Pilots can also enter and change their name and address.
+    [Later:] Yes, I meant the contact email.
+  need: true
+  constraint: true
+- n: 6
+  question: 'Was "no email or phone notifications" (ELI-GFFG#6) only about expiry warnings? (From ELI-CX7M#5.)'
+  answer: Recovery and security notices do go to the contact email set up beforehand. The "no email or phone
+    notifications" point was about expiry warnings.
+  constraint: true
+- n: 7
+  question: 'After deletion, who may save a device''s unsynced records now that there is no account to sign in to, how
+    does the pilot learn of it on a signed-out or locked device, may they choose to discard them, and when is what is
+    left on the device erased? [TBD: Open, for the requirements step.]'
+  answer: Not yet asked.
+- n: 8
+  question: 'Which security notices are sent besides the one to the old contact email? What can the pilot do before the
+    email is confirmed, when is the old address told, and does changing it end other devices'' access? [TBD: Open, for
+    the requirements step.]'
+  answer: Not yet asked.
+- n: 9
+  question: 'Which part saves unsynced records after deletion, and do account access''s purpose and contributions take
+    in the contact email functions? parts.yaml belongs to splitting. [TBD: Open, for splitting, which is stale after
+    this change.]'
+  answer: Not yet asked.
+- n: 10
+  question: 'What happens here to the choices account-access raised on the product (ELI-K3YY#10, ELI-K3YY#20)? [The
+    agent''s sorting, made before the builder saw it. Changed now: recovery that changes sign-in details (FUN-W14Q,
+    SCN-695P, from ELI-K3YY#5) and the deletion warning (FUN-X8F3, SCN-7ZNW). Left to the requirements step: the
+    notice at sign-up that access could be lost for good, unsynced flights kept locked at sign-out, other devices
+    losing access after deletion, signing in again without signal to reach locked flights, and browser use without
+    signal. TBD: Open for the items left to requirements.]'
+  answer: The sorting is agreed, see ELI-VT67#4 and ELI-VT67#5.
+- n: 11
+  question: 'A pilot gets the old-address notice for a change they did not make. Is there anything they can do? No
+    function responds, and recovery then goes only to the new address. [Since settled.]'
+  answer: No undo in the first version, see ELI-VT67#2.
+- n: 12
+  question: 'Are saved unsynced records only for the pilot to keep, or must the app be able to take them in again? No
+    function takes them back. [Since settled.]'
+  answer: A copy to keep is enough, see ELI-VT67#3.
+- n: 13
+  question: 'Does sync status (FUN-Y53B) cover unsynced earlier versions and earlier starting totals? FUN-Y53B does not
+    take them, though FUN-8SRQ now does. [TBD: Open, for the requirements step.]'
+  answer: Not yet asked.

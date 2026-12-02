@@ -1,0 +1,14 @@
+id: ELI-XR80
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Do the nine drafted scenarios match how pilots would use the app; is any journey missing
+    or unnecessary? (Proposed: keep all nine.)'
+  answer: Yeah, I agree. I can't guarantee these are all the possible user journeys, but that's what you
+    are for I guess.
+- n: 2
+  question: 'What should a rule show when the app can''t tell whether it is met? (Proposed: a third result,
+    "can''t determine", saying what is missing or unclear, never counted as met.) [Delegated to the agent.
+    Agent''s choice: adopt the proposal.]'
+  answer: No preference, you decide.
+  need: true

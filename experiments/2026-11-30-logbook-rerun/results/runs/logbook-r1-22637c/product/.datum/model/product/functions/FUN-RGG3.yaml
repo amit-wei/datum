@@ -1,0 +1,56 @@
+id: FUN-RGG3
+status: agreed
+name: Bring saved changes onto a device
+definition: Brings what was saved from the pilot's other devices, including changes and removals, onto
+  a phone or browser, whether it is new or already in use. Where an entry was changed on two devices before either had the other's change, it keeps every version and treats the conflict as unresolved.
+serves:
+- SCN-5EZN#1
+- SCN-8RPQ#2
+- SCN-JNHE#6
+inputs:
+- name: pilot identity
+  from: FUN-KZ19
+- name: saved copy
+  from: FUN-70CR
+outputs:
+- name: records and changes from other devices
+  to:
+  - FUN-P1XS
+  - FUN-JF2Q
+  - FUN-VAQK
+  - FUN-S0M6
+  - FUN-3B9F
+  - FUN-15EX
+  - FUN-7P67
+  - FUN-9FHY
+  - FUN-P2GE
+  - FUN-YGQ2
+  - FUN-BHAB
+  - FUN-96JH
+  - FUN-4E86
+  - FUN-9XPR
+  - FUN-RS1E
+  - FUN-BJ2C
+  - FUN-BBHP
+  - FUN-DYKY
+  - FUN-8C79
+  holds: additions, changes, removals, conflict resolutions and rejected versions saved from other devices
+- name: conflicting versions
+  holds: the differing versions of an entry changed on two devices before either had the other's change,
+    none discarded; the conflict stays unresolved until one version is chosen
+  to:
+  - FUN-8SRQ
+  - FUN-DYKY
+  - FUN-8C79
+  - FUN-S0M6
+  - FUN-VAQK
+  - FUN-3B9F
+  - FUN-15EX
+  - FUN-JF2Q
+  - FUN-70CR
+  - FUN-7P67
+  - FUN-RS1E
+  - FUN-BJ2C
+  - FUN-Y53B
+  - FUN-P2GE
+  - FUN-9FHY

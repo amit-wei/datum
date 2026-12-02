@@ -1,0 +1,12 @@
+id: FUN-M0TV
+status: agreed
+name: State where logbook acceptance stands
+definition: Tells the pilot what is unconfirmed about acceptance of the logbook, that acceptance cannot
+  be guaranteed, and to keep the paper glider logbook up to date.
+serves:
+- SCN-361F#2
+inputs: []
+outputs:
+- name: acceptance notice
+  to:
+  - pilot

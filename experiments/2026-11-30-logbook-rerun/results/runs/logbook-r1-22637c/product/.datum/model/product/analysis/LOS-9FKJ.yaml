@@ -1,0 +1,9 @@
+id: LOS-9FKJ
+status: agreed
+statement: A pilot's logbook is refused at an official check.
+to:
+- user
+from:
+- ELI-SNBG#6
+- ELI-GFFG#7
+- ELI-C4TX#4

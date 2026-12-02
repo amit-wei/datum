@@ -1,0 +1,46 @@
+id: FUN-1GP3
+status: agreed
+parent: FUN-KZ19
+name: Sign the pilot in
+definition: Gives a pilot with an account access to their own logbook on a phone or in a browser, and keeps them
+  signed in on that device until that access ends.
+rationale: Staying signed in without signal is the agent's choice after delegation (ELI-K3YY#2).
+inputs:
+- name: sign-in attempt
+  holds: what the pilot gives to show who they are
+  from: pilot
+- name: new account
+  from: FUN-KE5F
+- name: changed account
+  from: FUN-6JPG
+- name: recovered account
+  from: FUN-QB0Y
+- name: signed-in state
+  holds: who is signed in on this device, read when the pilot opens the logbook again
+  from: FUN-1GP3
+- name: ended access
+  from: FUN-QRRY
+- name: ended access
+  from: FUN-MCFN
+- name: ended access
+  from: FUN-A9TA
+- name: account deletion
+  from: FUN-A9TA
+- name: changed contact
+  from: FUN-61GS
+outputs:
+- name: signed-in state
+  to:
+  - FUN-1GP3
+- name: pilot identity
+  holds: whose logbook may be got into on this device
+  to:
+  - FUN-61GS
+  - FUN-1ZDM
+  - FUN-QRRY
+  - FUN-6JPG
+  - FUN-MCFN
+  - FUN-A9TA
+  - FUN-EJP1
+  - records
+  - device sync

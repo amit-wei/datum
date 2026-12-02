@@ -1,0 +1,56 @@
+id: ELI-N9W4
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Is deletion right as drafted, with another device erasing the account''s data, unsynced flights included,
+    when it connects (ELI-K3YY#8)?'
+  answer: 'Deletion: I don''t agree with erasing unsynced flights without a way to keep them. Another device can save
+    its unsynced records after the account was deleted. Unsynced flights must not be silently lost.'
+  need: true
+  constraint: true
+  loss: true
+- n: 2
+  question: Should deleting the account or changing sign-in details require the pilot to show who they are again
+    (ELI-K3YY#13)?
+  answer: 'Security: the pilot confirms their identity again before deleting the account. Changing the contact email
+    also needs identity confirmation, with a notice to the old contact.'
+  need: true
+  constraint: true
+- n: 3
+  question: Can the pilot correct account details, or change what recovery relies on (ELI-K3YY#20)?
+  answer: 'Account details and recovery contact: an email address is required at sign-up, so recovery and security
+    notices only go to a contact set up beforehand. It can be changed as above. It has to be confirmed before the app
+    uses it, both at sign-up and when it changes, and the setup details show the current address. Pilots can also
+    enter and change their name and address.'
+  need: true
+  constraint: true
+- n: 4
+  question: 'How the agent read entry 3, to be confirmed by the builder: "the setup details show the current address"
+    means the current contact email. Name and postal address are already recorded and corrected by the product
+    (FUN-0YMS, FUN-P1XS; ELI-3PPE#8), which the records part contributes to, so no function is added for them
+    here. [Since confirmed.]'
+  answer: Confirmed, see ELI-CX7M#1.
+- n: 5
+  question: 'For the product, whose functions and scenarios do not yet state these: saving unsynced records from a
+    device after the account is deleted is a new capability, which FUN-7P67 does not cover (it needs the pilot''s
+    identity) and which this part does not do, as it does not keep the logbook (FUN-X8F3, SCN-7ZNW); the required,
+    confirmed contact email, changing it with the notice to the old one, and showing it (FUN-KZ19, FUN-M4EE,
+    FUN-W14Q, SCN-361F); and confirming identity again before deletion (FUN-X8F3).
+    Also, confirming identity before changing the sign-in details, the agent''s delegated choice (ELI-CX7M#4;
+    FUN-M4EE, SCN-9YNB). Saving must also reach devices that are signed out or locked when the account is deleted (entry 6). ELI-GFFG#6 says no email
+    notifications in the first version; it was an answer about expiry warnings, and is read here as not covering
+    account messages. [Since done: the product''s functional analysis was reopened and closed again (ELI-AHKZ, ELI-VT67#5). TBD: Open, for the product''s splitting: which part saves unsynced records after deletion, and whether this part''s purpose and contributions take in the contact email functions (ELI-AHKZ#9).]'
+  answer: The reading of ELI-GFFG#6 is confirmed in ELI-CX7M#5; reopening the product is ELI-CX7M#7.
+- n: 6
+  question: 'Saving unsynced records after deletion: does the same hold on the device where deletion is asked for?
+    (The agent''s reading, applying "must not be silently lost": yes.) Who may save them when the account no longer
+    exists, and may the pilot choose to discard them? When is what is left on the device erased? A device that is already signed out, or locked after a change
+    of sign-in details, may hold locked unsynced flights when the account is deleted: no sign-in can open them any more,
+    and FUN-MCFN acts only on a signed-in device. How does the pilot learn of this and save them (ELI-N9W4#1)? [The product now has the function (FUN-8SRQ, SCN-9Y1K); a copy to keep is enough (ELI-VT67#3). TBD: Open, for the requirements step (ELI-AHKZ#7).]'
+  answer: Partly answered, see ELI-CX7M#2 and ELI-CX7M#3. The rest is open.
+- n: 7
+  question: 'Does changing the sign-in details also need identity confirmation? Does changing the contact email end
+    other devices'' access, for instance if the email is also used to sign in? Which security notices are sent
+    besides the one to the old contact? What can the pilot do before the email is confirmed, and when is the old
+    contact told? [TBD: Open, for the requirements step, all but the first (ELI-AHKZ#8, ELI-VT67#4). Sign-up does not wait for email confirmation before giving the logbook (ELI-VT67#1).]'
+  answer: Identity confirmation is answered in ELI-CX7M#4. The rest is open.

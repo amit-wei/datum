@@ -1,0 +1,23 @@
+id: SCN-2P1R
+status: agreed
+name: Export the logbook to print and sign
+kind: main
+trigger: The pilot needs to show their logbook, for example to an examiner or at an official check.
+preconditions: The logbook has records.
+steps:
+- n: 1
+  by: user
+  what: Asks for a PDF of the logbook, on the phone or in a browser.
+- n: 2
+  by: product
+  what: Produces a PDF of the records, with places for ink signatures.
+- n: 3
+  by: user
+  what: Sends it, or prints it and gets it signed in ink.
+outcome: The pilot holds a PDF of their logbook that can be sent or signed.
+needs:
+- ELI-SNBG#4
+- ELI-SNBG#5
+- ELI-SNBG#10
+- ELI-C4TX#4
+- ELI-SKYK#6

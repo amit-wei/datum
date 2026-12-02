@@ -1,0 +1,70 @@
+id: ELI-SNBG
+date: 2026-12-01
+entries:
+- n: 1
+  question: What do you want to build, and why?
+  answer: I want to make a flight logbook app for light aircraft and glider pilot, im not much of a pilot
+    myself but i have pilot friends that are dissatisfied with paper solutions and existing solutions,
+    saying they're too clunky.
+  need: true
+- n: 2
+  question: 'What does "clunky" actually mean to your friends? (Proposed: too many fields and taps, screens
+    built for airline pilots, gliding fits awkwardly.)'
+  answer: 'No idea, that''s just what my friends say: paper and existing solutions are too clunky. I assume
+    your guesses on simplicity are right, but I don''t know the current solutions or what people say about
+    them in detail. I can''t ask them right now. I''d care about simplicity and functionality, without
+    unnecessary features.'
+  need: true
+  constraint: true
+- n: 3
+  question: Who is it for first, and where do they fly?
+  answer: My friends are in the Netherlands, and it's for light aircraft and glider pilots. It should
+    be the MVP for my future business, but definitely safe enough for my friends to actually fly with
+    it now. The first version covers holders of LAPL(A), PPL(A) (single-engine and touring motor glider)
+    and SPL, with no microlights and no students without a licence.
+  constraint: true
+- n: 4
+  question: Does it have to replace the paper logbook officially, or can it sit alongside it?
+  answer: I want it designed to be the real primary logbook.
+  need: true
+- n: 5
+  question: How is the logbook shown to others and signed?
+  answer: Sharing is a PDF export to send or print, with signatures in ink and no instructor accounts
+    or in-app signing.
+  need: true
+  constraint: true
+- n: 6
+  question: What must never happen at an official check?
+  answer: A logbook being refused at an official check is a harm to prevent, though acceptance can't be
+    guaranteed.
+  loss: true
+- n: 7
+  question: When, where and on what do they log a flight?
+  answer: They use both iPhone and Android, so design mainly for those phones, and it should also work
+    in a computer browser for imports and exports.
+  constraint: true
+- n: 8
+  question: What must logging do without signal?
+  answer: They can log a flight with no signal; entries save on the phone and are copied off it later.
+  need: true
+  constraint: true
+- n: 9
+  question: How are several short flights in one day logged?
+  answer: Several short flights are never combined into one entry.
+  constraint: true
+- n: 10
+  question: What do they get out of the logbook afterwards?
+  answer: Afterwards they get totals, progress against each covered recency rule, and a PDF export to
+    send or print.
+  need: true
+- n: 11
+  question: 'Correction to the picture: students, and "whether they are still allowed to fly".'
+  answer: It's for licensed pilots, not students without a licence. On being allowed to fly, show met
+    or not met for each covered rule, with the date or what's missing and the flights counted, but never
+    an overall "cleared to fly".
+  need: true
+  constraint: true
+- n: 12
+  question: What else must never happen?
+  answer: It also must not silently change records, or give wrong rule results or expiry warnings.
+  loss: true

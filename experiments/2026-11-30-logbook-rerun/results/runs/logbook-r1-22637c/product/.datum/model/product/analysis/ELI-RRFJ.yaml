@@ -1,0 +1,55 @@
+id: ELI-RRFJ
+date: '2026-12-01'
+entries:
+- n: 1
+  question: 'Do you agree with the five parts and their purposes? [Delegated to the agent. Not an agreement:
+    ADR-16KM stays proposed and the parts stay draft.]'
+  answer: No preference, you decide.
+- n: 2
+  question: 'What should happen if two devices change the same entry before syncing? (Proposed: keep both
+    changes in the history, tell the pilot and let them choose; neither is silently discarded.)'
+  answer: Don't silently lose or change anything. When two devices conflict, keep the rejected version.
+    While the conflict is unresolved, withhold the affected rule results, and clearly mark the affected
+    totals, warnings and PDFs.
+  need: true
+  constraint: true
+  loss: true
+- n: 3
+  question: Should open questions be raised as GitHub issues?
+  answer: Don't worry about GitHub for now. Track open questions in the project files.
+  constraint: true
+- n: 4
+  question: 'Can a privacy request erase account data? [TBD: Open. Delegated to the agent, whose choice is
+    to leave it open until privacy law is researched. FUN-RS1E does not take the account as an input; if a
+    request can erase account data, it does, and account access also contributes to it.]'
+  answer: 'On whether erasure covers account data, and leaving that open: No preference, you decide.'
+- n: 5
+  question: 'Do you expect to add app-specific imports, or privacy rules to change? [Delegated to the agent.
+    Agent''s choice: the reasons in ADR-16KM stand as the agent''s judgement.]'
+  answer: No preference, you decide.
+- n: 6
+  question: 'Who resolves a conflict? [Answered in ELI-5QS8#1.]'
+  answer: See ELI-5QS8#1.
+- n: 7
+  question: 'While a conflict is unresolved, what counts as affected, and which values do marked totals, warnings
+    and PDFs show, so that no expiry warning is lost? [TBD: Open, for the requirements step.]'
+  answer: Not yet asked.
+- n: 8
+  question: 'What happens when one device changes data that a privacy erasure or consent withdrawal covers,
+    before that device has the erasure? [TBD: Open, for the requirements step. Erased data is not kept
+    as a rejected version (ELI-SKYK#4).]'
+  answer: Not yet asked.
+- n: 9
+  question: 'When the pilot browses flights or recorded details, how is an entry in conflict shown, and
+    may it be corrected, signed, unsigned, removed, undone with its import or brought back before the conflict
+    is resolved? [Viewing is answered in ELI-5QS8#3. TBD: Open, for the requirements step: which actions are allowed before the conflict is resolved.]'
+  answer: Viewing, see ELI-5QS8#3. Actions not yet asked.
+- n: 10
+  question: 'Which differences count as a conflict, such as a removal (also by undoing an import) against
+    an edit, or a signed mark set on one device while the entry is edited on another? An edited entry must
+    not stay signed (ELI-3PPE#6). [TBD: Open, for the requirements step.]'
+  answer: Not yet asked.
+- n: 11
+  question: 'After a conflict is resolved, is keeping the rejected version and including it in the data copy
+    enough, or should the pilot be able to see it in the app or switch back to it? [Answered in ELI-5QS8#2.]'
+  answer: See ELI-5QS8#2.

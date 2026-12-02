@@ -1,0 +1,16 @@
+id: SCN-796X
+status: agreed
+name: Record a renewal or a check
+kind: variation
+trigger: The pilot gets a renewed medical, rating or language proficiency, or passes a check.
+steps:
+- n: 1
+  by: user
+  what: Enters the new expiry date from the document, or the check with its date.
+- n: 2
+  by: product
+  what: Keeps it, and bases later warnings and rule results on it.
+outcome: Warnings and rule results reflect what the pilot now holds.
+needs:
+- ELI-GFFG#6
+- ELI-3PPE#8
