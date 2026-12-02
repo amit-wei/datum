@@ -44,8 +44,9 @@ author fixed or rejected and why.
    - every entry marked `loss: true` → a loss, or `out_of_scope` with a reason that
      holds (product)
    - every loss → a hazard that reaches it (product)
-   - the part's entry in `.datum/model/parts.yaml`, and every user, host or outside
-     service the scenarios name → an `EXT-` file (product)
+   - the part's entry in `.datum/model/parts.yaml` (product)
+   - every outside thing (a user, the host, an outside service or API) the functions
+     name → an `EXT-` file in the model
    - every function → considered for the hazards it introduces; name any state it
      could reach that leads to a loss and has no hazard
 3. **Check each function** against the rules in `writing-functions`: what is and is not

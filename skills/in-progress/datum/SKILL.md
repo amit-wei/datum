@@ -91,7 +91,7 @@ description: Use when starting, resuming or steering work on a product built wit
 
 | # | Step | Runs | Produces | Reviewer |
 |---|---|---|---|---|
-| 1 | `functional-analysis` | every part | functions, scenarios, losses and hazards | `review-functional-analysis` |
+| 1 | `functional-analysis` | every part | functions, externals, scenarios, losses and hazards | `review-functional-analysis` |
 | 2 | `splitting` | every part | the part's children in `parts.yaml`, and the decision to split or stop | `review-splitting` |
 | 3 | `requirements` | every part | requirements and their proofs | `review-requirements` |
 | 4 | `synthesis` | every part | decisions with trade studies, units, interfaces with their callable form and the externals they reach, derived requirements, the deployment view | `review-synthesis` |

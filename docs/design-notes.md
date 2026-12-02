@@ -58,8 +58,9 @@ grilling into an elicitation record (see Skills). Greenfield has no separate int
    `contributes_to`, unit); interfaces with their items; ~~budgets flowed down as child
    requirements in each part's folder (a latency or cost budget split between parts);~~
    (superseded 2026-12-01, see Flowdown, design evaluation and cases)
-   derived requirements, including interface requirements (`of: IFC`); the deployment
-   view; architectural risks and the requirements that answer them. The part entry is
+   derived requirements~~, including interface requirements (`of: IFC`)~~ (superseded
+   2026-12-02, #86: the ends write those, see Flowdown, design evaluation and cases);
+   the deployment view; architectural risks and the requirements that answer them. The part entry is
    the thinnest of these.
 4. **Design evaluation** (not "verification", which is the right side of the V). Check
    the synthesis against the requirements: every requirement allocated, key requirements
@@ -252,11 +253,15 @@ at a time and keeps the upper part's requirements high level
   requirements and writes its own, with `parent: REQ` on those that help satisfy one.
   A child that cannot meet what it owes raises it with the parent (problems go up).
 - **What the parent does set:** interfaces and budget totals.
-  - An interface lives with the parent whose synthesis defines it (Links). Its
+  - An interface lives with the parent whose synthesis defines it (Links). ~~Its
     requirements are the parent's; each child finds the interfaces that name it and
-    writes its own side. Synthesis fixes the exact callable form (operations, data
-    formats, errors) of every interface a case must call, a stopped part's outside
-    interface included. The builder can send a poor one back to synthesis (Going back).
+    writes its own side.~~ (Superseded 2026-12-02, #86: the parent's synthesis writes
+    the interface, the contract; each part named in its `between` writes its own
+    requirements `of:` it, such as its share of a budget. A requirement about the
+    whole, such as an end-to-end time, is an ordinary performance requirement of the
+    parent, not an interface requirement.) Synthesis fixes the exact callable form
+    (operations, data formats, errors) of every interface a case must call, a stopped
+    part's outside interface included. The builder can send a poor one back to synthesis (Going back).
   - A budget total is a parent performance requirement. No new type.
 - **Children propose the split of a budget.** Each researches what it needs and proposes
   a share with evidence; they negotiate, by messages or by rounds through files. ~~The
@@ -653,7 +658,7 @@ A type is in v0 only if an engine step makes it and a step or check uses it (P9)
 Step numbers in this table predate splitting (2026-11-28, #78): requirements is now
 step 3 and synthesis step 4.
 | risk | the two risk passes | the requirements that answer it |
-| external | product-level functional analysis (the context: the user, the host, outside services) | interfaces (`between`); generated views such as a README or an installer |
+| external | ~~product-level functional analysis~~ any part's functional analysis, in its `externals/`, for an outside thing its functions name that is not yet in the model (superseded 2026-12-02, #86) (the user, the host, outside services and APIs) | interfaces (`between`); generated views such as a README or an installer |
 
 - **Not files of the model:** a *case* lives in code and names its proof (a tag); a
   search for the proof ID finds every case, in any file or language. *Evidence* is

@@ -68,8 +68,10 @@ the change. A gap in this part's own artifacts follows the stance.
 - `LOS-` files in `analysis/`, for the product; `HAZ-` files in `analysis/`, for every
   part that introduces a hazard.
 - For the product: its entry in `.datum/model/parts.yaml` (`id`, `status`, `folder:
-  product`, `purpose`), and `EXT-` files in `externals/` for what is outside it (the
-  user, the host, outside services), which functions name in `from` and `to`.
+  product`, `purpose`).
+- `EXT-` files in `externals/` for each outside thing (a user, the host, an outside
+  service or API) the part's functions name in `from` and `to` that is not yet in the
+  model.
 - Records of the techniques used (`ELI-`, `RES-`, `SPK-`) in `analysis/`.
 
 ## Techniques
